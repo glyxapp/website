@@ -1,11 +1,13 @@
 # Glyx template "Học tiếng Nhật" from glyx.org/templates
-# JLPT N5 words with their Hán Việt reading and the meaning in Vietnamese. Today's word is the big
-# card; beside it a quiz on the words you have seen and a 25-minute timer. Under them the whole
-# level as a band of tiles, to see how far you have come. On the Aurora skin. Change the level to
-# N4 to N1 in the widget's settings (they download once).
+# One subject: the words. They take the left half as one tinted column: today's word on top, in
+# kana and kanji with its Hán Việt reading, the meaning in Vietnamese, an example and the words up
+# next, and under it the whole JLPT N5 level as a sheet, to see how far you have come. To the
+# right, all small: a 25-minute timer, a quiz on the words you have seen, your daily practice and
+# the days left to the next exam. On the Aurora skin. Change the level to N4 to N1 in the widget's
+# settings (they download once), and the exam date in the countdown's.
 theme: { skin: aurora }
 label:
-  pills: [glyx.timer]
+  pills: [glyx.timer, glyx.habits]
 pages:
   - name: 日本語
     mode: fit
@@ -16,28 +18,47 @@ pages:
         y: 0
         cols: 12
         rows: 8
-        config: { language: ja, jlpt: n5, meaning: vi, hanViet: true }
-      - plugin: glyx.vocab
-        title: Kiểm tra
-        variant: quiz
-        x: 12
-        y: 0
-        cols: 6
-        rows: 8
-        config: { language: ja, jlpt: n5, meaning: vi, hanViet: true }
-      - plugin: glyx.timer
-        variant: pomodoro
-        x: 18
-        y: 0
-        cols: 6
-        rows: 8
         style: { background: tinted }
-        config: { focus: 25, shortBreak: 5, longBreak: 15, dailyGoal: 4 }
+        config: { language: ja, jlpt: n5, meaning: vi, hanViet: true }
       - plugin: glyx.vocab
         title: N5
         variant: grid
         x: 0
         y: 8
-        cols: 24
+        cols: 12
+        rows: 8
+        style: { background: tinted }
+        config: { language: ja, jlpt: n5, meaning: vi, hanViet: true }
+      - plugin: glyx.timer
+        variant: pomodoro
+        x: 12
+        y: 0
+        cols: 12
+        rows: 4
+        config: { focus: 25, shortBreak: 5, longBreak: 15, dailyGoal: 4 }
+      - plugin: glyx.vocab
+        title: Kiểm tra
+        variant: quiz
+        x: 12
+        y: 4
+        cols: 6
         rows: 8
         config: { language: ja, jlpt: n5, meaning: vi, hanViet: true }
+      - plugin: glyx.habits
+        title: Mỗi ngày
+        x: 18
+        y: 4
+        cols: 6
+        rows: 8
+        config: { list: japanese }
+      - plugin: glyx.countdown
+        title: Kỳ thi
+        x: 12
+        y: 12
+        cols: 12
+        rows: 4
+        config:
+          upcoming: 1
+          events:
+            - { date: "2027-07-04", label: JLPT tháng 7, remind: 14 }
+            - { date: "2027-12-05", label: JLPT tháng 12, remind: 14 }

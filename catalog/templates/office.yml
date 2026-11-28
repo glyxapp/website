@@ -1,9 +1,10 @@
 # Glyx template "Văn phòng" from glyx.org/templates
-# A working day at the office, on the light Glyx skin. The day's meetings down the left, with a
-# Join button for Teams, Meet or Zoom when one starts; your Jira issues by status; the time where
-# your partners are. Under them the minutes of your meetings and what is left to do today. Needs
-# your Jira site, email and API token, and your calendar's secret iCal link (Outlook or Google
-# Calendar), each in its widget's settings.
+# One subject: today's meetings. A working day at the office on the light Glyx skin, built around
+# the day's calendar, tall and tinted down the left half, with a Join button for Teams, Meet or
+# Zoom when one starts. To the right, smaller: your Jira issues by status and what is left to do
+# today, the minutes of your meetings, and the time where your partners are. Needs your Jira
+# site, email and API token, and your calendar's secret iCal link (Outlook or Google Calendar),
+# each in its widget's settings.
 theme: { skin: glyx, preset: light }
 label:
   tray: glyx.agenda
@@ -16,36 +17,38 @@ pages:
         title: Lịch họp
         x: 0
         y: 0
-        cols: 6
-        rows: 16
-        config: { days: 7, remind: 10 }
-      - plugin: glyx.jira
-        x: 6
-        y: 0
         cols: 12
+        rows: 16
+        style: { background: tinted }
+        config: { days: 14, remind: 10 }
+      - plugin: glyx.jira
+        x: 12
+        y: 0
+        cols: 6
         rows: 8
-      - plugin: glyx.clock
-        title: Đối tác
+      - plugin: glyx.todo
+        title: Việc hôm nay
         x: 18
         y: 0
         cols: 6
         rows: 8
+        config: { list: office }
+      - plugin: glyx.notes
+        title: Biên bản họp
+        x: 12
+        y: 8
+        cols: 12
+        rows: 4
+        config: { name: minutes }
+      - plugin: glyx.clock
+        title: Đối tác
+        variant: compact
+        x: 12
+        y: 12
+        cols: 12
+        rows: 4
         config:
           zones:
             - { label: Tokyo, tz: Asia/Tokyo }
             - { label: Singapore, tz: Asia/Singapore }
             - { label: London, tz: Europe/London }
-      - plugin: glyx.notes
-        title: Biên bản họp
-        x: 6
-        y: 8
-        cols: 12
-        rows: 8
-        config: { name: minutes }
-      - plugin: glyx.todo
-        title: Việc hôm nay
-        x: 18
-        y: 8
-        cols: 6
-        rows: 8
-        config: { list: office }

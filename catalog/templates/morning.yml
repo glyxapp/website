@@ -1,9 +1,9 @@
 # Glyx template "Buổi sáng" from glyx.org/templates
-# One morning page laid out like a magazine spread, on the light Grove skin. The left page is your
-# day: the sky over your city painted as it is right now (sun, cloud, rain, the hours ahead),
-# today's lunar date with the next holidays, and your list. The right page is the news: a column
-# of lead stories from five papers. The second page is for later in the day: the world and
-# business, gold, the bank's exchange rates and what happened on this date.
+# One subject: the morning paper, on the light Grove skin. The front page takes the right half,
+# full height: a grid of lead stories from five papers. The left half is the rest of your morning,
+# kept small: the sky over your city painted as it is right now, today's lunar date with the next
+# holidays, your list, and the price of gold. The second page is for later in the day: the world
+# and business, the stock market, the bank's exchange rates and what happened on this date.
 theme: { skin: nature, preset: light }
 label:
   tray: glyx.scene
@@ -15,13 +15,13 @@ pages:
         x: 0
         y: 0
         cols: 12
-        rows: 8
+        rows: 4
         style: { header: false }
         config: { location: Hanoi }
       - plugin: glyx.calendar
         variant: day
         x: 0
-        y: 8
+        y: 4
         cols: 6
         rows: 8
         style: { header: false }
@@ -36,10 +36,16 @@ pages:
       - plugin: glyx.todo
         title: Hôm nay
         x: 6
-        y: 8
+        y: 4
         cols: 6
         rows: 8
         config: { list: today }
+      - plugin: glyx.gold
+        x: 0
+        y: 12
+        cols: 12
+        rows: 4
+        style: { accent: "#b8860b" }
       - plugin: glyx.rss
         title: Tin chính
         variant: grid
@@ -47,6 +53,7 @@ pages:
         y: 0
         cols: 12
         rows: 16
+        style: { background: tinted }
         config:
           source: category
           category: thoi-su
@@ -72,12 +79,19 @@ pages:
         cols: 12
         rows: 8
         config: { source: category, category: kinh-doanh, limit: 25 }
-      - plugin: glyx.gold
+      - plugin: glyx.markets
+        title: Chứng khoán
         x: 0
         y: 8
         cols: 6
         rows: 8
-        style: { accent: "#b8860b" }
+        config:
+          symbols:
+            - { symbol: VNINDEX, name: VN-Index, source: vn }
+            - { symbol: VN30, source: vn }
+            - { symbol: HNX, name: HNX-Index, source: vn }
+            - { symbol: FPT, source: vn }
+            - { symbol: VCB, source: vn }
       - plugin: glyx.bank-rates
         x: 6
         y: 8

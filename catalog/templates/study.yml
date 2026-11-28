@@ -1,8 +1,8 @@
 # Glyx template "Study desk" from glyx.org/templates
-# Everything on it is for learning, nothing for passing the time. Today's word is the large card
-# where the eye lands; beside it the pomodoro (tinted, the one thing that asks for attention) and
-# your study habits with their streaks. Under them your notes, your homework and a quiz on the
-# words you have seen. All in the soft Mochi skin.
+# An overview of a study session, in four columns of one width and nothing for passing the time.
+# The pomodoro over your study habits with their streaks; your notes; your homework; today's word
+# over a quiz on the words you have seen. No card is louder than the others: the session is all
+# of them. In the soft Mochi skin.
 theme: { skin: mochi, preset: system }
 label:
   pills: [glyx.timer, glyx.habits]
@@ -10,41 +10,40 @@ pages:
   - name: Study
     mode: fit
     widgets:
-      - plugin: glyx.vocab
-        variant: card
-        x: 0
-        y: 0
-        cols: 12
-        rows: 8
-        config: { language: en, cefr: a2 }
       - plugin: glyx.timer
         variant: pomodoro
-        x: 12
+        x: 0
         y: 0
         cols: 6
         rows: 8
-        style: { background: tinted }
         config: { focus: 25, shortBreak: 5, longBreak: 15, dailyGoal: 8 }
       - plugin: glyx.habits
         title: Every day
-        x: 18
-        y: 0
+        x: 0
+        y: 8
         cols: 6
         rows: 8
         config: { list: study }
       - plugin: glyx.notes
-        x: 0
-        y: 8
-        cols: 12
-        rows: 8
+        x: 6
+        y: 0
+        cols: 6
+        rows: 16
         config: { name: study }
       - plugin: glyx.todo
         title: Homework
         x: 12
-        y: 8
+        y: 0
+        cols: 6
+        rows: 16
+        config: { list: study }
+      - plugin: glyx.vocab
+        variant: card
+        x: 18
+        y: 0
         cols: 6
         rows: 8
-        config: { list: study }
+        config: { language: en, cefr: a2 }
       - plugin: glyx.vocab
         title: Quiz
         variant: quiz

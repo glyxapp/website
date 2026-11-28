@@ -1,12 +1,13 @@
 # Glyx template "Tết & gia đình" from glyx.org/templates
-# The family's year by the lunar calendar, on the red and gold Tết skin. The month with its lunar
-# dates, today's page with its good hours and the family's own days (giỗ, Vu Lan, birthdays)
-# counted down; this day in Vietnamese history; gold and the bank's rates for the lì xì. Under them the shopping list for
-# Tết, what goes on the tray, and the cold or the sun of the days ahead. Put your own family's
-# dates in the calendar's settings.
+# One subject: the family's year by the lunar calendar, on the red and gold Tết skin. It takes the
+# left half as one tinted column: the month with its lunar dates and today's page with its good
+# hours, and under it the days still to come counted down (Tết, rằm, ông Công ông Táo, the
+# family's giỗ and birthdays), with a reminder days before. To the right, smaller: gold and the
+# bank's rates for the lì xì, the cold or the sun of the days ahead, the shopping list for Tết
+# and what goes on the tray. Put your own family's dates in the calendar's and countdown's settings.
 theme: { skin: tet }
 label:
-  tray: glyx.calendar
+  tray: glyx.countdown
 pages:
   - name: Nhà mình
     mode: fit
@@ -16,56 +17,58 @@ pages:
         y: 0
         cols: 12
         rows: 8
-        style: { header: false }
+        style: { header: false, background: tinted }
         config:
           lunar: true
-          upcoming: 3
+          upcoming: 0
+      - plugin: glyx.countdown
+        title: Sắp tới
+        x: 0
+        y: 8
+        cols: 12
+        rows: 8
+        style: { background: tinted }
+        config:
+          upcoming: 5
           events:
-            - { date: "L 01-01", label: Tết Nguyên Đán }
-            - { date: "L 01-15", label: Rằm tháng Giêng }
+            - { date: "L 01-01", label: Tết Nguyên Đán, remind: 7 }
+            - { date: "L 12-23", label: Ông Công ông Táo, remind: 3 }
+            - { date: "L 01-15", label: Rằm tháng Giêng, remind: 1 }
             - { date: "L 03-10", label: Giỗ Tổ Hùng Vương }
-            - { date: "L 07-15", label: Vu Lan }
+            - { date: "L 07-15", label: Vu Lan, remind: 3 }
             - { date: "L 08-15", label: Trung thu }
-            - { date: "L 12-23", label: Ông Công ông Táo }
-            - { date: "L 09-12", label: Giỗ ông nội }
-            - { date: "03-08", label: Sinh nhật mẹ }
-      - plugin: glyx.on-this-day
-        title: Năm xưa
+            - { date: "L 09-12", label: Giỗ ông nội, remind: 3 }
+            - { date: "03-08", label: Sinh nhật mẹ, remind: 2 }
+      - plugin: glyx.gold
         x: 12
         y: 0
         cols: 6
-        rows: 8
-        config: { language: vi }
-      - plugin: glyx.gold
+        rows: 4
+      - plugin: glyx.bank-rates
+        title: Tỷ giá
         x: 18
         y: 0
         cols: 6
-        rows: 8
+        rows: 4
+      - plugin: glyx.weather
+        variant: week
+        x: 12
+        y: 4
+        cols: 12
+        rows: 4
+        style: { header: false }
+        config: { location: Hanoi }
       - plugin: glyx.todo
         title: Sắm Tết
-        x: 0
+        x: 12
         y: 8
         cols: 6
         rows: 8
         config: { list: tet }
       - plugin: glyx.notes
         title: Mâm cỗ
-        x: 6
-        y: 8
-        cols: 6
-        rows: 8
-        config: { name: mamco }
-      - plugin: glyx.bank-rates
-        title: Tỷ giá
-        x: 12
-        y: 8
-        cols: 6
-        rows: 8
-      - plugin: glyx.weather
-        variant: week
         x: 18
         y: 8
         cols: 6
         rows: 8
-        style: { header: false }
-        config: { location: Hanoi }
+        config: { name: mamco }

@@ -1,49 +1,50 @@
 # Glyx template "Night chill" from glyx.org/templates
-# The end of the day on the Lo-fi Café skin. Your sky after dark, painted as it is (the moon over
-# the lake, the rain if there is rain), and a lo-fi stream on an old wooden set under it. Tonight's
-# habits to tick off, tomorrow's list, and your journal down the right as one tall page. No news,
-# no prices, nothing that asks for an answer tonight.
+# One subject: the music. The end of the day on the Lo-fi Café skin, built around an old wooden
+# set playing a lo-fi stream, tall down the left half. Beside it, kept small: your sky after dark
+# painted as it is (the moon over the lake, the rain if there is rain), tonight's habits to tick
+# off, tomorrow's list and a few lines of journal. No news, no prices, nothing that asks for an
+# answer tonight.
 theme: { skin: lofi }
 pages:
   - name: Night
     mode: fit
     widgets:
-      - plugin: glyx.scene
-        x: 0
-        y: 0
-        cols: 12
-        rows: 8
-        style: { header: false }
-        config: { location: Hanoi }
-      - plugin: glyx.habits
-        title: Tonight
-        x: 12
-        y: 0
-        cols: 6
-        rows: 8
-        config: { list: evening }
-      - plugin: glyx.notes
-        title: Journal
-        x: 18
-        y: 0
-        cols: 6
-        rows: 16
-        config: { name: journal }
       - plugin: glyx.tv
         variant: wood
         x: 0
-        y: 8
+        y: 0
         cols: 12
-        rows: 8
+        rows: 16
         style: { header: false }
         config:
           channels:
             - { title: Chillhop radio, url: "https://www.youtube.com/watch?v=5yx6BWlEVcY" }
             - { title: Synthwave radio, url: "https://www.youtube.com/watch?v=4xDzrJKXOOY" }
+      - plugin: glyx.scene
+        x: 12
+        y: 0
+        cols: 12
+        rows: 4
+        style: { header: false }
+        config: { location: Hanoi }
+      - plugin: glyx.habits
+        title: Tonight
+        x: 12
+        y: 4
+        cols: 6
+        rows: 8
+        config: { list: evening }
       - plugin: glyx.todo
         title: Tomorrow
-        x: 12
-        y: 8
+        x: 18
+        y: 4
         cols: 6
         rows: 8
         config: { list: tomorrow }
+      - plugin: glyx.notes
+        title: Journal
+        x: 12
+        y: 12
+        cols: 12
+        rows: 4
+        config: { name: journal }

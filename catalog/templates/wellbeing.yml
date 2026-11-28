@@ -1,8 +1,9 @@
 # Glyx template "Sống khoẻ" from glyx.org/templates
-# For the days spent at a desk. Your habits with their streaks and the heatmap of the last weeks
-# lead; beside them the air you breathe outside (AQI against the WHO guideline) and the week's
-# weather, to know when a walk is worth it. Under them a nudge to stand up after 50 minutes at
-# the keyboard, this week's list (the check-up, the gym bag) and a calm photo of the day. On the Ocean skin.
+# An overview for the days spent at a desk, on the Ocean skin: eight cards of one size, two rows
+# of four. Your habits with their streaks, the air you breathe outside (AQI against the WHO
+# guideline), the week's weather to know when a walk is worth it, and a nudge to stand up after
+# 50 minutes at the keyboard. Under them this week's list (the check-up, the gym bag), a
+# ten-minute timer to breathe, the check-ups coming up and a calm photo of the day.
 theme: { skin: ocean }
 label:
   tray: glyx.air
@@ -15,11 +16,11 @@ pages:
         title: Thói quen
         x: 0
         y: 0
-        cols: 12
+        cols: 6
         rows: 8
         config: { list: health }
       - plugin: glyx.air
-        x: 12
+        x: 6
         y: 0
         cols: 6
         rows: 8
@@ -27,28 +28,48 @@ pages:
         config: { location: Hanoi }
       - plugin: glyx.weather
         variant: week
-        x: 18
+        x: 12
         y: 0
         cols: 6
         rows: 8
         style: { header: false }
         config: { location: Hanoi }
       - plugin: glyx.breaks
-        x: 0
-        y: 8
+        x: 18
+        y: 0
         cols: 6
         rows: 8
         config: { work: 50, eyes: true }
       - plugin: glyx.todo
         title: Tuần này
-        x: 6
+        x: 0
         y: 8
         cols: 6
         rows: 8
         config: { list: health }
-      - plugin: glyx.picture-of-the-day
+      - plugin: glyx.timer
+        title: Hít thở
+        variant: timer
+        x: 6
+        y: 8
+        cols: 6
+        rows: 8
+        config: { presets: "3, 5, 10, 20" }
+      - plugin: glyx.countdown
+        title: Khám định kỳ
         x: 12
         y: 8
-        cols: 12
+        cols: 6
+        rows: 8
+        config:
+          upcoming: 3
+          events:
+            - { date: "03-15", label: Khám sức khoẻ, remind: 7 }
+            - { date: "09-15", label: Lấy cao răng, remind: 7 }
+            - { date: "*-01", label: Đo huyết áp }
+      - plugin: glyx.picture-of-the-day
+        x: 18
+        y: 8
+        cols: 6
         rows: 8
         style: { header: false }

@@ -1,8 +1,10 @@
 # Glyx template "Home lab" from glyx.org/templates
-# On the green Phosphor terminal skin. Your services and the box itself share the top: uptime
-# checks on the left, CPU and the network as two scope traces on the right. Below them, new
-# releases of the apps you self-host, the cloud you depend on (Cloudflare, GitHub, Docker Hub) and
-# a runbook. Put your own servers in Services: LAN addresses such as http://192.168.1.2:8123 work.
+# An overview on the green Phosphor terminal skin: eight cards of one size, two rows of four, like
+# a rack. Across the top your services, the box itself as scope traces of CPU and the network, and
+# the cloud you depend on (Cloudflare, GitHub, Docker Hub). Under them new releases of the apps you
+# self-host, when certificates and domains run out, the admin pages on your LAN and a runbook.
+# Put your own servers in Services, your own domains in Certificates and your own addresses in
+# Admin: LAN addresses such as http://192.168.1.2:8123 work.
 theme: { skin: phosphor }
 label:
   tray: glyx.monitor
@@ -15,7 +17,7 @@ pages:
         title: Services
         x: 0
         y: 0
-        cols: 12
+        cols: 6
         rows: 8
         config:
           targets:
@@ -25,32 +27,52 @@ pages:
             - { name: GitHub, url: "https://github.com" }
       - plugin: glyx.system
         variant: graph
-        x: 12
+        x: 6
         y: 0
-        cols: 12
-        rows: 4
-        style: { header: false }
+        cols: 6
+        rows: 8
       - plugin: glyx.network
         x: 12
-        y: 4
-        cols: 12
-        rows: 4
-        style: { header: false }
+        y: 0
+        cols: 6
+        rows: 8
+      - plugin: glyx.status
+        title: Upstream
+        x: 18
+        y: 0
+        cols: 6
+        rows: 8
+        config: { services: [cloudflare, github, docker, digitalocean] }
       - plugin: glyx.releases
         title: Self-hosted
         x: 0
         y: 8
-        cols: 12
+        cols: 6
         rows: 8
         config:
           repos: [home-assistant/core, immich-app/immich, jellyfin/jellyfin, louislam/uptime-kuma, traefik/traefik, portainer/portainer]
-      - plugin: glyx.status
-        title: Upstream
+      - plugin: glyx.certs
+        title: Certificates
+        x: 6
+        y: 8
+        cols: 6
+        rows: 8
+        config: { domains: [tailscale.com, docker.com, home-assistant.io, immich.app] }
+      - plugin: glyx.bookmarks
+        title: Admin
+        variant: list
         x: 12
         y: 8
         cols: 6
         rows: 8
-        config: { services: [cloudflare, github, docker, digitalocean] }
+        config:
+          links:
+            - { title: Router, url: "http://192.168.1.1", group: LAN }
+            - { title: Home Assistant, url: "http://homeassistant.local:8123", group: LAN }
+            - { title: Proxmox, url: "https://192.168.1.2:8006", group: LAN }
+            - { title: Portainer, url: "https://192.168.1.2:9443", group: LAN }
+            - { title: Cloudflare, url: "https://dash.cloudflare.com", group: Cloud }
+            - { title: Tailscale, url: "https://login.tailscale.com/admin", group: Cloud }
       - plugin: glyx.notes
         title: Runbook
         x: 18

@@ -138,6 +138,11 @@
         "ago": 120
       }
     ],
+    "todo:home": [
+      { "text": "Thay lõi lọc máy lọc nước", "done": false, "ago": 55 },
+      { "text": "Gọi thợ sửa bình nóng lạnh", "done": false, "ago": 45 },
+      { "text": "Đóng tiền điện tháng 11", "done": true, "ago": 90 }
+    ],
     "todo:health": [
       {
         "text": "Book the yearly check-up",
@@ -240,7 +245,8 @@
     "note:prompts": "# review\nReview this diff for bugs only.\nRank by severity, cite file:line.\n\n# commit\nWrite the commit message from the\nstaged diff: what changed and why.\n\n# explain\nExplain this like I know the\nlanguage but not the codebase.",
     "note:mamco": "Mâm cỗ chiều 30\n• Bánh chưng, giò lụa\n• Gà luộc lá chanh\n• Canh măng móng giò\n• Nem rán, xôi gấc\n• Dưa hành, chè kho\n\nMâm ngũ quả: phật thủ, bưởi, chuối,\nquýt, hồng xiêm",
     "note:one-on-ones": "# Minh\n• wants to own the checkout rewrite\n• promotion packet: two more examples\n• next: pair on the webhook retries\n\n# Hoa\n• on-call was heavy, swap next week\n• interested in the platform team",
-    "note:minutes": "Họp giao ban sáng thứ Sáu\n\n1. Doanh số tháng 11 đạt 92% kế hoạch, thiếu ở\n   kênh online. Chị Lan đề xuất chạy khuyến mãi\n   cuối năm từ 15/12.\n2. Hợp đồng Sakura Retail: gửi báo giá trước 17h.\n3. Tiệc tất niên: chốt nhà hàng trước 10/12.\n\nViệc tiếp: Minh làm báo giá, Hoa chốt nhà hàng."
+    "note:minutes": "Họp giao ban sáng thứ Sáu\n\n1. Doanh số tháng 11 đạt 92% kế hoạch, thiếu ở\n   kênh online. Chị Lan đề xuất chạy khuyến mãi\n   cuối năm từ 15/12.\n2. Hợp đồng Sakura Retail: gửi báo giá trước 17h.\n3. Tiệc tất niên: chốt nhà hàng trước 10/12.\n\nViệc tiếp: Minh làm báo giá, Hoa chốt nhà hàng.",
+    "note:theses": "# BTC\nHolding through the halving cycle.\nTrim above 120k, add under 80k.\n\n# ETH\nStaking yield and L2 fees.\nReview after the next upgrade.\n\n# SOL\nSmall bet. Out below 140."
   },
   "glyx.habits": {
     "habits:study": [
@@ -297,6 +303,25 @@
       {
         "name": "Sleep by 23:00",
         "done": [1, 2, 4, 5, 6, 9, 10, 11, 13, 16, 17, 18, 20, 23, 24, 25]
+      }
+    ],
+    "habits:japanese": [
+      {
+        "name": "10 từ mới",
+        "done": [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 15, 16]
+      },
+      {
+        "name": "Luyện kana",
+        "done": [0, 1, 3, 4, 5, 7, 8, 9, 11, 12, 14]
+      },
+      {
+        "name": "Nghe 15 phút",
+        "done": [1, 2, 4, 5, 6, 8, 9, 11, 13]
+      },
+      {
+        "name": "Ôn từ cũ",
+        "times": 2,
+        "done": [0, 2, 4, 6, 8, 10, 12]
       }
     ],
     "habits:chinese": [

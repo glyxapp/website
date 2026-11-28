@@ -1,7 +1,8 @@
 # Glyx template "Minimal desk" from glyx.org/templates
-# One picture and four plain things, with no titles anywhere. A new photo every day (Bing's
-# picture of the day) across the top; under it a clock face, the weather, the month with its
-# lunar dates and your list, side by side. Nothing that scrolls, nothing that counts.
+# One subject: a picture. A new photo every day (Bing's picture of the day) across the whole top
+# half, with no titles anywhere. Under it four plain things, side by side and all quiet: a clock
+# face, the weather, today's date with its lunar day and your list. Nothing that scrolls, nothing
+# that counts.
 theme: { preset: system }
 pages:
   - name: Desk
@@ -19,25 +20,26 @@ pages:
         y: 8
         cols: 6
         rows: 8
-        style: { header: false }
+        style: { header: false, background: plain }
         config: { zones: [] }
       - plugin: glyx.weather
         x: 6
         y: 8
         cols: 6
         rows: 8
-        style: { header: false }
+        style: { header: false, background: plain }
         config: { location: Hanoi }
       - plugin: glyx.calendar
+        variant: day
         x: 12
         y: 8
         cols: 6
         rows: 8
-        style: { header: false }
+        style: { header: false, background: plain }
         config: { lunar: true }
       - plugin: glyx.todo
         x: 18
         y: 8
         cols: 6
         rows: 8
-        style: { header: false }
+        style: { header: false, background: plain }

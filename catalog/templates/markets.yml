@@ -1,8 +1,9 @@
 # Glyx template "Market watch" from glyx.org/templates
-# Vietnamese stocks (DNSE) and gold on the first page: the four indices run across the top as one
-# band of charts; under it, blue chips and gold sit on either side of the market news. World
-# indices and crypto as two bands of charts on the second, then commodities, big tech and business
-# news. No API key anywhere.
+# An overview, the way a trading screen is: every number gets the same room. Vietnamese stocks
+# (DNSE) and gold on the first page: the four indices as one band of charts across the top, then
+# four cards of one size under it: blue chips, the market news, gold and the bank's exchange
+# rates. The world on the second: indices and crypto as two bands of charts, then commodities, big
+# tech, Europe and business news. No API key anywhere.
 theme: { preset: dark, accent: "#9ece6a" }
 label:
   tray: glyx.gold
@@ -44,15 +45,20 @@ pages:
         variant: headlines
         x: 6
         y: 8
-        cols: 12
+        cols: 6
         rows: 8
         config: { source: topic, topic: chung-khoan, limit: 20 }
       - plugin: glyx.gold
-        x: 18
+        x: 12
         y: 8
         cols: 6
         rows: 8
         style: { accent: "#e0af68" }
+      - plugin: glyx.bank-rates
+        x: 18
+        y: 8
+        cols: 6
+        rows: 8
 
   - name: Global
     mode: fit
@@ -106,12 +112,24 @@ pages:
         rows: 8
         config:
           symbols: [{ symbol: NVDA }, { symbol: AAPL }, { symbol: MSFT }, { symbol: GOOGL }, { symbol: AMZN }, { symbol: META }]
+      - plugin: glyx.markets
+        title: Europe
+        x: 12
+        y: 8
+        cols: 6
+        rows: 8
+        config:
+          symbols:
+            - { symbol: ^STOXX50E, name: Euro Stoxx 50 }
+            - { symbol: ^GDAXI, name: DAX }
+            - { symbol: ^FTSE, name: FTSE 100 }
+            - { symbol: ^FCHI, name: CAC 40 }
       - plugin: glyx.rss
         title: Business
         variant: headlines
-        x: 12
+        x: 18
         y: 8
-        cols: 12
+        cols: 6
         rows: 8
         config:
           limit: 20
