@@ -117,6 +117,10 @@ h1 em{font-style:normal;background:linear-gradient(100deg,var(--accent),var(--ac
 /* A screenshot arrives with the barest settle and is then shown whole, edge to edge. */
 .cam img.drift{animation:drift .9s ease-out both}
 @keyframes drift{from{transform:scale(1.015)}to{transform:none}}
+.spot{position:absolute;z-index:1;border-radius:12px;opacity:0;pointer-events:none;
+  box-shadow:0 0 0 4000px rgba(5,7,12,.62),0 0 0 2px rgba(255,255,255,.85),0 0 46px 8px rgba(122,162,247,.55);
+  transition:left .9s cubic-bezier(.65,0,.35,1),top .9s cubic-bezier(.65,0,.35,1),width .9s cubic-bezier(.65,0,.35,1),height .9s cubic-bezier(.65,0,.35,1),opacity .5s}
+.spot.on{opacity:1}
 .dim{position:absolute;inset:0;background:rgba(6,8,14,.5);opacity:0;transition:opacity .4s;pointer-events:none}
 .dim.on{opacity:1}
 .label{position:absolute;left:16px;bottom:16px;z-index:2;display:flex;flex-direction:column;gap:1px;max-width:70%;padding:10px 14px;border-radius:12px;background:rgba(10,13,22,.74);border:1px solid rgba(255,255,255,.14);color:#fff;
@@ -323,6 +327,7 @@ footer a:hover{color:var(--text)}
             <img id="sh-night" src="catalog/previews/template-night.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async">
             <img id="sh-home" src="catalog/previews/template-smarthome.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async">
             <img id="sh-office" src="catalog/previews/template-office.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async">
+            <div class="spot" id="spot"></div>
           </div>
           <div class="dim" id="dim"></div>
           <div class="label" id="label"><b></b><span></span></div>
@@ -734,17 +739,29 @@ host.onRefresh(<span class="k">async</span> () => {
       label.classList.remove("on"); void label.offsetWidth; label.classList.add("on");
     }
     // Look closely at a part of the screenshot (its box in the 1280 x 800 image), or let go.
-    function zoom(box) {
+    function zoom(box, most = 2.2) {
       if (!box) { cam.style.transform = ""; return; }
       const [x0, y0, x1, y1] = box, cx = (x0 + x1) / 2 / 12.8, cy = (y0 + y1) / 2 / 8;
-      const s = Math.min(2.2, 86 / ((x1 - x0) / 12.8), 86 / ((y1 - y0) / 8));
+      const s = Math.min(most, 86 / ((x1 - x0) / 12.8), 86 / ((y1 - y0) / 8));
       const lim = (s - 1) * 50, tx = Math.max(-lim, Math.min(lim, -s * (cx - 50))), ty = Math.max(-lim, Math.min(lim, -s * (cy - 50)));
       cam.style.transform = `translate(${tx}%, ${ty}%) scale(${s})`;
+    }
+    // Put one card in the light: everything else dims, the camera leans in a little.
+    const spot = $("spot");
+    function light(box) {
+      if (!box) { spot.classList.remove("on"); zoom(null); return; }
+      const [x0, y0, x1, y1] = box, place = { left: x0 / 12.8 + "%", top: y0 / 8 + "%", width: (x1 - x0) / 12.8 + "%", height: (y1 - y0) / 8 + "%" };
+      // Out of the light, it jumps to the new card and fades in there; it only glides between
+      // cards of one picture.
+      if (!spot.classList.contains("on")) { spot.style.transition = "none"; Object.assign(spot.style, place); void spot.offsetWidth; spot.style.transition = ""; }
+      else Object.assign(spot.style, place);
+      spot.classList.add("on");
+      zoom(box, 1.4);
     }
     const pet = $("pet");
     function petTo(x, secs) { pet.style.transition = `left ${secs}s linear`; pet.style.left = x; }
     function reset() {
-      zoom(null); tag(null);
+      zoom(null); tag(null); spot.classList.remove("on");
       ["pill1", "pill2", "pill3", "pal", "dim", "toast"].forEach((id) => on(id, false));
       pet.className = "pet"; pet.style.transition = "none"; pet.style.left = "-90px";
       $("palq").textContent = ""; $("palo1").classList.remove("hot");
@@ -764,21 +781,23 @@ host.onRefresh(<span class="k">async</span> () => {
 
     const typed = "chi 35k phở";
     const SCENES = [
-      { key: "skins", label: "Skins", len: 11, cues: [
-        [0, () => { show("space"); say("Fifteen skins, each a world of its own"); tag("NASA", "Mission control template"); }],
-        [2.2, () => { show("tet"); tag("Tết", "Tết & gia đình template"); }],
-        [4.4, () => { show("rig"); tag("Mecha", "Battle station template"); }],
-        [6.6, () => { show("night"); tag("Lo-fi Café", "Night chill template"); }],
-        [8.8, () => { show("home"); tag("Hextech", "Nhà thông minh template"); }],
+      { key: "overview", label: "Overview", len: 11, cues: [
+        [0, () => { show("space"); say("Overview: everything at a glance", "balanced, nothing louder than the rest"); tag("Mission control", "NASA skin"); }],
+        [2.2, () => { show("tet"); tag("Tết & gia đình", "Tết skin"); }],
+        [4.4, () => { show("rig"); tag("Battle station", "Mecha skin"); }],
+        [6.6, () => { show("night"); tag("Night chill", "Lo-fi Café skin"); }],
+        [8.8, () => { show("home"); tag("Nhà thông minh", "Hextech skin"); }],
       ] },
-      { key: "widgets", label: "Widgets", len: 11.5, cues: [
-        [0, () => { show("tet"); say("46 widgets, each made for one job"); }],
-        [0.7, () => { zoom([16, 62, 632, 412]); tag("Lịch âm", "lunar dates, can chi and good hours"); }],
-        [2.8, () => { zoom([964, 62, 1264, 412]); tag("Gold prices", "SJC, DOJI and PNJ, with 30 days"); }],
-        [4.9, () => { zoom([648, 430, 948, 780]); tag("Exchange rates", "Vietcombank, cash and transfer"); }],
-        [7.0, () => { zoom([964, 430, 1264, 780]); tag("Weather", "now and the week ahead"); }],
-        [9.1, () => { zoom([334, 430, 632, 780]); tag("Notes", "saved as you type"); }],
-        [11, () => { zoom(null); tag(null); }],
+      { key: "specific", label: "Specific", len: 11.5, cues: [
+        [0, () => { show("tet"); say("Specific: one thing up front", "the rest steps back"); }],
+        [0.5, () => { light([964, 62, 1264, 412]); tag("Gold prices", "SJC, DOJI and PNJ, with 30 days"); }],
+        [2.7, () => { light(null); show("space"); }],
+        [3.0, () => { light([648, 430, 948, 782]); tag("Mission time", "your clock and the cities you work with"); }],
+        [5.2, () => { light(null); show("night"); }],
+        [5.5, () => { light([16, 60, 632, 412]); tag("Weather, painted", "your sky, hour by hour"); }],
+        [7.7, () => { light(null); show("rig"); }],
+        [8.0, () => { light([16, 430, 632, 600]); tag("Network", "speed now and over the last minutes"); }],
+        [10.6, () => { light(null); tag(null); }],
       ] },
       { key: "pills", label: "Pills", len: 7, cues: [
         [0, () => { show("rig"); say("Pills keep a number in sight", "floating over any app"); ticking = true; }],
@@ -813,7 +832,7 @@ host.onRefresh(<span class="k">async</span> () => {
       reset();
       scene = i; at = 0; done = 0; ticking = false;
       chips.forEach((c, k) => { c.classList.toggle("on", k === i); c.setAttribute("aria-selected", k === i); c.lastChild.style.width = "0"; });
-      if (still) SCENES[i].cues.slice(0, i === 1 ? 2 : undefined).forEach(([, f]) => f()); // the scene as it ends, no motion
+      if (still) SCENES[i].cues.slice(0, i === 1 ? 2 : undefined).forEach(([, f]) => f()); // a scene at rest, no motion
       else step(0);
     }
     function step(dt) {
