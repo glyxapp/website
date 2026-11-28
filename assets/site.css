@@ -33,6 +33,11 @@
 }
 
 *{box-sizing:border-box}
+/* One site: changing page keeps the header still and cross-fades the rest. */
+@view-transition{navigation:auto}
+html{scrollbar-gutter:stable}
+.nav{view-transition-name:site-nav}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 code,pre{font-family:var(--mono)}
@@ -120,11 +125,11 @@ footer .links{display:flex;gap:22px;margin-left:auto}
 footer a{color:var(--dim);text-decoration:none}
 footer a:hover{color:var(--text)}
 
-@media (max-width:760px){
+@media (max-width:900px){
   .nav-links{display:none}
   .gh{margin-left:auto}
   .steps{grid-template-columns:1fr}
   .grid{grid-template-columns:1fr}
   .search{max-width:none}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
