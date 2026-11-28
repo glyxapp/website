@@ -321,12 +321,18 @@ footer a:hover{color:var(--text)}
       <div class="shot">
         <div class="screen" aria-hidden="true">
           <div class="cam" id="cam">
-            <img id="sh-space" class="on" src="catalog/previews/template-space.jpg" alt="" width="1280" height="800" decoding="async">
-            <img id="sh-tet" src="catalog/previews/template-tet.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async">
-            <img id="sh-rig" src="catalog/previews/template-battlestation.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async">
-            <img id="sh-night" src="catalog/previews/template-night.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async">
-            <img id="sh-home" src="catalog/previews/template-smarthome.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async">
-            <img id="sh-office" src="catalog/previews/template-office.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async">
+            <img id="sh-ai" class="on" src="catalog/previews/template-ai.jpg" alt="" width="1280" height="800" decoding="async">
+            <img id="sh-homelab" data-src="catalog/previews/template-homelab.jpg" alt="" width="1280" height="800" decoding="async">
+            <img id="sh-rig" data-src="catalog/previews/template-battlestation.jpg" alt="" width="1280" height="800" decoding="async">
+            <img id="sh-crypto" data-src="catalog/previews/template-crypto-desk.jpg" alt="" width="1280" height="800" decoding="async">
+            <img id="sh-study" data-src="catalog/previews/template-study.jpg" alt="" width="1280" height="800" decoding="async">
+            <img id="sh-space" data-src="catalog/previews/template-space.jpg" alt="" width="1280" height="800" decoding="async">
+            <img id="sh-morning" data-src="catalog/previews/template-morning.jpg" alt="" width="1280" height="800" decoding="async">
+            <img id="sh-tet" data-src="catalog/previews/template-tet.jpg" alt="" width="1280" height="800" decoding="async">
+            <img id="sh-chinese" data-src="catalog/previews/template-chinese.jpg" alt="" width="1280" height="800" decoding="async">
+            <img id="sh-minimal" data-src="catalog/previews/template-minimal.jpg" alt="" width="1280" height="800" decoding="async">
+            <img id="sh-night" data-src="catalog/previews/template-night.jpg" alt="" width="1280" height="800" decoding="async">
+            <img id="sh-office" data-src="catalog/previews/template-office.jpg" alt="" width="1280" height="800" decoding="async">
             <div class="spot" id="spot"></div>
           </div>
           <div class="dim" id="dim"></div>
@@ -726,8 +732,10 @@ host.onRefresh(<span class="k">async</span> () => {
     if (!cam || !cap || !chipBox) return;
     const say = (title, more) => { cap.innerHTML = more ? `${title} <span>· ${more}</span>` : title; };
     const on = (id, yes) => $(id).classList.toggle("on", yes);
+    const fetchShot = (id) => { const img = $("sh-" + id); if (img && !img.src && img.dataset.src) img.src = img.dataset.src; };
     function show(id) {
-      for (const img of cam.children) {
+      fetchShot(id);
+      for (const img of cam.querySelectorAll("img")) {
         const it = img.id === "sh-" + id;
         img.classList.toggle("on", it);
         if (it && !still) { img.classList.remove("drift"); void img.offsetWidth; img.classList.add("drift"); }
@@ -742,7 +750,7 @@ host.onRefresh(<span class="k">async</span> () => {
     function zoom(box, most = 2.2) {
       if (!box) { cam.style.transform = ""; return; }
       const [x0, y0, x1, y1] = box, cx = (x0 + x1) / 2 / 12.8, cy = (y0 + y1) / 2 / 8;
-      const s = Math.min(most, 86 / ((x1 - x0) / 12.8), 86 / ((y1 - y0) / 8));
+      const s = Math.max(1, Math.min(most, 86 / ((x1 - x0) / 12.8), 86 / ((y1 - y0) / 8)));
       const lim = (s - 1) * 50, tx = Math.max(-lim, Math.min(lim, -s * (cx - 50))), ty = Math.max(-lim, Math.min(lim, -s * (cy - 50)));
       cam.style.transform = `translate(${tx}%, ${ty}%) scale(${s})`;
     }
@@ -781,35 +789,36 @@ host.onRefresh(<span class="k">async</span> () => {
 
     const typed = "chi 35k phở";
     const SCENES = [
-      { key: "overview", label: "Overview", len: 11, cues: [
-        [0, () => { show("space"); say("Overview: everything at a glance", "balanced, nothing louder than the rest"); tag("Mission control", "NASA skin"); }],
-        [2.2, () => { show("tet"); tag("Tết & gia đình", "Tết skin"); }],
+      { key: "overview", label: "Overview", shots: ["ai", "homelab", "rig", "crypto", "study"], len: 11, cues: [
+        [0, () => { show("ai"); say("Overview: everything at a glance", "balanced, nothing louder than the rest"); tag("AI desk", "Neon skin"); }],
+        [2.2, () => { show("homelab"); tag("Home lab", "Phosphor skin"); }],
         [4.4, () => { show("rig"); tag("Battle station", "Mecha skin"); }],
-        [6.6, () => { show("night"); tag("Night chill", "Lo-fi Café skin"); }],
-        [8.8, () => { show("home"); tag("Nhà thông minh", "Hextech skin"); }],
+        [6.6, () => { show("crypto"); tag("Crypto", "Liquid skin"); }],
+        [8.8, () => { show("study"); tag("Study desk", "Mochi skin"); }],
       ] },
-      { key: "specific", label: "Specific", len: 11.5, cues: [
-        [0, () => { show("tet"); say("Specific: one thing up front", "the rest steps back"); }],
-        [0.5, () => { light([964, 62, 1264, 412]); tag("Gold prices", "SJC, DOJI and PNJ, with 30 days"); }],
-        [2.7, () => { light(null); show("space"); }],
-        [3.0, () => { light([648, 430, 948, 782]); tag("Mission time", "your clock and the cities you work with"); }],
-        [5.2, () => { light(null); show("night"); }],
-        [5.5, () => { light([16, 60, 632, 412]); tag("Weather, painted", "your sky, hour by hour"); }],
-        [7.7, () => { light(null); show("rig"); }],
-        [8.0, () => { light([16, 430, 632, 600]); tag("Network", "speed now and over the last minutes"); }],
-        [10.6, () => { light(null); tag(null); }],
+      { key: "specific", label: "Specific", shots: ["space", "morning", "tet", "chinese", "minimal"], len: 12.5, cues: [
+        [0, () => { show("space"); say("Specific: one thing up front", "the rest steps back"); }],
+        [0.4, () => { light([16, 60, 632, 784]); tag("Viewscreen", "Mission control · live Earth from the ISS"); }],
+        [2.6, () => { light(null); show("morning"); }],
+        [2.9, () => { light([648, 60, 1264, 784]); tag("Tin chính", "Buổi sáng · five Vietnamese papers"); }],
+        [5.1, () => { light(null); show("tet"); }],
+        [5.4, () => { light([16, 60, 632, 784]); tag("Lịch âm", "Tết & gia đình · the lunar month, Tết counted down"); }],
+        [7.6, () => { light(null); show("chinese"); }],
+        [7.9, () => { light([16, 60, 632, 784]); tag("HSK 1", "Học tiếng Trung · the whole character sheet"); }],
+        [10.1, () => { light(null); show("minimal"); }],
+        [10.4, () => { light([16, 60, 1264, 414]); tag("Picture of the day", "Minimal desk · a photo across the top"); }],
       ] },
-      { key: "pills", label: "Pills", len: 7, cues: [
+      { key: "pills", label: "Pills", shots: ["rig"], len: 7, cues: [
         [0, () => { show("rig"); say("Pills keep a number in sight", "floating over any app"); ticking = true; }],
         [0.4, () => on("pill1", true)], [0.9, () => on("pill2", true)], [1.4, () => on("pill3", true)],
         [6.6, () => { ticking = false; }],
       ] },
-      { key: "pet", label: "Pet", len: 7.5, cues: [
+      { key: "pet", label: "Pet", shots: ["night"], len: 7.5, cues: [
         [0, () => { show("night"); say("Beagle, a pet that lives on your dashboard"); }],
         [0.3, () => { pet.className = "pet walk"; petTo("58%", 3.6); }],
         [3.9, () => { pet.className = "pet wag"; }],
       ] },
-      { key: "palette", label: "Ctrl K", len: 7.5, cues: [
+      { key: "palette", label: "Ctrl K", shots: ["office"], len: 7.5, cues: [
         [0, () => { show("office"); say("Ctrl K from any app", "type it the way you say it"); }],
         [0.3, () => { on("dim", true); on("pal", true); }],
         ...[...typed].map((_, i) => [0.8 + i * 0.12, () => { $("palq").textContent = typed.slice(0, i + 1); }]),
@@ -829,6 +838,7 @@ host.onRefresh(<span class="k">async</span> () => {
       return b;
     });
     function go(i) {
+      for (const k of [i, (i + 1) % SCENES.length]) SCENES[k].shots.forEach(fetchShot);
       reset();
       scene = i; at = 0; done = 0; ticking = false;
       chips.forEach((c, k) => { c.classList.toggle("on", k === i); c.setAttribute("aria-selected", k === i); c.lastChild.style.width = "0"; });
