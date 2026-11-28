@@ -49,6 +49,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nav-links a:hover,.nav-links a[aria-current]{color:var(--text)}
 .gh{display:flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--border);border-radius:9px;font-size:14px;text-decoration:none}
 .gh:hover{background:var(--surface)}
+.theme{display:grid;place-items:center;width:36px;height:36px;margin-left:-16px;border:1px solid var(--border);border-radius:9px;background:none;color:var(--dim)}
+.theme:hover{background:var(--surface);color:var(--text)}
+.theme .sun,:root[data-dark] .theme .moon{display:none}
+:root[data-dark] .theme .sun{display:block}
 
 .head{position:relative;padding:64px 0 28px}
 .head::before{content:"";position:absolute;inset:-120px 0 auto;height:480px;background:radial-gradient(50% 55% at 30% 30%,var(--glow),transparent 70%);pointer-events:none;z-index:-1}
