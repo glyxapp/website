@@ -970,7 +970,6 @@ host.onRefresh(<span class="k">async</span> () => {
       fling += ((dx * 0.01) / span - fling) * 0.5;
       flingUp += ((dy * 0.01) / span - flingUp) * 0.5;
       flow = [flow[0] + (dx / span - flow[0]) * 0.5, flow[1] + (dy / span - flow[1]) * 0.5];
-      if (still) { pose(); draw(0); }
     });
     const up = () => { drag = null; };
     ico.addEventListener("pointerup", up);
@@ -1188,8 +1187,9 @@ host.onRefresh(<span class="k">async</span> () => {
     addEventListener("resize", size);
     new MutationObserver(size).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     matchMedia("(prefers-color-scheme: light)").addEventListener?.("change", size);
-    if (still) { draw(0); stars(0); addEventListener("resize", () => { draw(0); stars(0); }); return; }
-
+    // Under reduced motion it still turns, at an even third of its cruise (about a minute a
+    // turn, no slowing at the logo): no bobbing, no lights running its edges, no rings through
+    // its grid, and the stars stand still.
     let on = true, last = performance.now();
     new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) { last = performance.now(); requestAnimationFrame(frame); } }).observe(ico);
     function frame(now) {
@@ -1198,7 +1198,7 @@ host.onRefresh(<span class="k">async</span> () => {
       // Slow near the logo, at cruise away from it.
       const away = Math.abs(Math.atan2(Math.sin(theta), Math.cos(theta))), e = Math.min(1, away / 0.8);
       if (!drag) {
-        theta += dt * (SPIN * (0.3 + 0.7 * e * e * (3 - 2 * e)) + fling);
+        theta += dt * ((still ? SPIN * 0.35 : SPIN * (0.3 + 0.7 * e * e * (3 - 2 * e))) + fling);
         fling *= Math.exp(-dt * 1.1);
         let up = nudge[0] + flingUp * dt;
         flingUp *= Math.exp(-dt * 1.1);
@@ -1209,7 +1209,7 @@ host.onRefresh(<span class="k">async</span> () => {
       flow = flow.map((x) => x * Math.exp(-dt * (drag ? 6 : 1.6)));
       pose();
       draw(now / 1000);
-      stars(dt);
+      stars(still ? 0 : dt);
       requestAnimationFrame(frame);
     }
   }
