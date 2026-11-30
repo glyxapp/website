@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try Glyx — Glyx</title>
+<meta name="description" content="Glyx's own widgets running in your browser: a clock, the lunar calendar, a countdown to Tết, vocabulary, to-do, timer, habits and spending.">
+<meta property="og:title" content="Try Glyx — Glyx">
+<meta property="og:description" content="Glyx's own widgets running in your browser, each in its own sandbox.">
+<meta property="og:url" content="https://glyx.org/try/">
+<meta name="theme-color" content="#0d1017">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script>{ let t = "dark"; try { if (localStorage.getItem("glyx-theme") === "light") t = "light"; } catch {} document.documentElement.dataset.theme = t; }</script>
+<style>
+  .seg{display:inline-flex;padding:3px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+  .seg button{height:30px;padding:0 12px;border:0;border-radius:7px;background:transparent;font-size:13.5px;color:var(--dim)}
+  .seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 14px}
+  .bar .grow{flex:1}
+  .bar small{color:var(--faint);font-size:13px}
+
+  /* The window: Glyx's title bar over a grid of cards 6 cells wide, as on a 24-cell page. */
+  .win{border:1px solid var(--border);border-radius:14px;background:var(--bg-2);box-shadow:0 30px 80px -30px rgba(0,0,0,.5);overflow:hidden}
+  .win-top{display:flex;align-items:center;gap:10px;height:40px;padding:0 14px;border-bottom:1px solid var(--border);background:var(--surface);font-size:13.5px}
+  .win-top svg{width:18px;height:18px}
+  .win-top .tab{padding:4px 10px;border-radius:7px;background:var(--surface-2);font-weight:600}
+  .win-top .tab.off{background:none;color:var(--faint);font-weight:500}
+  .win-top .dots{margin-left:auto;display:flex;gap:7px}
+  .win-top .dots i{width:10px;height:10px;border-radius:50%;background:var(--border)}
+  .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:184px;gap:10px;padding:12px;
+    grid-template-areas:"clock calendar vocab" "countdown calendar vocab" "timer todo spending" "habits todo spending" "more more more"}
+  [data-area="clock"]{grid-area:clock} [data-area="calendar"]{grid-area:calendar} [data-area="vocab"]{grid-area:vocab} [data-area="todo"]{grid-area:todo}
+  [data-area="countdown"]{grid-area:countdown} [data-area="timer"]{grid-area:timer} [data-area="spending"]{grid-area:spending} [data-area="habits"]{grid-area:habits}
+  .card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--border);border-radius:11px;background:var(--surface);overflow:hidden}
+  .card > header{display:flex;align-items:center;gap:8px;height:30px;flex:none;padding:0 12px;font-size:12.5px;font-weight:600;color:var(--dim)}
+  .card .box{position:relative;flex:1;min-height:0}
+  .card iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color-scheme:normal}
+  .more-card{grid-area:more;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-content:center;gap:14px 36px;padding:22px 26px}
+  .more-card > div{display:flex;flex-direction:column;justify-content:center;gap:12px}
+  .more-card b{font-size:19px;letter-spacing:-.01em}
+  .more-card p{margin:0;color:var(--dim);font-size:14.5px}
+  .more-card ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;margin:0;padding:0;list-style:none;font-size:14px}
+  .more-card li::before{content:"";display:inline-block;width:6px;height:6px;margin:0 9px 2px 0;border-radius:50%;background:var(--accent)}
+  .more-card .cta{display:flex;flex-wrap:wrap;gap:8px}
+  .btn.soon{opacity:.75;cursor:default}
+  .btn svg{width:16px;height:16px}
+
+  .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:44px 0 0}
+  .how div{padding:18px 20px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+  .how b{display:block;margin-bottom:4px;font-size:15.5px}
+  .how span{color:var(--dim);font-size:14px}
+  .how a{color:var(--accent)}
+
+  @media (max-width:900px){
+    .board{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"clock calendar" "countdown calendar" "vocab todo" "vocab todo" "timer spending" "habits spending" "more more" "more more"}
+    .more-card{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:640px){
+    .board{grid-template-columns:minmax(0,1fr);grid-template-areas:none;padding:8px;gap:8px}
+    .board > .card{grid-area:auto}
+    .board > .card.tall{grid-row:span 2}
+    .board > .more-card{grid-row:span 3}
+    .more-card ul{grid-template-columns:minmax(0,1fr)}
+    .how{grid-template-columns:minmax(0,1fr)}
+    .win-top .tab.off{display:none}
+  }
+</style>
+</head>
+<body data-page="try">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 512 512"><path d="M355.1,333.0Q359.8,333.0 362.1,328.9L370.5,314.5Q372.8,310.5 370.5,306.4L271.3,134.7Q269.0,130.7 264.3,130.7L247.7,130.7Q243.0,130.7 240.7,134.7L141.5,306.4Q139.2,310.5 141.5,314.5L149.9,328.9Q152.2,333.0 156.9,333.0Z" fill="#9A54FE"/><path d="M112.8,297.7Q114.1,301.0 117.6,300.5L130.1,298.8Q133.6,298.4 135.3,295.3L227.9,134.9Q229.7,131.9 228.3,128.6L223.6,117.0Q222.3,113.7 218.8,114.2L71.0,134.3Q66.7,134.9 64.6,138.6L56.9,152.0Q54.7,155.7 56.4,159.7Z" fill="#379DFE"/><path d="M455.6,159.7Q457.3,155.7 455.1,152.0L447.4,138.6Q445.3,134.9 441.0,134.3L293.2,114.2Q289.7,113.7 288.4,117.0L283.7,128.6Q282.3,131.9 284.1,134.9L376.7,295.3Q378.4,298.4 381.9,298.8L394.4,300.5Q397.9,301.0 399.2,297.7Z" fill="#B034C9"/><path d="M287.3,24.9Q284.3,23.2 280.8,22.7L268.3,21.0Q264.8,20.5 264.8,24.1L264.8,85.1Q264.8,89.1 268.3,91.1L280.8,98.3Q284.3,100.3 288.3,100.9L438.3,121.3Q439.8,121.5 439.8,120.0L439.8,114.5Q439.8,113.0 438.5,112.2Z" fill="#3957F4"/><path d="M73.5,112.2Q72.2,113.0 72.2,114.5L72.2,120.0Q72.2,121.5 73.7,121.3L223.7,100.9Q227.7,100.3 231.2,98.3L243.7,91.1Q247.2,89.1 247.2,85.1L247.2,24.1Q247.2,20.5 243.7,21.0L231.2,22.7Q227.7,23.2 224.7,24.9Z" fill="#1CC9FD"/><path d="M362.0,362.2Q364.1,359.4 362.0,356.6L354.3,346.7Q352.1,343.9 348.6,343.9L163.4,343.9Q159.9,343.9 157.7,346.7L150.0,356.6Q147.9,359.4 150.0,362.2L241.3,480.1Q244.0,483.5 248.3,483.5L263.7,483.5Q268.0,483.5 270.7,480.1Z" fill="#E43675"/><path d="M38.5,347.5Q38.5,351.0 39.8,354.3L44.5,365.9Q45.9,369.2 48.9,367.4L101.8,336.9Q105.3,334.9 105.3,330.8L105.3,316.5Q105.3,312.4 103.8,308.7L46.5,168.5Q45.9,167.1 44.5,167.9L39.8,170.6Q38.5,171.4 38.5,172.9Z" fill="#1C77F4"/><path d="M220.9,489.0Q222.3,489.8 223.6,489.0L228.3,486.3Q229.7,485.5 228.7,484.3L136.0,364.6Q133.6,361.4 130.1,359.4L117.6,352.2Q114.1,350.2 110.6,352.2L57.8,382.7Q54.7,384.5 56.9,387.3L64.6,397.2Q66.7,400.0 69.8,401.7Z" fill="#9A34CC"/><path d="M473.5,172.9Q473.5,171.4 472.2,170.6L467.5,167.9Q466.1,167.1 465.5,168.5L408.2,308.7Q406.7,312.4 406.7,316.5L406.7,330.8Q406.7,334.9 410.2,336.9L463.1,367.4Q466.1,369.2 467.5,365.9L472.2,354.3Q473.5,351.0 473.5,347.5Z" fill="#E27405"/><path d="M442.2,401.7Q445.3,400.0 447.4,397.2L455.1,387.3Q457.3,384.5 454.2,382.7L401.4,352.2Q397.9,350.2 394.4,352.2L381.9,359.4Q378.4,361.4 376.0,364.6L283.3,484.3Q282.3,485.5 283.7,486.3L288.4,489.0Q289.7,489.8 291.1,489.0Z" fill="#E2A005"/></symbol>
+  <symbol id="github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="windows" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.5l7.5-1v7H3zm0 13l7.5 1v-7H3zm8.5 1.2L21 21v-8.5h-9.5zm0-15.4v7.2H21V3z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/"><svg><use href="#logo"/></svg>Glyx</a>
+    <nav class="nav-links">
+      <a href="/#features">Features</a>
+      <a href="/#config">Config</a>
+      <a href="/#plugins">Plugins</a>
+      <a href="/templates/">Templates</a>
+      <a href="/widgets/">Widgets</a>
+    </nav>
+    <a class="gh" href="https://github.com/glyxapp"><svg class="i"><use href="#github"/></svg>GitHub</a>
+    <button class="theme" id="themeBtn" type="button" aria-label="Switch theme"><svg class="i sun"><use href="#i-sun"/></svg><svg class="i moon"><use href="#i-moon"/></svg></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="head">
+    <div class="eyebrow">Try it</div>
+    <h1>Real widgets, running in your browser.</h1>
+    <p class="lead">These are the widgets that ship inside Glyx, unchanged, each in its own sandbox. Add a task, log a coffee, take the quiz: what you type stays in this browser.</p>
+  </div>
+
+  <div class="bar">
+    <div class="seg" role="group" aria-label="Widget language">
+      <button type="button" data-lang="en-US">English</button>
+      <button type="button" data-lang="vi-VN">Tiếng Việt</button>
+    </div>
+    <span class="grow"></span>
+    <small id="ver"></small>
+    <button class="btn quiet" id="reset" type="button">Start over</button>
+  </div>
+
+  <div class="win">
+    <div class="win-top" aria-hidden="true">
+      <svg><use href="#logo"/></svg>
+      <span class="tab" id="tabName">Home</span>
+      <span class="tab off" id="tabWork">Work</span>
+      <span class="tab off" id="tabMoney">Money</span>
+      <span class="dots"><i></i><i></i><i></i></span>
+    </div>
+    <div class="board" id="board">
+      <section class="card more-card" id="more">
+        <div>
+          <b>Forty more on your desktop.</b>
+          <p>These eight need nothing but a browser. The rest live in Glyx, where the app fetches their data and shows what matters above your other windows.</p>
+        </div>
+        <div>
+        <ul>
+          <li>CPU, network and battery</li>
+          <li>Claude and ChatGPT quota</li>
+          <li>Pull requests, CI, Jira, Sentry</li>
+          <li>Gold, stocks and bank rates</li>
+          <li>Weather and the painted sky</li>
+          <li>News, Hacker News, releases</li>
+        </ul>
+        <div class="cta">
+          <span class="btn primary soon" aria-disabled="true"><svg><use href="#windows"/></svg>Coming soon for Windows</span>
+          <a class="btn" href="https://github.com/glyxapp"><svg><use href="#github"/></svg>Follow on GitHub</a>
+        </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="how">
+    <div><b>The same code as the app</b><span>Each card is a widget's folder from Glyx, HTML and JavaScript, loaded as it is in the app.</span></div>
+    <div><b>Sandboxed</b><span>A widget cannot reach the network, your files or the other cards. It asks the host, and the host checks what its manifest allows.</span></div>
+    <div><b>Yours to write</b><span>No build step, one manifest. <a href="https://github.com/glyxapp/glyx#write-a-widget">Write a widget</a> and try it the same way.</span></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="/" style="font-size:15px"><svg style="width:22px;height:22px"><use href="#logo"/></svg>Glyx</a>
+    <span>MIT licensed · Made by Cleon</span>
+    <div class="links">
+      <a href="/templates/">Templates</a>
+      <a href="/widgets/">Widgets</a>
+      <a href="https://github.com/glyxapp">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// Dark unless the visitor chose light; the choice is shared with the rest of glyx.org.
+(() => {
+  const root = document.documentElement, btn = document.getElementById("themeBtn");
+  const isDark = () => root.dataset.theme !== "light";
+  const mark = () => { root.toggleAttribute("data-dark", isDark()); btn.setAttribute("aria-label", isDark() ? "Switch to light mode" : "Switch to dark mode"); };
+  mark();
+  btn.addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    try { localStorage.setItem("glyx-theme", root.dataset.theme); } catch {}
+    mark();
+  });
+})();
+</script>
+<script type="module">
+// The page plays Glyx's shell for eight cards: each runs a widget's own page with the real SDK in
+// a sandboxed frame, and the dev host of the Glyx repo (host-core.js, built by tools/build-try.mjs)
+// answers its calls. What a widget keeps stays in this browser's localStorage. No network: a
+// widget that asks for it hears OFFLINE, as Glyx would answer without one.
+import { devHost, contextFor } from "/try/host-core.js";
+
+const $ = (id) => document.getElementById(id);
+const read = (k, d) => { try { return JSON.parse(localStorage.getItem(`glyx-try:${k}`)) ?? d; } catch { return d; } };
+const keep = (k, v) => { try { localStorage.setItem(`glyx-try:${k}`, JSON.stringify(v)); } catch {} };
+const params = new URLSearchParams(location.search);
+
+// The visitor's own time zone (Glyx uses the computer's).
+const ZONE = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+/** Today in the visitor's time zone, as Habits counts days (days since 1970-01-01). */
+function today() {
+  const [y, m, d] = new Intl.DateTimeFormat("en-CA", { timeZone: ZONE, year: "numeric", month: "2-digit", day: "2-digit" }).format(Date.now()).split("-").map(Number);
+  return Date.UTC(y, m - 1, d) / 86400000;
+}
+/** Three habits with three weeks behind them, for a first visit: the list Habits keeps. */
+function habits(l) {
+  const t = today();
+  const back = (skip) => Array.from({ length: 21 }, (_, i) => t - 21 + i).filter((d, i) => !skip(i));
+  const item = (n, name, times, days) => ({ id: `try${n}`, at: Date.now() - 21 * 86400000, name, ...(times ? { times } : {}), from: t - 21, days });
+  return [
+    item(1, l === "vi" ? "Đọc 20 phút" : "Read for 20 minutes", null, back((i) => i % 6 === 4)),
+    item(2, l === "vi" ? "Tập thể dục" : "Exercise", 3, back((i) => i % 7 > 2)),
+    item(3, l === "vi" ? "Ôn từ vựng" : "Review words", null, back((i) => i < 9 || i === 15)),
+  ];
+}
+
+// The cards. Options and variants are the widgets' own presets, in the visitor's language; `state`
+// is what a widget starts with, `seed` what is typed into it through its own command, both once.
+const CARDS = [
+  { id: "glyx.clock", cols: 6, rows: 4, title: { en: "Clock", vi: "Đồng hồ" }, config: () => ({}) },
+  { id: "glyx.calendar", cols: 6, rows: 8, title: { en: "Lunar calendar", vi: "Lịch âm" }, variant: "day", config: (l) => ({ lunar: true, upcoming: 1, events: [{ date: "L 01-01", label: l === "vi" ? "Tết Nguyên Đán" : "Lunar New Year" }] }) },
+  { id: "glyx.vocab", cols: 6, rows: 8, title: { en: "Quick quiz", vi: "Đố nhanh" }, variant: "quiz", config: () => ({ language: "en", cefr: "a1" }) },
+  { id: "glyx.todo", cols: 6, rows: 8, title: { en: "To-do", vi: "Việc cần làm" }, config: () => ({}), seed: { command: "add", en: ["Pick a template", "Try the quiz", "Follow Glyx on GitHub"], vi: ["Chọn một template", "Thử đố nhanh", "Theo dõi Glyx trên GitHub"] } },
+  { id: "glyx.countdown", cols: 6, rows: 4, title: { en: "Almost there", vi: "Sắp tới rồi" }, config: (l) => ({ events: [{ date: "mon-fri 17:30", label: l === "vi" ? "Giờ về" : "End of the work day" }, { date: "sat", label: l === "vi" ? "Cuối tuần" : "Weekend" }, { date: "*-05", label: l === "vi" ? "Ngày lương" : "Payday" }] }) },
+  { id: "glyx.timer", cols: 6, rows: 4, title: { en: "Pomodoro", vi: "Pomodoro" }, variant: "pomodoro", config: () => ({ focus: 25, shortBreak: 5, longBreak: 15 }) },
+  { id: "glyx.spending", cols: 6, rows: 8, title: { en: "Spending", vi: "Chi tiêu" }, config: () => ({}), seed: { command: "add", en: ["35k pho", "45k coffee", "1.2m electricity"], vi: ["35k phở", "45k cà phê", "1,2tr tiền điện"] } },
+  { id: "glyx.habits", cols: 6, rows: 4, title: { en: "Habits", vi: "Thói quen" }, config: () => ({}), state: { "habits:default": habits } },
+];
+// The theme tokens Glyx gives a page (tools/plugin-dev/harness.js).
+const THEMES = {
+  dark: { "--surface": "#171b25", "--surface-2": "#1e2330", "--hover": "#242a39", "--border": "#283041", "--text": "#dde2ee", "--dim": "#8a93a8", "--faint": "#596178", "--accent": "#7aa2f7", "--on-accent": "#0c1020", "--up": "#7fd18b", "--down": "#f2777a", "--grid-line": "rgba(138,147,168,.18)" },
+  light: { "--surface": "#ffffff", "--surface-2": "#f2f4f8", "--hover": "#e8ebf2", "--border": "#dfe3ec", "--text": "#1d2330", "--dim": "#5d667a", "--faint": "#8a93a6", "--accent": "#3b6fe0", "--on-accent": "#ffffff", "--up": "#1f9d55", "--down": "#d64545", "--grid-line": "rgba(80,90,110,.14)", "--series-3": "#c8901a" },
+};
+const scheme = () => (document.documentElement.dataset.theme === "light" ? "light" : "dark");
+const theme = () => Object.assign({ scheme: scheme(), skin: "glyx" }, THEMES[scheme()]);
+
+let lang = read("lang", null) || ((navigator.language || "").toLowerCase().startsWith("vi") ? "vi-VN" : "en-US");
+const short = () => (lang.startsWith("vi") ? "vi" : "en");
+
+const [{ glyx, widgets }, sdk] = await Promise.all([
+  fetch("/try/widgets.json").then((r) => r.json()),
+  fetch("/try/sdk/glyx-sdk.js").then((r) => r.text()),
+]);
+$("ver").textContent = `Widgets from Glyx ${glyx}`;
+
+// A message to the visitor: what a widget would show as a toast or a Windows notification.
+let toastTimer = 0;
+function toast(title, text) {
+  const t = $("toast");
+  t.replaceChildren(Object.assign(document.createElement("b"), { textContent: title }), document.createTextNode(` ${text}`));
+  t.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("on"), 3800);
+}
+
+const board = $("board");
+const live = [];
+
+function mount(card, el) {
+  const m = widgets[card.id];
+  const title = card.title[short()];
+  el.querySelector("header span").textContent = title;
+  const box = el.querySelector(".box");
+  const alarms = new Map();
+  const s = { card, el, frame: null, seq: 0, last: "" };
+  const post = (msg) => s.frame?.contentWindow?.postMessage(Object.assign({ glyx: 1 }, msg), "*");
+  s.post = post;
+  let store = read(`${card.id}:store`, null);
+  if (!store) {
+    store = { states: {} };
+    for (const [key, make] of Object.entries(card.state || {})) store.states[key] = { value: make(short()), rev: 1, epoch: "dev", v: 1 };
+  }
+  s.host = devHost(m, {
+    sdk,
+    config: Object.assign({}, card.config(short()), read(`${card.id}:config`, {})),
+    store,
+    instance: card.id,
+    send: (e) => post(e),
+    confirm: (text) => window.confirm(text),
+    saved: (store) => keep(`${card.id}:store`, store),
+    configSaved: (config) => keep(`${card.id}:config`, config),
+    log: (kind, what) => {
+      if (kind === "toast" || kind === "notify") toast(title, String(what));
+      else if (kind === "openUrl" && /^https:\/\//.test(what)) window.open(what, "_blank", "noopener");
+    },
+  });
+  s.alarm = (name, at) => {
+    clearTimeout(alarms.get(name));
+    const wait = Math.max(0, Number(at) - Date.now());
+    if (wait < 2 ** 31) alarms.set(name, setTimeout(() => post({ event: "alarm", data: { name, at } }), wait));
+  };
+  s.unalarm = (name) => (clearTimeout(alarms.get(name)), alarms.delete(name));
+  s.context = () => {
+    const r = box.getBoundingClientRect();
+    return Object.assign(contextFor({ mode: "card", locale: lang, timeZone: ZONE, cols: card.cols, rows: card.rows, px: [Math.round(r.width), Math.round(r.height)], apiVersion: m.apiVersion }), { variant: card.variant || null, instance: card.id });
+  };
+  const frame = document.createElement("iframe");
+  // As in Glyx: scripts and forms, an opaque origin. ?sandbox=0 for a browser that loads no
+  // sandboxed frame.
+  if (params.get("sandbox") !== "0") frame.sandbox = "allow-scripts allow-forms";
+  frame.title = title;
+  frame.src = `/try/p/${card.id}/${m.entry || "index.html"}`;
+  frame.onload = () => {
+    post({ event: "theme", data: theme() });
+    post({ event: "context", data: s.context() });
+    post({ event: "refresh", data: "init" });
+  };
+  s.frame = frame;
+  box.replaceChildren(frame);
+  return s;
+}
+
+// The first visit: a few lines typed into To-do and Spending through their own commands, the way
+// the command palette would, one after the other. A command the page cannot take yet (its handler
+// is not set up) is sent again a little later; once all went in, never again.
+function seed(s) {
+  const plan = s.card.seed;
+  if (!plan || s.seeding || read(`${s.card.id}:seeded`, false)) return;
+  s.seeding = { left: plan[short()].slice(), tries: 0 };
+  next(s);
+}
+function next(s) {
+  const left = s.seeding?.left;
+  if (!left?.length) return left && (keep(`${s.card.id}:seeded`, true), (s.seeding = null));
+  s.post({ event: "command", data: { id: s.card.seed.command, text: left[0], seq: ++s.seq } });
+}
+function seeded(s, ok) {
+  if (!s.seeding) return;
+  if (ok) (s.seeding.left.shift(), (s.seeding.tries = 0), next(s));
+  else if (++s.seeding.tries < 20) setTimeout(() => next(s), 300);
+  else s.seeding = null;
+}
+
+function build() {
+  for (const s of live) s.el.remove();
+  live.length = 0;
+  const more = $("more");
+  for (const card of CARDS) {
+    const el = document.createElement("section");
+    el.className = `card${card.rows >= 8 ? " tall" : ""}`;
+    // Its place on the board (the grid's areas are named after the widgets).
+    el.dataset.area = card.id.slice(5);
+    el.innerHTML = "<header><span></span></header><div class=\"box\"></div>";
+    board.insertBefore(el, more);
+    live.push(mount(card, el));
+  }
+  for (const b of document.querySelectorAll("[data-lang]")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+  const vi = short() === "vi";
+  $("tabName").textContent = vi ? "Trang chủ" : "Home";
+  $("tabWork").textContent = vi ? "Công việc" : "Work";
+  $("tabMoney").textContent = vi ? "Tiền" : "Money";
+}
+
+addEventListener("message", async (e) => {
+  const s = live.find((x) => x.frame && e.source === x.frame.contentWindow);
+  const m = e.data;
+  if (!s || !m || m.glyx !== 1) return;
+  if (typeof m.id === "number" && m.method) {
+    try {
+      if (m.method === "alarm.set") s.alarm(String(m.args?.name ?? ""), m.args?.at);
+      if (m.method === "alarm.cancel") s.unalarm(String(m.args?.name ?? ""));
+      const result = await s.host.answer(m.method, m.args, "card:1");
+      s.post({ id: m.id, ok: true, result });
+    } catch (err) {
+      s.post({ id: m.id, ok: false, error: { code: err.code || "INTERNAL", message: String(err.message || err) } });
+    }
+  } else if (m.type === "ready") {
+    setTimeout(() => seed(s), 300);
+  } else if (m.type === "commandDone") {
+    seeded(s, m.ok === true);
+  } else if (m.type === "openApp" || m.type === "openPanel") {
+    toast(s.card.title[short()], short() === "vi" ? "mở thành một màn hình riêng trong Glyx." : "opens as a full screen in Glyx.");
+  }
+});
+
+// The cards' size and the site's theme, told again when they change.
+new ResizeObserver(() => {
+  for (const s of live) {
+    const c = s.context();
+    const k = c.px.join("x");
+    if (k !== s.last) (s.last = k), s.post({ event: "context", data: c });
+  }
+}).observe(board);
+new MutationObserver(() => {
+  for (const s of live) s.post({ event: "theme", data: theme() });
+}).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+for (const b of document.querySelectorAll("[data-lang]")) {
+  b.addEventListener("click", () => {
+    if (b.dataset.lang === lang) return;
+    lang = b.dataset.lang;
+    keep("lang", lang);
+    build();
+  });
+}
+$("reset").addEventListener("click", () => {
+  if (!window.confirm("Clear what you added here and start over?")) return;
+  try { for (const k of Object.keys(localStorage)) if (k.startsWith("glyx-try:") && k !== "glyx-try:lang") localStorage.removeItem(k); } catch {}
+  location.reload();
+});
+
+build();
+</script>
+</body>
+</html>
