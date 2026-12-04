@@ -16,8 +16,8 @@ beforeEach(() => {
     FORM_ACTION: "https://docs.google.com/forms/d/e/X/formResponse",
     ENTRY_KIND: "entry.1", ENTRY_MESSAGE: "entry.2", ENTRY_CONTACT: "entry.3", ENTRY_VERSION: "entry.4", ENTRY_ATTACHMENTS: "entry.5",
     SHOTS: {
-      put: async (k, v, o) => stored.set(k, { body: new Uint8Array(v), httpMetadata: o.httpMetadata }),
-      get: async (k) => stored.get(k) || null,
+      put: async (k, v, o) => stored.set(k, { value: v, metadata: o.metadata, ttl: o.expirationTtl }),
+      getWithMetadata: async (k) => stored.get(k) || { value: null, metadata: null },
     },
   };
   globalThis.fetch = async (url, init) => {
@@ -45,6 +45,7 @@ test("a note with pictures stores them and passes links on to the form", async (
   assert.deepEqual(await r.json(), { ok: true, shots: 2 });
   assert.equal(r.headers.get("access-control-allow-origin"), "https://glyx.org");
   assert.equal(stored.size, 2);
+  assert.equal([...stored.values()][0].ttl, 180 * 86400);
   assert.equal(posted.length, 1);
   const b = posted[0].body;
   assert.equal(b.get("entry.1"), "bug");

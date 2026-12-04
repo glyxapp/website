@@ -1,5 +1,5 @@
 // glyx.org/feedback/'s quick note with screenshots, anonymously: the page posts the note and up
-// to MAX_FILES pictures here; the pictures go to R2 under a random name, and the note goes on to
+// to MAX_FILES pictures here; the pictures go to Workers KV under a random name, kept KEEP_DAYS, and the note goes on to
 // the Google Form the page uses without pictures, with a link to each picture in Attachments. So
 // every note ends up in one Sheet. Nothing here keeps the sender's IP address or anything else
 // about them. Setup: README.md beside this folder.
@@ -7,6 +7,8 @@
 /** Pictures in one note, and the size of each. */
 export const MAX_FILES = 3;
 export const MAX_BYTES = 5 * 1024 * 1024;
+/** Days a picture is kept: KV deletes it by itself after that. */
+export const KEEP_DAYS = 180;
 /** Characters kept of each text field. */
 const MAX_TEXT = { kind: 20, message: 4000, contact: 200, version: 40 };
 
@@ -84,7 +86,7 @@ async function note(req, env, headers) {
   const links = [];
   for (const { bytes, kind } of shots) {
     const key = `${day}/${crypto.randomUUID()}.${kind.ext}`;
-    await env.SHOTS.put(key, bytes, { httpMetadata: { contentType: kind.type } });
+    await env.SHOTS.put(key, bytes, { metadata: { type: kind.type }, expirationTtl: KEEP_DAYS * 86400 });
     links.push(`${env.PUBLIC_URL.replace(/\/$/, "")}/shot/${key}`);
   }
 
@@ -105,11 +107,11 @@ async function note(req, env, headers) {
 async function shot(path, env) {
   const key = decodeURIComponent(path.slice("/shot/".length));
   if (!/^\d{4}-\d{2}-\d{2}\/[0-9a-f-]{36}\.(png|jpg|gif|webp)$/.test(key)) return new Response("Not found", { status: 404 });
-  const obj = await env.SHOTS.get(key);
-  if (!obj) return new Response("Not found", { status: 404 });
-  return new Response(obj.body, {
+  const { value, metadata } = await env.SHOTS.getWithMetadata(key, { type: "arrayBuffer" });
+  if (!value) return new Response("Not found", { status: 404 });
+  return new Response(value, {
     headers: {
-      "content-type": obj.httpMetadata?.contentType || "application/octet-stream",
+      "content-type": metadata?.type || "application/octet-stream",
       "cache-control": "private, max-age=86400",
       "x-content-type-options": "nosniff",
       "content-security-policy": "default-src 'none'",

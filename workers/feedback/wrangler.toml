@@ -3,8 +3,10 @@ name = "glyx-feedback"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
 
-# Where the worker answers. Add a custom domain (feedback.glyx.org) in the dashboard, or keep the
-# *.workers.dev address wrangler prints, and put the same address here and in the page's CONFIG.upload.
+# Where the worker answers: feedback.glyx.org, which deploy sets up (DNS record and certificate).
+# The same address is in PUBLIC_URL and the page's CONFIG.upload.
+routes = [{ pattern = "feedback.glyx.org", custom_domain = true }]
+
 [vars]
 PUBLIC_URL = "https://feedback.glyx.org"
 ALLOW_ORIGIN = "https://glyx.org"
@@ -16,14 +18,14 @@ ENTRY_CONTACT = "entry.1671464184"
 ENTRY_VERSION = "entry.650100820"
 ENTRY_ATTACHMENTS = "entry.908758715"
 
-[[r2_buckets]]
+# The pictures, each kept 180 days (KEEP_DAYS). KV, not R2: R2 needs a payment method on the account.
+[[kv_namespaces]]
 binding = "SHOTS"
-bucket_name = "glyx-feedback-shots"
+id = "470e74dae2014e58879a9c1c0e06aa6d"
 
 # At most 5 notes a minute from one connection.
-[[unsafe.bindings]]
+[[ratelimits]]
 name = "LIMITER"
-type = "ratelimit"
 namespace_id = "1001"
 simple = { limit = 5, period = 60 }
 
