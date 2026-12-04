@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Glyx — A small dashboard for your Windows desktop</title>
-<meta name="description" content="Glyx is a free, open-source dashboard for Windows 10 and 11: weather, to-dos, markets, news, notes and mini apps in one small window. Every widget is a sandboxed plugin.">
+<meta name="description" content="Glyx is a free, open-source dashboard for Windows 10 and 11: Claude and ChatGPT quota, typing stats, a Pomodoro timer, the lunar calendar, to-dos and mini apps in one small window. Every widget is a sandboxed plugin.">
 <meta property="og:title" content="Glyx — A small dashboard for your Windows desktop">
-<meta property="og:description" content="Weather, to-dos, markets, news and notes in one small window. Free and open source.">
+<meta property="og:description" content="Claude and ChatGPT quota, a focus timer, the lunar calendar and your to-dos in one small window. Free and open source.">
 <meta property="og:url" content="https://glyx.org/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://glyx.org/assets/shots/board-ai.webp">
@@ -107,10 +107,10 @@ h1 em{font-style:normal;background:linear-gradient(100deg,var(--accent) 10%,var(
 .frame{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#0b0e14;box-shadow:var(--shadow)}
 .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
 .frame img.on{opacity:1}
-.skins{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:22px}
-.skin{font:inherit;font-size:13.5px;padding:6px 14px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--dim);cursor:pointer;position:relative;overflow:hidden}
+.skins{display:flex;justify-content:center;flex-wrap:nowrap;gap:8px;margin:22px auto 0;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.skins::-webkit-scrollbar{display:none}
+.skin{flex:none;white-space:nowrap;font:inherit;font-size:13.5px;padding:6px 14px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--dim);cursor:pointer;position:relative;overflow:hidden}
 .skin:hover{color:var(--text)}
-.skin small{margin-left:6px;font-size:11.5px;color:var(--faint);font-weight:500}
 .skin.on{color:var(--text);border-color:color-mix(in srgb,var(--accent) 60%,transparent);background:var(--accent-soft);font-weight:600}
 .skin.on::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--accent);transform-origin:left;animation:fill var(--dur,5s) linear forwards}
 .skins.held .skin.on::after{animation:none;transform:none}
@@ -138,15 +138,6 @@ h3{margin:0 0 6px;font-size:18px;letter-spacing:-.01em}
 .shot.wide{max-width:1040px;margin:40px auto 0}
 .kbd{display:inline-block;padding:0 7px;border:1px solid var(--border);border-bottom-width:2px;border-radius:6px;font:12.5px/1.7 var(--mono);background:var(--surface);color:var(--text)}
 
-/* Spotlight */
-.spot{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
-.sp{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:18px;background:var(--surface);overflow:hidden;min-width:0}
-.sp.wide{grid-column:span 2}
-.sp .pics{display:flex;gap:12px;padding:20px 20px 0;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 10%,var(--bg-2)),var(--surface));justify-content:center;align-items:flex-start;overflow:hidden;height:300px}
-.sp .pics img{display:block;width:auto;height:330px;border-radius:12px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
-.sp .pics img.big{width:100%;max-width:620px;height:auto}
-.sp .txt{padding:20px 24px 24px}
-.sp .txt p{margin:0;color:var(--dim);font-size:15px}
 /* Pills */
 .shot.pills{background:none;border-radius:14px}
 /* The beagle */
@@ -221,10 +212,6 @@ footer a{color:var(--dim);text-decoration:none}
 footer a:hover{color:var(--text)}
 
 @media (max-width:900px){
-  .spot{grid-template-columns:1fr}
-  .sp.wide{grid-column:auto}
-  .sp .pics{height:240px}
-  .sp .pics img{height:270px}
   .nav-links{display:none}
   .gh{margin-left:auto}
   .row,.row.flip,.dl{grid-template-columns:1fr;gap:32px}
@@ -286,7 +273,7 @@ footer a:hover{color:var(--text)}
         <div class="hero-copy">
           <a class="pill" href="https://github.com/glyxapp/glyx/releases/latest" data-notes><b data-ver>New</b> Glyx 1.0 is out · release notes</a>
           <h1>Your day,<br><em>at a glance.</em></h1>
-          <p class="lead">A small dashboard for your Windows desktop. Weather, to-dos, markets, news and notes in one window, arranged the way you like.</p>
+          <p class="lead">A small dashboard for your Windows desktop. Your Claude and ChatGPT quota, a focus timer, the lunar calendar, your to-dos and the weather in one window, arranged the way you like.</p>
           <div class="cta">
             <a class="btn primary" href="https://github.com/glyxapp/glyx/releases/latest" data-dl><svg class="i"><use href="#windows"/></svg><span class="two">Download for Windows<small data-dl-meta>Windows 10 and 11 · free</small></span></a>
             <a class="btn ghost" href="/try/">Try it in your browser</a>
@@ -298,42 +285,14 @@ footer a:hover{color:var(--text)}
 
       <div class="stage">
         <a class="walker walk" id="walker" href="#pet" aria-label="Meet the beagle"></a>
-        <div class="frame" id="frame" role="img" aria-label="Real screenshots of Glyx: nine dashboards with different widgets, layouts and skins, taking turns"></div>
+        <div class="frame" id="frame" role="img" aria-label="Real screenshots of Glyx: eight dashboards with different widgets, layouts and skins, taking turns"></div>
         <div class="skins" id="skins" role="group" aria-label="Skins"></div>
-        <p class="skin-note">Real screenshots: nine dashboards, each with its own widgets, layout and skin.</p>
+        <p class="skin-note">Real screenshots: eight dashboards, each with its own widgets, layout and skin.</p>
       </div>
     </div>
   </div>
 
   <section id="features">
-    <div class="wrap">
-      <div class="center">
-        <div class="eyebrow">What it does best</div>
-        <h2>The things you glance at all day.</h2>
-        <p class="sub">A few widgets you will not find in other dashboards.</p>
-      </div>
-      <div class="spot">
-        <div class="sp wide">
-          <div class="pics"><img src="assets/shots/w-claude.webp" width="520" height="609" loading="lazy" decoding="async" alt="Claude usage: 5-hour and weekly quota with reset times, a week chart and tokens today"><img src="assets/shots/w-chatgpt.webp" width="520" height="609" loading="lazy" decoding="async" alt="ChatGPT usage: Codex 5-hour and weekly quota with reset times and tokens today"></div>
-          <div class="txt"><h3>Claude and ChatGPT quota</h3><p>Your 5-hour and weekly limits for Claude Code and Codex, when they reset, whether you are on pace, and the tokens you used today.</p></div>
-        </div>
-        <div class="sp">
-          <div class="pics"><img src="assets/shots/w-typing.webp" width="520" height="609" loading="lazy" decoding="async" alt="Typing: keys and words today, words per minute and a chart of the day"></div>
-          <div class="txt"><h3>Typing</h3><p>Keys and words today and your words per minute. It counts presses, never which keys.</p></div>
-        </div>
-        <div class="sp">
-          <div class="pics"><img src="assets/shots/w-pomodoro.webp" width="520" height="609" loading="lazy" decoding="async" alt="Timer in Pomodoro mode: a 50-minute focus round running"></div>
-          <div class="txt"><h3>Pomodoro</h3><p>Focus rounds and breaks toward a daily goal. The countdown can float over your work.</p></div>
-        </div>
-        <div class="sp wide">
-          <div class="pics"><img src="assets/shots/app-lunar-calendar.webp" class="big" width="1400" height="875" loading="lazy" decoding="async" alt="The Lunar calendar mini app: a month with lunar dates and the details of today"></div>
-          <div class="txt"><h3>Lunar calendar · Âm lịch</h3><p>Lunar dates beside the solar ones, can chi, solar terms, good hours, and a reminder before rằm, mùng 1 and the dates you add.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="pills" style="padding-top:20px">
     <div class="wrap row">
       <div>
         <div class="eyebrow">Pills</div>
@@ -559,16 +518,16 @@ footer a:hover{color:var(--text)}
 
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // The hero: real screenshots of nine dashboards, each its own widgets, layout and skin, taking
+  // The hero: real screenshots of eight dashboards, each its own widgets, layout and skin, taking
   // turns while on screen. [file, name, skin]
   const SKINS = [
     ["ai", "AI desk", "Neon 84"], ["lunar", "Lịch âm", "Tết"], ["study", "Study", "Mochi"], ["daily", "Today", "Aurora"],
     ["servers", "Homelab", "Mission Control"], ["evening", "Evening", "Lo-fi Café"], ["morning", "Morning", "Grove"],
-    ["work", "Work", "Paper"], ["markets", "Markets", "Ocean"],
+    ["work", "Work", "Paper"],
   ];
   const frame = document.getElementById("frame"), box = document.getElementById("skins");
   const DUR = 5000;
-  let at = 0, timer = 0, held = still, seen = true;
+  let at = 0, timer = 0, resume = 0, held = still, seen = true;
   const imgs = SKINS.map(([id], i) => {
     const img = new Image(1600, 1000);
     img.alt = "";
@@ -581,9 +540,8 @@ footer a:hover{color:var(--text)}
     const b = document.createElement("button");
     b.type = "button"; b.className = "skin" + (i ? "" : " on"); b.textContent = name;
     b.title = `Skin: ${skin}`;
-    b.append(Object.assign(document.createElement("small"), { textContent: skin }));
     b.setAttribute("aria-pressed", String(!i));
-    b.onclick = () => { held = true; box.classList.add("held"); show(i); };
+    b.onclick = () => { held = true; box.classList.add("held"); show(i); clearTimeout(resume); if (!still) resume = setTimeout(() => { held = false; box.classList.remove("held"); schedule(); }, 12000); };
     box.append(b);
     return b;
   });
@@ -598,6 +556,7 @@ footer a:hover{color:var(--text)}
       chips.forEach((c, j) => { c.classList.toggle("on", j === i); c.setAttribute("aria-pressed", String(j === i)); });
       // Restart the chip's progress bar.
       const c = chips[i]; c.classList.remove("on"); void c.offsetWidth; c.classList.add("on");
+      if (box.scrollWidth > box.clientWidth) box.scrollTo({ left: c.offsetLeft - box.offsetLeft - (box.clientWidth - c.offsetWidth) / 2, behavior: still ? "auto" : "smooth" });
       load((i + 1) % imgs.length);
       schedule();
     };
