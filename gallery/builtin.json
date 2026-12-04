@@ -1,0 +1,454 @@
+{
+ "plugins": [
+  {
+   "id": "glyx.agenda",
+   "name": "Agenda",
+   "description": "Your meetings from calendar subscription links (iCal / ICS) such as Google Calendar's secret address or Outlook's published calendar, with a countdown, a Join button for Teams, Meet, Zoom and Webex, and reminders (no sign-in)",
+   "icon": "w-calendar",
+   "category": "productivity",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.ai-cost",
+   "name": "API cost",
+   "description": "What your organization spent on the Claude API and the OpenAI API this month, against your budget, day by day for 30 days and by model, from their cost APIs with an admin key of each (Anthropic's data lags a few hours)",
+   "icon": "w-chart",
+   "category": "system",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.air",
+   "name": "Air quality",
+   "description": "Air quality index (AQI) now and for the next hours, with PM2.5, PM10 and other pollutants and what to do about it, from Open-Meteo (no API key)",
+   "icon": "w-wind",
+   "category": "data",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.assistant",
+   "name": "Assistant",
+   "description": "Answers your questions in a drawer beside the dashboard (✦ or Ctrl+J), with your own Anthropic or OpenAI key, about your dashboard and the notes you mark too if you let it",
+   "icon": null,
+   "category": "other",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.authenticator",
+   "name": "Authenticator",
+   "description": "Two-step sign-in codes (TOTP), like the authenticator app on your phone, for GitHub, Google, Microsoft, AWS, banks and any site that shows a QR code. Add an account from a QR code on screen, a picture, an otpauth:// link, a Google Authenticator export, or by typing the key. Click a code to copy it. Keys stay in Windows Credential Manager on this PC, never in glyx.yml or a backup.",
+   "icon": "w-lock",
+   "category": "productivity",
+   "app": "Authenticator",
+   "widget": true
+  },
+  {
+   "id": "glyx.bank-rates",
+   "name": "Bank exchange rates",
+   "description": "Vietcombank's exchange rates for the currencies you pick: cash buy, transfer buy and sell, in đồng, with the change since the day before and the time of the bank's list (no API key)",
+   "icon": "w-coin",
+   "category": "data",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.battery",
+   "name": "Battery",
+   "description": "The laptop's battery: how full it is, charging or not, the time left and the last half hour, with a notice when it runs low",
+   "icon": "w-battery",
+   "category": "system",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.bookmarks",
+   "name": "Bookmarks",
+   "description": "Your links in groups, as a list or a grid of tiles",
+   "icon": "w-bookmark",
+   "category": "productivity",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.breaks",
+   "name": "Breaks",
+   "description": "Reminds you to stand up after a long stretch at the keyboard, and to rest your eyes. A pause without typing counts as a break. Reads only how many keys are pressed, never which",
+   "icon": "w-hourglass",
+   "category": "productivity",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.calendar",
+   "name": "Calendar",
+   "description": "Month view with lunar dates, week numbers and a countdown to your own dates",
+   "icon": "w-calendar",
+   "category": "time",
+   "app": "Lunar calendar",
+   "widget": true
+  },
+  {
+   "id": "glyx.certs",
+   "name": "Domains and certificates",
+   "description": "When the TLS certificates of your sites and your domains themselves run out, from certificate transparency logs (Cert Spotter, crt.sh) and the registries' RDAP, with no key and nothing installed on the servers; reminds you weeks before",
+   "icon": "w-pulse",
+   "category": "productivity",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.chatgpt-usage",
+   "name": "ChatGPT usage",
+   "description": "ChatGPT (Codex) 5-hour and weekly quota, and tokens used today",
+   "icon": "w-chat",
+   "category": "system",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.claude-mode",
+   "name": "Claude mode",
+   "description": "Whether Claude Code bills your subscription or an API key, switched in one click. Claude Code uses ANTHROPIC_API_KEY whenever it finds one, even while you are signed in with a plan; this puts the key in Claude Code's settings.json or your Windows variables, or takes it out. The key is kept in Windows Credential Manager while it is off.",
+   "icon": "w-sparkle",
+   "category": "system",
+   "app": "Claude mode",
+   "widget": true
+  },
+  {
+   "id": "glyx.claude-usage",
+   "name": "Claude usage",
+   "description": "Claude Code quota (weekly, and 5-hour on plans that have one), and tokens used today",
+   "icon": "w-sparkle",
+   "category": "system",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.clock",
+   "name": "Clock",
+   "description": "Local time, week number and other time zones with their offset",
+   "icon": "w-clock",
+   "category": "time",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.countdown",
+   "name": "Countdown",
+   "description": "Days, or hours and minutes, to the dates you care about: an exam, Tết, a death anniversary by the lunar calendar, payday, the end of the work day. Repeats every year, lunar year, month, week or day, and reminds you days before",
+   "icon": "w-hourglass",
+   "category": "time",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.datalink",
+   "name": "Data link",
+   "description": "A number, a chart and a list from any JSON or CSV link: a Google Sheet published as CSV, your shop's or team's API, a server's status endpoint. Pick what to show by its path or column; no code",
+   "icon": "w-chart",
+   "category": "data",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.football",
+   "name": "Football",
+   "description": "Your teams' next match with its kick-off in your time and how long until it, their last result, and today's matches of the leagues you pick with live scores: Premier League, La Liga, Champions League, World Cup, and Vietnam in the ASEAN Championship and Asian qualifiers, from ESPN (no API key). Reminds you before kick-off",
+   "icon": "w-sparkle",
+   "category": "fun",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.free-games",
+   "name": "Free games",
+   "description": "Games you can keep for free right now on Epic Games Store, Steam, GOG and other stores, with what they usually cost and when the offer ends, from GamerPower (no API key)",
+   "icon": "w-sparkle",
+   "category": "fun",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.github",
+   "name": "GitHub",
+   "description": "Pull requests waiting for your review, your own with their checks and reviews, and issues assigned to you, with a personal access token",
+   "icon": "w-git",
+   "category": "productivity",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.gitlab",
+   "name": "GitLab",
+   "description": "Merge requests waiting for your review, your own with their pipeline and approvals, and issues assigned to you, on gitlab.com or your own instance, with a personal access token",
+   "icon": "w-git",
+   "category": "productivity",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.gold",
+   "name": "Gold prices",
+   "description": "Vietnamese gold prices (SJC, DOJI, PNJ, Bảo Tín) to buy and sell, with the change today and a 30-day chart, plus world gold, from vang.today (no API key)",
+   "icon": "w-coin",
+   "category": "data",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.gplx",
+   "name": "Driving theory",
+   "description": "Study for Vietnam's driving license theory test (GPLX) with the official 600-question set of the Traffic Police Department, in use since June 2025: by chapter, the 60 critical questions (điểm liệt), the ones you got wrong, the ones you marked. Mock tests are made as the real one is for your license (A1, A, B1, B, C1, C, D, E), timed, passed or failed as it would be, then gone through answer by answer. A card asks one question at a time. Keywords: Ôn thi lý thuyết lái xe. 600 câu. Thi thử. Câu điểm liệt.",
+   "icon": null,
+   "category": "productivity",
+   "app": "Driving theory",
+   "widget": true
+  },
+  {
+   "id": "glyx.habits",
+   "name": "Habits",
+   "description": "Daily habits to tick off, every day or a few times a week, with streaks, this week's progress and a heatmap of the last weeks. Kept on this computer and in its backups",
+   "icon": "w-flame",
+   "category": "productivity",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.hackernews",
+   "name": "Hacker News",
+   "description": "Top, new, best, Ask, Show and job stories from Hacker News",
+   "icon": "w-flame",
+   "category": "news",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.home-assistant",
+   "name": "Home Assistant",
+   "description": "Entities of your Home Assistant on the local network (sensors, lights, switches, fans, helpers) with their state, and a tap to turn lights, switches, fans and toggles on or off, with a long-lived access token",
+   "icon": "w-network",
+   "category": "system",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.jira",
+   "name": "Jira",
+   "description": "Jira Cloud issues assigned to you, or any JQL search, by status, with priority and due dates, with your email and an API token",
+   "icon": "w-tag",
+   "category": "productivity",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.keys",
+   "name": "Typing",
+   "description": "Key count and word count: how many keys you press and words you type in any app, by hour and by day. Only counts are kept, never which keys",
+   "icon": "w-keyboard",
+   "category": "system",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.linear",
+   "name": "Linear",
+   "description": "Linear issues assigned to you that are not done yet, by state, most urgent first, with due dates, cycle and project, with a personal API key",
+   "icon": "w-checklist",
+   "category": "productivity",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.markets",
+   "name": "Markets",
+   "description": "Stocks, indices, currencies and crypto with a price chart, from Yahoo Finance, plus Vietnamese stocks from DNSE (no API key)",
+   "icon": "w-chart",
+   "category": "data",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.media",
+   "name": "Now playing",
+   "description": "What is playing in any app (Spotify, a browser, Media Player…) with its cover and progress, and buttons to play, pause and skip",
+   "icon": "w-music",
+   "category": "fun",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.monitor",
+   "name": "Monitor",
+   "description": "Uptime, latency and recent history of HTTP endpoints, including servers on your local network",
+   "icon": "w-pulse",
+   "category": "system",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.network",
+   "name": "Network",
+   "description": "Download and upload speed now. As an app: when the Internet went down and where (router, provider or international), what is slow and why, Wi-Fi or cable, a speed test on demand, the devices on your home network, and the ports this PC listens on, openable in a browser or on a phone by QR code. Type port 3000 in the command palette to see which program holds it. In the background Glyx checks three servers a minute (about 30 KB an hour) and keeps 30 days on this PC.",
+   "icon": "w-network",
+   "category": "system",
+   "app": "Network",
+   "widget": true
+  },
+  {
+   "id": "glyx.notes",
+   "name": "Notes",
+   "description": "Notes kept on this computer, saved as you type: a card for the pinned or latest one, a screen to write in, and from any app (Ctrl+Shift+G) note: to add a line to the Inbox, today: for the day's note; a task line sent to To-do, a dated line to the Lunar calendar (Ctrl+Shift+T, Ctrl+Shift+L); any note added to the dashboard as a card of its own; the notes you mark read by the Assistant, when you allow it in Settings › Assistant",
+   "icon": "w-note",
+   "category": "productivity",
+   "app": "Notes",
+   "widget": true
+  },
+  {
+   "id": "glyx.on-this-day",
+   "name": "On this day",
+   "description": "What happened on today's date in history, from Wikipedia: selected events, events, births, deaths or holidays, in English or Vietnamese, with a picture of each (no API key)",
+   "icon": "w-calendar",
+   "category": "fun",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.picture-of-the-day",
+   "name": "Picture of the day",
+   "description": "A photo a day filling the card, from Bing, NASA's Astronomy Picture of the Day or Wikimedia Commons, with its title and credit; go back through the days before (no API key)",
+   "icon": "w-sparkle",
+   "category": "fun",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.portfolio",
+   "name": "Portfolio",
+   "description": "What you hold, worth now: Vietnamese stocks (DNSE), stocks, funds and crypto from Yahoo Finance, gold by the tael (vang.today), and anything else at a price you type in. A table of buys, sales, dividends and fees, to see and edit in the app or in Settings › Data as CSV, makes each position at its average cost, with the gain realized and not yet, today's change and each one's share. Open it for the value over time against the VN-Index and gold, each day's rise and fall and a daily report; alerts on a price or a day's drop. Type dt: buy 100 FPT 95k in the command palette to add a transaction. Kept on this computer; amounts can stay blurred until you point at them",
+   "icon": "w-chart",
+   "category": "data",
+   "app": "Portfolio",
+   "widget": true
+  },
+  {
+   "id": "glyx.rates",
+   "name": "Exchange rates",
+   "description": "What one currency is worth in others, every 6 hours from open.er-api.com (ExchangeRate-API). Declared in its manifest alone, as an example of a data widget",
+   "icon": "w-chart",
+   "category": "data",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.releases",
+   "name": "Releases",
+   "description": "Latest releases of GitHub repositories, newest first; new ones stay marked until you open them",
+   "icon": "w-tag",
+   "category": "news",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.rss",
+   "name": "RSS",
+   "description": "Merge RSS, Atom and JSON feeds into one list",
+   "icon": "w-rss",
+   "category": "news",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.scene",
+   "name": "Weather scene",
+   "description": "A painted cabin by a lake, mountains and a city across the water, under the sky of your place: its sun and moon by the hour, its clouds, rain, snow, fog and wind, with the temperature and the hours ahead, from Open-Meteo (no API key)",
+   "icon": "w-cloud-sun",
+   "category": "data",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.sentry",
+   "name": "Sentry",
+   "description": "Unresolved Sentry issues of your organization or the projects you pick: the ones seen most in the last day or week, how many events and users, which are new, on sentry.io or your own Sentry, with an auth token",
+   "icon": "w-pulse",
+   "category": "productivity",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.spending",
+   "name": "Spending",
+   "description": "What you spend, typed the way you say it (35k phở, 1,2tr tiền điện, +15tr lương): this month against your budget, today, by category and the latest entries. Kept on this computer, no bank connected",
+   "icon": "w-coin",
+   "category": "productivity",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.status",
+   "name": "Service status",
+   "description": "Whether the cloud services you depend on (Claude, OpenAI, GitHub, Cloudflare, Vercel, npm…) are up, with their open incidents and maintenance, from their public status pages; notifies when a new incident opens",
+   "icon": "w-pulse",
+   "category": "system",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.system",
+   "name": "System",
+   "description": "CPU, memory and disk usage with recent history",
+   "icon": "w-cpu",
+   "category": "system",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.timer",
+   "name": "Timer",
+   "description": "Pomodoro, kitchen timer and stopwatch that keep running across restarts",
+   "icon": "w-hourglass",
+   "category": "time",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.todo",
+   "name": "To-do",
+   "description": "A small checklist kept on this computer",
+   "icon": "w-checklist",
+   "category": "productivity",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.tv",
+   "name": "TV",
+   "description": "A TV for your YouTube channels, in the look you like: old sets, a modern screen or a starship's viewscreen",
+   "icon": "w-tv",
+   "category": "fun",
+   "app": null,
+   "widget": true
+  },
+  {
+   "id": "glyx.vocab",
+   "name": "Vocabulary",
+   "description": "Words to learn by level in English (CEFR), Chinese (HSK) or Japanese (JLPT): how to say it, the meaning in your language and an example, and study sessions with spaced review and varied exercises: pick, listen, build, fill the gap; a daily goal, quests, streaks and badges; games: speed round and match pairs; Listen, words, meanings and examples read aloud hands-free; a word map of the level; difficult words; a quick quiz card. Keywords: vocab, flashcards, word of the day, quiz.",
+   "icon": null,
+   "category": "productivity",
+   "app": "Vocabulary",
+   "widget": true
+  },
+  {
+   "id": "glyx.weather",
+   "name": "Weather",
+   "description": "Current conditions, the next 12 hours and a 7-day forecast from Open-Meteo (no API key)",
+   "icon": "w-cloud-sun",
+   "category": "data",
+   "app": null,
+   "widget": true
+  }
+ ]
+}

@@ -127,6 +127,44 @@ footer .links{display:flex;gap:22px;margin-left:auto}
 footer a{color:var(--dim);text-decoration:none}
 footer a:hover{color:var(--text)}
 
+/* The gallery: kinds down the side, as Get more in the app */
+.gal{display:grid;grid-template-columns:200px 1fr;gap:40px;padding-top:40px;align-items:start}
+.gal-side{position:sticky;top:84px;min-width:0}
+.gal-tabs{display:flex;flex-direction:column;gap:2px;margin-top:12px}
+.tab-link{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:9px;color:var(--dim);text-decoration:none;font-size:15px}
+.tab-link:hover{color:var(--text);background:var(--surface)}
+.tab-link[aria-current]{color:var(--text);background:var(--surface-2);font-weight:600}
+.tab-link .count{font-size:12px;color:var(--faint);font-weight:500}
+.gal-main{min-width:0}
+.gal-main .tools{margin:22px 0 4px}
+.gal-main h1{margin:0 0 8px}
+.gal-main .lead{margin-bottom:8px}
+.group h2{margin:40px 0 6px}
+.group .sub{margin:0 0 16px;color:var(--dim);font-size:15px}
+.group:first-of-type .grid,.group:first-of-type .tiles{margin-top:26px}
+.shot.tl{background:#0d1017}
+.shot.tl img{object-position:top left}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.tile{display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--surface);min-width:0}
+.tile .ic{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:var(--accent-soft);color:var(--accent)}
+.tile h4{margin:0;font-size:15px}
+.tile p{margin:2px 0 4px;font-size:13.5px;line-height:1.45;color:var(--dim);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tile code{font-size:11.5px;color:var(--faint)}
+.app-head{display:flex;align-items:center;gap:12px}
+.app-ic{flex:none;width:44px;height:44px;border-radius:11px}
+.card.app > p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.shot.banner{display:grid;place-items:center;cursor:default;background:radial-gradient(60% 80% at 50% 40%,var(--accent-soft),transparent 70%),var(--bg-2)}
+.shot.banner img{width:96px;height:96px;border-radius:22px;box-shadow:0 18px 40px -16px rgba(0,0,0,.6)}
+.empty a{color:var(--accent)}
+.toast a{color:var(--accent)}
+@media (max-width:900px){
+  .gal{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:24px}
+  .gal-side{position:static}
+  .gal-tabs{flex-direction:row;overflow-x:auto;scrollbar-width:none;margin:8px -16px 0;padding:0 16px}
+  .tab-link{flex:none}
+  .tiles{grid-template-columns:1fr}
+}
+
 @media (max-width:900px){
   .nav-links{display:none}
   .gh{margin-left:auto}

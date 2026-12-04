@@ -116,6 +116,8 @@ h1 em{font-style:normal;background:linear-gradient(100deg,var(--accent) 10%,var(
 .skins.held .skin.on::after{animation:none;transform:none}
 @keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .skin-note{margin:12px 0 0;color:var(--faint);font-size:13.5px}
+.skin-note a{color:var(--accent);text-decoration:none;font-weight:600}
+.view-all{display:flex;justify-content:center;margin-top:28px}
 
 /* Sections */
 section{padding:110px 0}
@@ -254,9 +256,9 @@ footer a:hover{color:var(--text)}
     <a class="logo" href="#top"><svg><use href="#logo"/></svg>Glyx</a>
     <nav class="nav-links">
       <a href="/#features">Features</a>
-      <a href="/#apps">Mini apps</a>
-      <a href="/templates/">Templates</a>
-      <a href="/widgets/">Widgets</a>
+      <a href="/gallery/#apps">Mini apps</a>
+      <a href="/gallery/">Gallery</a>
+      <a href="/gallery/#skins">Skins</a>
       <a href="/try/">Try it</a>
     </nav>
     <a class="gh" href="https://github.com/glyxapp/glyx" aria-label="Glyx on GitHub"><svg class="i"><use href="#github"/></svg></a>
@@ -287,7 +289,7 @@ footer a:hover{color:var(--text)}
         <a class="walker walk" id="walker" href="#pet" aria-label="Meet the beagle"></a>
         <div class="frame" id="frame" role="img" aria-label="Real screenshots of Glyx: eight dashboards with different widgets, layouts and skins, taking turns"></div>
         <div class="skins" id="skins" role="group" aria-label="Skins"></div>
-        <p class="skin-note">Real screenshots: eight dashboards, each with its own widgets, layout and skin.</p>
+        <p class="skin-note">Real screenshots: eight dashboards, each with its own widgets, layout and skin. <a href="/gallery/#skins">See all 15 skins &rarr;</a></p>
       </div>
     </div>
   </div>
@@ -344,6 +346,7 @@ footer a:hover{color:var(--text)}
         <figure data-app="lunar-calendar" hidden><div class="shot"><img data-src="assets/shots/app-lunar-calendar.webp" width="1400" height="875" decoding="async" alt="Lunar calendar: a month with lunar dates, and the details of today"></div><figcaption>The month with lunar dates, solar terms, good hours and your own dates.</figcaption></figure>
       </div>
       <p class="also">Also: <b>Authenticator</b> for two-factor codes, <b>Claude mode</b> to switch Claude Code between your plan and an API key, <b>Network</b> and <b>Driving theory</b>.</p>
+      <div class="view-all"><a class="btn ghost" href="/gallery/#apps">View all mini apps &rarr;</a></div>
     </div>
   </section>
 
@@ -407,9 +410,10 @@ footer a:hover{color:var(--text)}
         </div>
       </div>
       <div class="more">
-        <a href="/templates/"><img src="catalog/previews/template-ai.jpg" width="1280" height="800" loading="lazy" decoding="async" alt=""><div><b>Templates &rarr;</b><span>Dashboards arranged for a job, ready in one click.</span></div></a>
-        <a href="/widgets/"><img src="catalog/previews/template-morning.jpg" width="1280" height="800" loading="lazy" decoding="async" alt=""><div><b>Widgets &rarr;</b><span>Every widget that comes with Glyx, with screenshots.</span></div></a>
+        <a href="/gallery/#templates"><img src="catalog/previews/template-ai.jpg" width="1280" height="800" loading="lazy" decoding="async" alt=""><div><b>Templates &rarr;</b><span>Dashboards arranged for a job, ready in one click.</span></div></a>
+        <a href="/gallery/#widgets"><img src="catalog/previews/template-morning.jpg" width="1280" height="800" loading="lazy" decoding="async" alt=""><div><b>Widgets &rarr;</b><span>All 50 that come with Glyx, and more to install.</span></div></a>
       </div>
+      <div class="view-all"><a class="btn ghost" href="/gallery/">Open the gallery &rarr;</a></div>
     </div>
   </section>
 
@@ -450,8 +454,7 @@ footer a:hover{color:var(--text)}
     <div class="flinks">
       <a href="/#download">Download</a>
       <a href="/try/">Try it</a>
-      <a href="/templates/">Templates</a>
-      <a href="/widgets/">Widgets</a>
+      <a href="/gallery/">Gallery</a>
       <a href="https://github.com/glyxapp/glyx/blob/main/PRIVACY.md">Privacy</a>
       <a href="https://github.com/glyxapp/glyx">GitHub</a>
     </div>
