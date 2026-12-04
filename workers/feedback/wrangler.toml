@@ -1,0 +1,31 @@
+# The feedback worker (README.md). Deploy: npx wrangler deploy, from this folder.
+name = "glyx-feedback"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Where the worker answers. Add a custom domain (feedback.glyx.org) in the dashboard, or keep the
+# *.workers.dev address wrangler prints, and put the same address here and in the page's CONFIG.upload.
+[vars]
+PUBLIC_URL = "https://feedback.glyx.org"
+ALLOW_ORIGIN = "https://glyx.org"
+# The anonymous Google Form, the same one as the page's CONFIG.form.
+FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSeQt-WFlAI3AAOkWzY9n3xA1vHGJtaGn6q50JVdbz05v5XHVQ/formResponse"
+ENTRY_KIND = "entry.2753537"
+ENTRY_MESSAGE = "entry.1898817925"
+ENTRY_CONTACT = "entry.1671464184"
+ENTRY_VERSION = "entry.650100820"
+ENTRY_ATTACHMENTS = "entry.908758715"
+
+[[r2_buckets]]
+binding = "SHOTS"
+bucket_name = "glyx-feedback-shots"
+
+# At most 5 notes a minute from one connection.
+[[unsafe.bindings]]
+name = "LIMITER"
+type = "ratelimit"
+namespace_id = "1001"
+simple = { limit = 5, period = 60 }
+
+# Optional, against bots: npx wrangler secret put TURNSTILE_SECRET, and the site key in the page's
+# CONFIG.turnstile.

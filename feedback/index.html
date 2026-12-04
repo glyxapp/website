@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback — Glyx</title>
+<meta name="description" content="Tell us about a bug, an idea or a question about Glyx: anonymously in a short form, by email, or on GitHub.">
+<meta property="og:title" content="Feedback — Glyx">
+<meta property="og:description" content="A bug, an idea or a question about Glyx: anonymously, by email, or on GitHub.">
+<meta property="og:url" content="https://glyx.org/feedback/">
+<meta name="theme-color" content="#0d1017">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script>{ let t = "dark"; try { if (localStorage.getItem("glyx-theme") === "light") t = "light"; } catch {} document.documentElement.dataset.theme = t; }</script>
+<style>
+.fb{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:8px}
+.panel{padding:24px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.panel h2{margin:0 0 4px;font-size:20px}
+.panel > .sub{margin:0 0 20px;color:var(--dim);font-size:14.5px}
+.field{display:flex;flex-direction:column;gap:7px;margin:0 0 18px;border:0;padding:0}
+.field > label,.field > legend{padding:0;font-size:14px;font-weight:600}
+.field small{color:var(--faint);font-size:13px;font-weight:400}
+.kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.kind{position:relative}
+.kind input{position:absolute;opacity:0;pointer-events:none}
+.kind .tile-k{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border:1px solid var(--border);border-radius:11px;background:var(--bg-2);font-size:13.5px;color:var(--dim);cursor:pointer;text-align:center}
+.kind .tile-k:hover{color:var(--text)}
+.kind input:checked + .tile-k{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.kind input:focus-visible + .tile-k{outline:2px solid var(--accent);outline-offset:2px}
+.kind .i{width:20px;height:20px}
+textarea,input[type=email],input[type=text]{width:100%;padding:11px 13px;border:1px solid var(--border);border-radius:10px;background:var(--bg-2);font:inherit;font-size:15px;color:var(--text)}
+textarea{min-height:150px;resize:vertical;line-height:1.5}
+textarea:focus,input:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--dim);cursor:pointer}
+.check input{margin-top:4px;accent-color:var(--accent)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.send{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-top:6px}
+.send .btn{height:42px;padding:0 20px;font-size:15px}
+.send .btn:disabled{opacity:.55;cursor:not-allowed;filter:none}
+.privacy{flex:1 1 220px;margin:0;font-size:13px;color:var(--faint);line-height:1.5}
+.status{margin:16px 0 0;padding:12px 14px;border-radius:10px;font-size:14.5px}
+.status:empty{display:none}
+.status.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--text)}
+.status.err{background:color-mix(in srgb,var(--err) 14%,transparent);color:var(--text)}
+.status a{color:var(--accent)}
+.ways{display:flex;flex-direction:column;gap:10px}
+.way{display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid var(--border);border-radius:13px;background:var(--surface);text-decoration:none}
+.way:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
+.way .ic{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:var(--accent-soft);color:var(--accent)}
+.way b{display:block;font-size:15px}
+.way span{display:block;margin-top:2px;color:var(--dim);font-size:13.5px;line-height:1.45}
+.way em{font-style:normal;color:var(--faint);font-size:12px}
+.ways h3{margin:8px 0 2px;font-size:13px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.ways h3:first-child,.ways > div:first-child h3{margin-top:0}
+.ways > div{display:flex;flex-direction:column;gap:10px}
+.lang{display:inline-flex;gap:2px;margin-top:18px;padding:3px;border:1px solid var(--border);border-radius:9px}
+.lang button{height:28px;padding:0 11px;border:0;border-radius:7px;background:none;font-size:13px;color:var(--dim)}
+.lang button[aria-pressed="true"]{background:var(--surface-2);color:var(--text);font-weight:600}
+.from{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:2px 10px;border-radius:99px;background:var(--surface-2);font-size:12.5px;color:var(--dim);vertical-align:middle}
+[hidden]{display:none!important}
+input[type=file]{padding:9px;border:1px dashed var(--border);border-radius:10px;background:var(--bg-2);font:inherit;font-size:14px;color:var(--dim)}
+input[type=file]::file-selector-button{margin-right:12px;padding:6px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);font:inherit;font-size:13.5px;color:var(--text);cursor:pointer}
+#shotList{color:var(--dim)}
+#challenge{margin:0 0 14px}
+.shot-alt{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--border);font-size:13.5px;color:var(--dim)}
+.shot-alt a{color:var(--accent);font-weight:600}
+@media (max-width:900px){
+  .fb{grid-template-columns:minmax(0,1fr)}
+  .kinds{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body data-page="feedback">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 512 512"><path d="M355.1,333.0Q359.8,333.0 362.1,328.9L370.5,314.5Q372.8,310.5 370.5,306.4L271.3,134.7Q269.0,130.7 264.3,130.7L247.7,130.7Q243.0,130.7 240.7,134.7L141.5,306.4Q139.2,310.5 141.5,314.5L149.9,328.9Q152.2,333.0 156.9,333.0Z" fill="#9A54FE"/><path d="M112.8,297.7Q114.1,301.0 117.6,300.5L130.1,298.8Q133.6,298.4 135.3,295.3L227.9,134.9Q229.7,131.9 228.3,128.6L223.6,117.0Q222.3,113.7 218.8,114.2L71.0,134.3Q66.7,134.9 64.6,138.6L56.9,152.0Q54.7,155.7 56.4,159.7Z" fill="#379DFE"/><path d="M455.6,159.7Q457.3,155.7 455.1,152.0L447.4,138.6Q445.3,134.9 441.0,134.3L293.2,114.2Q289.7,113.7 288.4,117.0L283.7,128.6Q282.3,131.9 284.1,134.9L376.7,295.3Q378.4,298.4 381.9,298.8L394.4,300.5Q397.9,301.0 399.2,297.7Z" fill="#B034C9"/><path d="M287.3,24.9Q284.3,23.2 280.8,22.7L268.3,21.0Q264.8,20.5 264.8,24.1L264.8,85.1Q264.8,89.1 268.3,91.1L280.8,98.3Q284.3,100.3 288.3,100.9L438.3,121.3Q439.8,121.5 439.8,120.0L439.8,114.5Q439.8,113.0 438.5,112.2Z" fill="#3957F4"/><path d="M73.5,112.2Q72.2,113.0 72.2,114.5L72.2,120.0Q72.2,121.5 73.7,121.3L223.7,100.9Q227.7,100.3 231.2,98.3L243.7,91.1Q247.2,89.1 247.2,85.1L247.2,24.1Q247.2,20.5 243.7,21.0L231.2,22.7Q227.7,23.2 224.7,24.9Z" fill="#1CC9FD"/><path d="M362.0,362.2Q364.1,359.4 362.0,356.6L354.3,346.7Q352.1,343.9 348.6,343.9L163.4,343.9Q159.9,343.9 157.7,346.7L150.0,356.6Q147.9,359.4 150.0,362.2L241.3,480.1Q244.0,483.5 248.3,483.5L263.7,483.5Q268.0,483.5 270.7,480.1Z" fill="#E43675"/><path d="M38.5,347.5Q38.5,351.0 39.8,354.3L44.5,365.9Q45.9,369.2 48.9,367.4L101.8,336.9Q105.3,334.9 105.3,330.8L105.3,316.5Q105.3,312.4 103.8,308.7L46.5,168.5Q45.9,167.1 44.5,167.9L39.8,170.6Q38.5,171.4 38.5,172.9Z" fill="#1C77F4"/><path d="M220.9,489.0Q222.3,489.8 223.6,489.0L228.3,486.3Q229.7,485.5 228.7,484.3L136.0,364.6Q133.6,361.4 130.1,359.4L117.6,352.2Q114.1,350.2 110.6,352.2L57.8,382.7Q54.7,384.5 56.9,387.3L64.6,397.2Q66.7,400.0 69.8,401.7Z" fill="#9A34CC"/><path d="M473.5,172.9Q473.5,171.4 472.2,170.6L467.5,167.9Q466.1,167.1 465.5,168.5L408.2,308.7Q406.7,312.4 406.7,316.5L406.7,330.8Q406.7,334.9 410.2,336.9L463.1,367.4Q466.1,369.2 467.5,365.9L472.2,354.3Q473.5,351.0 473.5,347.5Z" fill="#E27405"/><path d="M442.2,401.7Q445.3,400.0 447.4,397.2L455.1,387.3Q457.3,384.5 454.2,382.7L401.4,352.2Q397.9,350.2 394.4,352.2L381.9,359.4Q378.4,361.4 376.0,364.6L283.3,484.3Q282.3,485.5 283.7,486.3L288.4,489.0Q289.7,489.8 291.1,489.0Z" fill="#E2A005"/></symbol>
+  <symbol id="github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><rect x="7" y="8" width="10" height="12" rx="5"/><path d="M9 8V6a3 3 0 0 1 6 0v2M3 13h4M17 13h4M4 7l3 3M20 7l-3 3M4 19l3-2M20 19l-3-2"/></symbol>
+  <symbol id="i-idea" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-ask" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/"><svg><use href="#logo"/></svg>Glyx</a>
+    <nav class="nav-links">
+      <a href="/#features">Features</a>
+      <a href="/gallery/#apps">Mini apps</a>
+      <a href="/gallery/">Gallery</a>
+      <a href="/gallery/#skins">Skins</a>
+      <a href="/try/">Try it</a>
+    </nav>
+    <a class="gh" href="https://github.com/glyxapp/glyx" aria-label="Glyx on GitHub"><svg class="i"><use href="#github"/></svg></a>
+    <a class="nav-dl" href="/#download">Download</a>
+    <button class="theme" id="themeBtn" type="button" aria-label="Switch theme"><svg class="i sun"><use href="#i-sun"/></svg><svg class="i moon"><use href="#i-moon"/></svg></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="head">
+    <div class="eyebrow" data-t="eyebrow">Feedback</div>
+    <h1 data-t="title">Tell us what you think</h1>
+    <p class="lead" data-t="lead">Something broke, something is missing, or you just like it: every note is read. Write a few lines below, no account needed, or pick the way that suits you on the right.</p>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="vi" aria-pressed="false">Tiếng Việt</button>
+    </div>
+  </div>
+
+  <div class="fb">
+    <form class="panel" id="form" novalidate>
+      <h2><span data-t="formTitle">Quick note</span><span class="from" id="from" hidden></span></h2>
+      <p class="sub" data-t="formSub">Anonymous unless you leave an email. Takes a minute.</p>
+
+      <fieldset class="field">
+        <legend data-t="kindLabel">What is it about?</legend>
+        <div class="kinds">
+          <label class="kind"><input type="radio" name="kind" value="bug"><span class="tile-k"><svg class="i"><use href="#i-bug"/></svg><span data-t="kBug">Something is wrong</span></span></label>
+          <label class="kind"><input type="radio" name="kind" value="idea"><span class="tile-k"><svg class="i"><use href="#i-idea"/></svg><span data-t="kIdea">An idea</span></span></label>
+          <label class="kind"><input type="radio" name="kind" value="question"><span class="tile-k"><svg class="i"><use href="#i-ask"/></svg><span data-t="kAsk">A question</span></span></label>
+          <label class="kind"><input type="radio" name="kind" value="other" checked><span class="tile-k"><svg class="i"><use href="#i-chat"/></svg><span data-t="kOther">Something else</span></span></label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="msg" data-t="msgLabel">Your note</label>
+        <textarea id="msg" name="message" maxlength="4000" required data-tp="msgHint" placeholder="What happened, what you would like, or what you think. A few words are enough."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="contact"><span data-t="contactLabel">Email</span> <small data-t="contactHint">optional, only if you want an answer</small></label>
+        <input type="email" id="contact" name="contact" maxlength="200" autocomplete="email" placeholder="you@example.com">
+      </div>
+
+      <div class="field" id="shotRow" hidden>
+        <label for="shots"><span data-t="shotLabel">Screenshots</span> <small data-t="shotHint">optional, up to 3 pictures, 5 MB each</small></label>
+        <input type="file" id="shots" name="shot" accept="image/png,image/jpeg,image/webp,image/gif" multiple>
+        <small id="shotList"></small>
+      </div>
+
+      <div id="challenge" hidden></div>
+
+      <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <label class="check" id="verRow" hidden><input type="checkbox" id="withVer" checked><span id="verText"></span></label>
+
+      <div class="send">
+        <button class="btn primary" type="submit" id="sendBtn" data-t="send">Send</button>
+        <p class="privacy" data-t="privacy">Only what you type here is sent, to a form only the maker of Glyx reads. No name, no IP address on our side, no tracking.</p>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <p class="shot-alt" id="shotAlt" hidden><span data-t="shotAlt">Want to add a screenshot?</span> <a id="shotForm" target="_blank" rel="noopener" data-t="shotFormLink">Send it with pictures</a> <span data-t="shotFormNote">(asks you to sign in with Google)</span><span id="shotOr" data-t="shotOr">, or use email or GitHub on the right.</span></p>
+    </form>
+
+    <aside class="ways">
+      <div id="byMail" hidden>
+      <h3 data-t="mailHead">By email</h3>
+      <a class="way" id="wayMail"><div class="ic"><svg class="i"><use href="#i-mail"/></svg></div><div><b data-t="mailTitle">Email</b><span data-t="mailSub">For a longer story, screenshots or anything private.</span><em id="mailAddr"></em></div></a>
+      </div>
+
+      <h3 data-t="ghTitle">On GitHub</h3>
+      <a class="way" id="wayBug" href="https://github.com/glyxapp/glyx/issues/new?template=bug.yml"><div class="ic"><svg class="i"><use href="#i-bug"/></svg></div><div><b data-t="ghBug">Report a bug</b><span data-t="ghBugSub">With steps, your version and the log. Public, and you can follow the fix.</span></div></a>
+      <a class="way" href="https://github.com/glyxapp/glyx/issues/new?template=idea.yml"><div class="ic"><svg class="i"><use href="#i-idea"/></svg></div><div><b data-t="ghIdea">Suggest a widget or feature</b><span data-t="ghIdeaSub">Others can vote with a 👍 and join in.</span></div></a>
+      <a class="way" id="wayDisc" href="https://github.com/glyxapp/glyx/discussions" hidden><div class="ic"><svg class="i"><use href="#i-chat"/></svg></div><div><b data-t="ghDisc">Ask or show your setup</b><span data-t="ghDiscSub">Questions, tips, and the widgets and skins you made.</span></div></a>
+
+      <h3 data-t="secTitle">Security</h3>
+      <a class="way" href="https://github.com/glyxapp/glyx/security/advisories/new"><div class="ic"><svg class="i"><use href="#i-shield"/></svg></div><div><b data-t="sec">Report a security problem</b><span data-t="secSub">Privately, never in a public issue or in the form.</span></div></a>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="/" style="font-size:15px"><svg style="width:22px;height:22px"><use href="#logo"/></svg>Glyx</a>
+    <span>MIT licensed · Made by Cleon</span>
+    <div class="links">
+      <a href="/#download">Download</a>
+      <a href="/gallery/">Gallery</a>
+      <a href="/feedback/" aria-current="page">Feedback</a>
+      <a href="https://github.com/glyxapp/glyx">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Dark unless the visitor chose light; the choice is shared with the rest of glyx.org.
+(() => {
+  const root = document.documentElement, btn = document.getElementById("themeBtn");
+  const isDark = () => root.dataset.theme !== "light";
+  const mark = () => { root.toggleAttribute("data-dark", isDark()); btn.setAttribute("aria-label", isDark() ? "Switch to light mode" : "Switch to dark mode"); };
+  mark();
+  btn.addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    try { localStorage.setItem("glyx-theme", root.dataset.theme); } catch {}
+    mark();
+  });
+})();
+</script>
+<script>
+(() => {
+  // ---- Settings: fill these in, nothing else on the page needs to change. -------------------
+  const CONFIG = {
+    // The Google Form the quick note goes to (docs/feedback.md in the Glyx repo says how to make it).
+    // In the form: ⋮ › Get pre-filled link, answer the four questions with the words KIND, MESSAGE,
+    // CONTACT and VERSION, click Get link, and paste that link here.
+    form: "https://docs.google.com/forms/d/e/1FAIpQLSeQt-WFlAI3AAOkWzY9n3xA1vHGJtaGn6q50JVdbz05v5XHVQ/viewform?usp=pp_url&entry.2753537=KIND&entry.1898817925=MESSAGE&entry.1671464184=CONTACT&entry.650100820=VERSION",
+    // An address for email, or "" to leave the card out.
+    email: "",
+    // true once Discussions is turned on for github.com/glyxapp/glyx.
+    discussions: false,
+    // The feedback worker's address (workers/feedback), e.g. "https://feedback.glyx.org". Set, the
+    // quick note takes screenshots anonymously and goes through it; "" sends straight to the form.
+    upload: "",
+    // Cloudflare Turnstile's site key, when the worker has TURNSTILE_SECRET; "" for none.
+    turnstile: "",
+    // The second Google Form, with a file upload question: Google asks people to sign in there.
+    // Its MESSAGE and VERSION answers are filled in from the quick note.
+    shotsForm: "https://docs.google.com/forms/d/e/1FAIpQLSdCQqR3ufipMPeEnjchKoWEJcQ4R-V7M5NbutOlFwjJIs2Vqw/viewform?usp=pp_url&entry.679859772=MESSAGE&entry.85731073=VERSION",
+  };
+  // ---------------------------------------------------------------------------------------------
+
+  const WORDS = {
+    vi: {
+      eyebrow: "Góp ý",
+      title: "Bạn thấy Glyx thế nào?",
+      lead: "Gặp lỗi, thiếu tính năng hay chỉ đơn giản là thích nó: góp ý nào cũng được đọc. Viết vài dòng bên dưới, không cần tài khoản, hoặc chọn cách khác bên phải.",
+      formTitle: "Góp ý nhanh",
+      formSub: "Ẩn danh, trừ khi bạn để lại email. Chỉ mất một phút.",
+      kindLabel: "Bạn muốn nói về điều gì?",
+      kBug: "Có gì đó bị lỗi", kIdea: "Một ý tưởng", kAsk: "Một câu hỏi", kOther: "Điều khác",
+      msgLabel: "Nội dung",
+      msgHint: "Chuyện gì đã xảy ra, bạn mong muốn điều gì, hay bạn nghĩ gì. Vài chữ là đủ.",
+      contactLabel: "Email", contactHint: "không bắt buộc, chỉ khi bạn muốn được trả lời",
+      send: "Gửi",
+      privacy: "Chỉ những gì bạn nhập ở đây được gửi đi, tới một biểu mẫu chỉ người làm Glyx đọc. Không tên, không địa chỉ IP ở phía chúng tôi, không theo dõi.",
+      verText: "Gửi kèm phiên bản: Glyx {v}",
+      from: "từ Glyx {v}",
+      sending: "Đang gửi…",
+      sent: "Cảm ơn bạn! Góp ý đã được gửi.",
+      sentReply: "Cảm ơn bạn! Góp ý đã được gửi, bạn sẽ nhận trả lời qua email.",
+      empty: "Hãy viết vài chữ trước khi gửi.",
+      badEmail: "Email này có vẻ chưa đúng. Bạn có thể để trống để gửi ẩn danh.",
+      wait: "Bạn vừa gửi xong. Đợi một chút rồi gửi tiếp nhé.",
+      failed: "Không gửi được (có thể do mất mạng). Hãy thử lại, hoặc dùng một cách khác bên cạnh.",
+      notReady: "Biểu mẫu chưa sẵn sàng. Hãy dùng một cách khác bên cạnh.",
+      mailHead: "Qua email",
+      mailTitle: "Email", mailSub: "Cho câu chuyện dài, ảnh chụp màn hình hay điều riêng tư.",
+      ghTitle: "Trên GitHub",
+      ghBug: "Báo lỗi", ghBugSub: "Kèm các bước, phiên bản và log. Công khai, bạn theo dõi được tiến độ sửa.",
+      ghIdea: "Đề xuất widget hay tính năng", ghIdeaSub: "Người khác có thể bình chọn bằng 👍 và cùng bàn.",
+      ghDisc: "Hỏi đáp hoặc khoe dashboard", ghDiscSub: "Câu hỏi, mẹo, cùng widget và skin bạn tự làm.",
+      shotLabel: "Ảnh chụp màn hình", shotHint: "không bắt buộc, tối đa 3 ảnh, mỗi ảnh 5 MB",
+      shotCount: "{n} ảnh đã chọn",
+      shotAlt: "Muốn gửi kèm ảnh chụp màn hình?",
+      shotFormLink: "Gửi qua biểu mẫu có ảnh",
+      shotFormNote: "(cần đăng nhập Google)",
+      shotOr: ", hoặc dùng email hay GitHub bên cạnh.",
+      sentShots: "Cảm ơn bạn! Góp ý và {n} ảnh đã được gửi.",
+      tooMany: "Chỉ gửi được tối đa 3 ảnh.",
+      tooBig: "Mỗi ảnh tối đa 5 MB.",
+      notPicture: "Chỉ nhận ảnh PNG, JPG, WebP hoặc GIF.",
+      slowDown: "Bạn gửi hơi nhanh. Đợi một phút rồi thử lại nhé.",
+      challenge: "Hãy hoàn tất bước xác minh phía trên rồi gửi lại.",
+      secTitle: "Bảo mật",
+      sec: "Báo lỗ hổng bảo mật", secSub: "Gửi riêng tư, đừng đăng công khai hay gửi qua biểu mẫu.",
+    },
+  };
+  const EN = {};
+  document.querySelectorAll("[data-t]").forEach((el) => { EN[el.dataset.t] = el.textContent; });
+  document.querySelectorAll("[data-tp]").forEach((el) => { EN[el.dataset.tp] = el.placeholder; });
+  Object.assign(EN, {
+    verText: "Include the version: Glyx {v}",
+    from: "from Glyx {v}",
+    sending: "Sending…",
+    sent: "Thank you! Your note was sent.",
+    sentReply: "Thank you! Your note was sent, and the answer will come by email.",
+    empty: "Write a few words before sending.",
+    badEmail: "This email does not look right. Leave it empty to stay anonymous.",
+    wait: "You just sent one. Wait a moment before the next.",
+    failed: "Could not send it (are you offline?). Try again, or use one of the other ways.",
+    notReady: "The form is not ready yet. Please use one of the other ways.",
+    shotCount: "{n} chosen",
+    sentShots: "Thank you! Your note and {n} pictures were sent.",
+    tooMany: "Up to 3 pictures, please.",
+    tooBig: "Each picture can be up to 5 MB.",
+    notPicture: "Only PNG, JPG, WebP or GIF pictures.",
+    slowDown: "That was quick. Wait a minute and try again.",
+    challenge: "Finish the check above, then send again.",
+  });
+
+  const q = new URLSearchParams(location.search);
+  // From the app (feedback.rs): ?from=app&v=1.0.0&lang=vi&kind=bug. Only a plain version is shown.
+  const version = /^\d+\.\d+\.\d+([-.+][\w.]+)?$/.test(q.get("v") || "") ? q.get("v") : "";
+  let lang = q.get("lang") || (() => { try { return localStorage.getItem("glyx-lang"); } catch { return null; } })()
+    || ((navigator.language || "").toLowerCase().startsWith("vi") ? "vi" : "en");
+  if (lang !== "vi") lang = "en";
+  const say = (k, v = {}) => ((lang === "vi" ? WORDS.vi[k] : null) ?? EN[k] ?? k).replace(/\{(\w+)\}/g, (_, n) => v[n] ?? "");
+
+  const $ = (id) => document.getElementById(id);
+  const form = $("form"), status = $("status"), send = $("sendBtn");
+
+  function render() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = say(el.dataset.t); });
+    document.querySelectorAll("[data-tp]").forEach((el) => { el.placeholder = say(el.dataset.tp); });
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    if (version) {
+      $("verText").textContent = say("verText", { v: version });
+      $("from").textContent = say("from", { v: version });
+    }
+    if (status.dataset.k) status.textContent = say(status.dataset.k, shown || {});
+  }
+  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => {
+    lang = b.dataset.lang;
+    try { localStorage.setItem("glyx-lang", lang); } catch {}
+    render();
+  }));
+
+  // What came with the link.
+  const kind = q.get("kind");
+  const pick = form.querySelector(`input[name=kind][value="${["bug", "idea", "question"].includes(kind) ? kind : "other"}"]`);
+  if (pick) pick.checked = true;
+  if (version) {
+    $("verRow").hidden = false;
+    $("from").hidden = false;
+    $("wayBug").href += "&version=" + encodeURIComponent(version);
+  }
+  if (CONFIG.email) {
+    $("byMail").hidden = false;
+    $("wayMail").href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("Glyx" + (version ? " " + version : ""));
+    $("mailAddr").textContent = CONFIG.email;
+  }
+  if (CONFIG.discussions) $("wayDisc").hidden = false;
+
+  // Screenshots: in the quick note when the worker is there, else through the second form.
+  const MAX_SHOTS = 3, MAX_SHOT_BYTES = 5 * 1024 * 1024;
+  const upload = CONFIG.upload.replace(/\/$/, "");
+  const shots = $("shots");
+  if (upload) {
+    $("shotRow").hidden = false;
+    shots.addEventListener("change", () => {
+      $("shotList").textContent = shots.files.length ? say("shotCount", { n: shots.files.length }) : "";
+    });
+    if (CONFIG.turnstile) {
+      // Cloudflare's check against bots, loaded only when the worker asks for it.
+      $("challenge").hidden = false;
+      const el = document.createElement("div");
+      el.className = "cf-turnstile";
+      el.dataset.sitekey = CONFIG.turnstile;
+      $("challenge").append(el);
+      const sc = document.createElement("script");
+      sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+      sc.async = true;
+      document.head.append(sc);
+    }
+  } else if (CONFIG.shotsForm) {
+    $("shotAlt").hidden = false;
+    // The second form, with what was typed so far and the version carried over.
+    const link = () => {
+      try {
+        const u = new URL(CONFIG.shotsForm);
+        for (const [k, v] of [...u.searchParams]) {
+          if (!/^entry\.\d+$/.test(k)) continue;
+          const name = v.trim().toUpperCase();
+          if (name === "MESSAGE") u.searchParams.set(k, $("msg").value.trim());
+          else if (name === "VERSION") u.searchParams.set(k, version && $("withVer").checked ? version : "");
+          else u.searchParams.delete(k);
+        }
+        return u.toString();
+      } catch { return CONFIG.shotsForm; }
+    };
+    $("shotForm").href = link();
+    $("shotForm").addEventListener("pointerdown", () => { $("shotForm").href = link(); });
+    $("shotForm").addEventListener("focus", () => { $("shotForm").href = link(); });
+  }
+
+  /** The form's id and which entry takes which answer, read from its pre-filled link. */
+  function target() {
+    try {
+      const u = new URL(CONFIG.form);
+      const id = u.pathname.match(/\/forms\/d\/e\/([\w-]+)\//)?.[1];
+      const fields = {};
+      for (const [k, v] of u.searchParams) if (/^entry\.\d+$/.test(k)) fields[v.trim().toUpperCase()] = k;
+      return id && fields.MESSAGE ? { action: `https://docs.google.com/forms/d/e/${id}/formResponse`, fields } : null;
+    } catch { return null; }
+  }
+
+  let shown = null;
+  function show(k, ok, vars = {}) {
+    shown = vars;
+    status.dataset.k = k;
+    status.className = "status " + (ok ? "ok" : "err");
+    status.textContent = say(k, vars);
+  }
+
+  /** Through the worker, with the pictures: its answer says how it went. */
+  async function viaWorker(data, fields) {
+    const body = new FormData();
+    for (const [k, v] of Object.entries(fields)) body.set(k, v);
+    for (const f of shots.files) body.append("shot", f);
+    const token = data.get("cf-turnstile-response");
+    if (token) body.set("cf-turnstile-response", token);
+    const r = await fetch(upload + "/note", { method: "POST", body });
+    const out = await r.json().catch(() => ({}));
+    if (r.ok && out.ok) return { k: out.shots ? "sentShots" : fields.contact ? "sentReply" : "sent", n: out.shots };
+    const map = { "too-many": "tooMany", "too-big": "tooBig", "not-a-picture": "notPicture", "slow-down": "slowDown", challenge: "challenge", empty: "empty" };
+    throw new Error(map[out.error] || "failed");
+  }
+
+  /** Straight to the Google Form: it answers without CORS headers, so only a network failure shows. */
+  async function viaForm(fields) {
+    const to = target();
+    if (!to) throw new Error("notReady");
+    const body = new URLSearchParams();
+    const put = (name, value) => { if (to.fields[name]) body.set(to.fields[name], value); };
+    put("KIND", fields.kind);
+    put("MESSAGE", fields.message);
+    put("CONTACT", fields.contact);
+    put("VERSION", fields.version);
+    await fetch(to.action, { method: "POST", mode: "no-cors", body });
+    return { k: fields.contact ? "sentReply" : "sent" };
+  }
+
+  const LAST = "glyx-feedback-last";
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const message = String(data.get("message") || "").trim();
+    const contact = String(data.get("contact") || "").trim();
+    if (data.get("website")) return show("sent", true); // a bot filled the hidden field
+    if (message.length < 3) { $("msg").focus(); return show("empty", false); }
+    if (contact && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) { $("contact").focus(); return show("badEmail", false); }
+    if (upload) {
+      if (shots.files.length > MAX_SHOTS) return show("tooMany", false);
+      if ([...shots.files].some((f) => f.size > MAX_SHOT_BYTES)) return show("tooBig", false);
+    }
+    try { if (Date.now() - Number(localStorage.getItem(LAST) || 0) < 30_000) return show("wait", false); } catch {}
+    if (!upload && !target()) return show("notReady", false);
+
+    const fields = {
+      kind: String(data.get("kind") || "other"),
+      message,
+      contact,
+      version: version && $("withVer").checked ? version : "",
+    };
+    send.disabled = true;
+    send.textContent = say("sending");
+    try {
+      const done = upload ? await viaWorker(data, fields) : await viaForm(fields);
+      try { localStorage.setItem(LAST, String(Date.now())); } catch {}
+      form.reset();
+      $("shotList").textContent = "";
+      if (pick) pick.checked = true;
+      if (window.turnstile) window.turnstile.reset();
+      show(done.k, true, { n: done.n });
+    } catch (err) {
+      show(WORDS.vi[err?.message] || EN[err?.message] ? err.message : "failed", false);
+      if (window.turnstile) window.turnstile.reset();
+    } finally {
+      send.disabled = false;
+      send.textContent = say("send");
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
