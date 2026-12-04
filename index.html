@@ -3,283 +3,221 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Glyx — A dashboard that lives on your desktop</title>
-<meta name="description" content="A tiny Windows dashboard configured with one YAML file, where every widget is a sandboxed plugin. 5 MB, no account, no telemetry.">
-<meta property="og:title" content="Glyx — A dashboard that lives on your desktop">
-<meta property="og:description" content="A tiny Windows dashboard configured with one YAML file, where every widget is a sandboxed plugin.">
+<title>Glyx — A small dashboard for your Windows desktop</title>
+<meta name="description" content="Glyx is a free, open-source dashboard for Windows 10 and 11: weather, to-dos, markets, news, notes and mini apps in one small window. Every widget is a sandboxed plugin.">
+<meta property="og:title" content="Glyx — A small dashboard for your Windows desktop">
+<meta property="og:description" content="Weather, to-dos, markets, news and notes in one small window. Free and open source.">
 <meta property="og:url" content="https://glyx.org/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://glyx.org/assets/shots/skin-aurora-dark.webp">
 <meta name="theme-color" content="#0d1017">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/shots/skin-aurora-dark.webp" fetchpriority="high">
 <script>{ let t = "dark"; try { if (localStorage.getItem("glyx-theme") === "light") t = "light"; } catch {} document.documentElement.dataset.theme = t; }</script>
 <style>
 :root{
   --font:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;
   --mono:"Cascadia Code","JetBrains Mono",ui-monospace,Consolas,monospace;
   --max:1120px;
-  --bg:#0d1017; --bg-2:#11151e; --surface:#171b25; --surface-2:#1e2330;
-  --border:#252c3b; --text:#e3e7f1; --dim:#8f98ad; --faint:#5d6680;
-  --accent:#7aa2f7; --accent-2:#bb9af7; --accent-soft:rgba(122,162,247,.13); --on-accent:#0c1020;
-  --ok:#7fd18b; --warn:#e7c06a; --err:#f2777a;
-  --code-key:#7dcfff; --code-str:#9ece6a; --code-com:#5d6680; --code-num:#ff9e64;
-  --glow:rgba(122,162,247,.22);
-  --float-shadow:0 40px 100px -30px rgba(0,0,0,.55);
-  --skin-art:linear-gradient(135deg,#1c2238,#3a2a5c 55%,#5a3a3a); --skin-pane:rgba(255,255,255,.08); --skin-line:rgba(255,255,255,.18);
+  --bg:#0b0e15; --bg-2:#10141d; --surface:#161b26; --surface-2:#1d2331;
+  --border:#252c3b; --text:#e6e9f2; --dim:#949db2; --faint:#636c84;
+  --accent:#7aa2f7; --accent-2:#bb9af7; --accent-3:#5ee0c0; --accent-soft:rgba(122,162,247,.14); --on-accent:#0b1020;
+  --ok:#7fd18b; --warn:#e7c06a;
+  --code-key:#7dcfff; --code-str:#9ece6a; --code-com:#636c84;
+  --blob-1:rgba(122,90,247,.38); --blob-2:rgba(40,190,200,.26); --blob-3:rgba(230,70,140,.20);
+  --shadow:0 50px 120px -40px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.06);
   color-scheme:dark;
 }
-@media (prefers-color-scheme: light){
-  :root:not([data-theme="dark"]){
-    --bg:#f6f7fb; --bg-2:#eef1f7; --surface:#ffffff; --surface-2:#f3f5f9;
-    --border:#e0e4ec; --text:#1a1f2d; --dim:#5f6b82; --faint:#97a0b3;
-    --accent:#3d6fe0; --accent-2:#8a5cf0; --accent-soft:rgba(61,111,224,.1); --on-accent:#fff;
-    --ok:#2f9e55; --warn:#a97a06; --err:#d64545;
-    --code-key:#1f7ab8; --code-str:#3d8a26; --code-com:#97a0b3; --code-num:#c2581d;
-    --glow:rgba(61,111,224,.16);
-    --float-shadow:0 40px 90px -36px rgba(40,60,120,.32);
-    --skin-art:linear-gradient(135deg,#dfe7ff,#ecdfff 55%,#ffe4d8); --skin-pane:rgba(255,255,255,.7); --skin-line:rgba(255,255,255,.95);
-    color-scheme:light;
-  }
-}
 :root[data-theme="light"]{
-  --bg:#f6f7fb; --bg-2:#eef1f7; --surface:#ffffff; --surface-2:#f3f5f9;
-  --border:#e0e4ec; --text:#1a1f2d; --dim:#5f6b82; --faint:#97a0b3;
-  --accent:#3d6fe0; --accent-2:#8a5cf0; --accent-soft:rgba(61,111,224,.1); --on-accent:#fff;
-  --ok:#2f9e55; --warn:#a97a06; --err:#d64545;
-  --code-key:#1f7ab8; --code-str:#3d8a26; --code-com:#97a0b3; --code-num:#c2581d;
-  --glow:rgba(61,111,224,.16);
-  --float-shadow:0 40px 90px -36px rgba(40,60,120,.32);
-  --skin-art:linear-gradient(135deg,#dfe7ff,#ecdfff 55%,#ffe4d8); --skin-pane:rgba(255,255,255,.7); --skin-line:rgba(255,255,255,.95);
+  --bg:#f7f8fc; --bg-2:#eef1f8; --surface:#ffffff; --surface-2:#f3f5fa;
+  --border:#e0e4ee; --text:#161b29; --dim:#5b667d; --faint:#8f99ad;
+  --accent:#3d6fe0; --accent-2:#8a5cf0; --accent-3:#0f9d84; --accent-soft:rgba(61,111,224,.1); --on-accent:#fff;
+  --ok:#2f9e55; --warn:#a97a06;
+  --code-key:#1f7ab8; --code-str:#3d8a26; --code-com:#97a0b3;
+  --blob-1:rgba(138,92,240,.22); --blob-2:rgba(20,180,190,.16); --blob-3:rgba(240,90,150,.12);
+  --shadow:0 50px 110px -46px rgba(30,50,110,.45),0 0 0 1px rgba(20,30,60,.08);
   color-scheme:light;
 }
-
 *{box-sizing:border-box}
-/* One site: changing page keeps the header still and cross-fades the rest. */
 @view-transition{navigation:auto}
-html{scrollbar-gutter:stable}
 .nav{view-transition-name:site-nav}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scrollbar-gutter:stable}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
+img{max-width:100%;height:auto}
 code,pre{font-family:var(--mono)}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
 .i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-/* Nav */
+/* Header (same on every page) */
 .nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid color-mix(in srgb,var(--border) 60%,transparent)}
-.nav .wrap{display:flex;align-items:center;gap:28px;height:60px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:.01em;text-decoration:none}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none}
 .logo svg{width:28px;height:28px}
 .nav-links{display:flex;gap:22px;margin-left:auto;font-size:14.5px}
 .nav-links a{color:var(--dim);text-decoration:none}
-.nav-links a:hover{color:var(--text)}
-.gh{display:flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--border);border-radius:9px;font-size:14px;text-decoration:none;color:var(--text)}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--text)}
+.gh{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--border);border-radius:9px;color:var(--text)}
 .gh:hover{background:var(--surface)}
-.theme{display:grid;place-items:center;width:36px;height:36px;margin-left:-16px;border:1px solid var(--border);border-radius:9px;background:none;color:var(--dim);cursor:pointer}
+.nav-dl{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:9px;background:var(--accent);color:var(--on-accent);font-size:14px;font-weight:600;text-decoration:none}
+.nav-dl:hover{filter:brightness(1.08)}
+.theme{display:grid;place-items:center;width:36px;height:36px;margin-left:-12px;border:1px solid var(--border);border-radius:9px;background:none;color:var(--dim);cursor:pointer}
 .theme:hover{background:var(--surface);color:var(--text)}
 .theme .sun,:root[data-dark] .theme .moon{display:none}
 :root[data-dark] .theme .sun{display:block}
 
 /* Hero */
-.hero{position:relative;padding:48px 0 40px;text-align:center}
+.hero{position:relative;padding:40px 0 40px;text-align:center;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-60px 0 auto;height:900px;z-index:-1;pointer-events:none;
+  background:radial-gradient(38% 40% at 22% 30%,var(--blob-1),transparent 70%),radial-gradient(34% 38% at 80% 22%,var(--blob-2),transparent 70%),radial-gradient(40% 40% at 55% 70%,var(--blob-3),transparent 70%)}
 .space{position:absolute;left:0;right:0;top:-60px;height:820px;width:100%;pointer-events:none;z-index:-1;-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
-.hero-top{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:8px;text-align:left;min-height:560px}
-.hero-top h1{margin:22px 0 20px;max-width:600px;font-size:clamp(46px,5.6vw,70px)}
+.hero-top{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:8px;text-align:left;min-height:520px}
+.hero-top h1{margin:22px 0 18px;max-width:600px}
 .hero-top .lead{margin:0;max-width:520px}
 .hero-top .cta{justify-content:flex-start}
-.ico{display:block;width:100%;max-width:600px;aspect-ratio:1;justify-self:center;margin-right:-40px;cursor:grab;touch-action:pan-y}
+.ico{display:block;width:100%;max-width:560px;aspect-ratio:1;justify-self:center;margin-right:-40px;cursor:grab;touch-action:pan-y}
 .ico:active{cursor:grabbing}
 @media (max-width:900px){
-  .hero{padding-top:24px}
   .hero-top{grid-template-columns:1fr;text-align:center;min-height:0}
-  .hero-top .ico{order:-1;width:min(420px,92vw);aspect-ratio:1/.82;margin:0 auto}
-  .hero-top h1{margin:14px auto 18px}
+  .hero-top .ico{order:-1;width:min(380px,88vw);aspect-ratio:1/.82;margin:0 auto}
+  .hero-top h1{margin:14px auto 16px}
   .hero-top .lead{margin:0 auto}
   .hero-top .cta{justify-content:center}
 }
-.hero::before{content:"";position:absolute;inset:-120px 0 auto;height:640px;background:radial-gradient(50% 55% at 70% 32%,var(--glow),transparent 70%);pointer-events:none;z-index:-1}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border:1px solid var(--border);border-radius:99px;background:var(--surface);font-size:13px;color:var(--dim)}
-.pill b{padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:12px}
-h1{margin:22px auto 18px;max-width:820px;font-size:clamp(40px,7vw,72px);line-height:1.04;letter-spacing:-.035em;font-weight:750}
-h1 em{font-style:normal;background:linear-gradient(100deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{max-width:620px;margin:0 auto;color:var(--dim);font-size:clamp(17px,2.2vw,19px)}
-.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:34px 0 14px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:11px;font-weight:600;font-size:15.5px;text-decoration:none;border:1px solid var(--border);transition:transform .15s,background .15s}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 6px;border:1px solid var(--border);border-radius:99px;background:color-mix(in srgb,var(--surface) 80%,transparent);font-size:13px;color:var(--dim);text-decoration:none}
+.pill b{padding:2px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:650;font-size:12px}
+h1{margin:22px auto 18px;max-width:860px;font-size:clamp(40px,7vw,76px);line-height:1.02;letter-spacing:-.04em;font-weight:760}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--accent) 10%,var(--accent-2) 55%,#f07bb0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:600px;margin:0 auto;color:var(--dim);font-size:clamp(17px,2.2vw,19.5px)}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:32px 0 12px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:12px;font-weight:600;font-size:15.5px;text-decoration:none;border:1px solid var(--border);transition:transform .15s,filter .15s,background .15s}
 .btn:hover{transform:translateY(-1px)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:0 8px 28px -8px var(--accent)}
-.btn.soon{cursor:default;opacity:.9}
-.btn.soon:hover{transform:none}
-.btn.ghost{background:var(--surface)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));border-color:transparent;color:#fff;box-shadow:0 12px 34px -10px color-mix(in srgb,var(--accent-2) 75%,transparent)}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.primary .i{width:20px;height:20px}
+.btn.ghost{background:color-mix(in srgb,var(--surface) 85%,transparent)}
 .btn.ghost:hover{background:var(--surface-2)}
+.btn small{display:block;font-weight:500;font-size:12px;opacity:.85;line-height:1.2}
+.btn .two{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25}
 .meta{font-size:13.5px;color:var(--faint)}
 
-/* The showcase: the app itself, in screenshots from the gallery, playing a short tour. */
-.shot{position:relative;margin:56px auto 0;max-width:1040px}
-.screen{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;border:1px solid var(--border);background:#0b0e14;box-shadow:var(--float-shadow)}
-.cam{position:absolute;inset:0;transition:transform 1.3s cubic-bezier(.65,0,.35,1)}
-.cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
-.cam img.on{opacity:1}
-/* A screenshot arrives with the barest settle and is then shown whole, edge to edge. */
-.cam img.drift{animation:drift .9s ease-out both}
-@keyframes drift{from{transform:scale(1.015)}to{transform:none}}
-.spot{position:absolute;z-index:1;border-radius:12px;opacity:0;pointer-events:none;
-  box-shadow:0 0 0 4000px rgba(5,7,12,.62),0 0 0 2px rgba(255,255,255,.85),0 0 46px 8px rgba(122,162,247,.55);
-  transition:left .9s cubic-bezier(.65,0,.35,1),top .9s cubic-bezier(.65,0,.35,1),width .9s cubic-bezier(.65,0,.35,1),height .9s cubic-bezier(.65,0,.35,1),opacity .5s}
-.spot.on{opacity:1}
-.dim{position:absolute;inset:0;background:rgba(6,8,14,.5);opacity:0;transition:opacity .4s;pointer-events:none}
-.dim.on{opacity:1}
-.label{position:absolute;left:16px;bottom:16px;z-index:2;display:flex;flex-direction:column;gap:1px;max-width:70%;padding:10px 14px;border-radius:12px;background:rgba(10,13,22,.74);border:1px solid rgba(255,255,255,.14);color:#fff;
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
-.label.on{opacity:1;transform:none}
-.label b{font-size:15px;font-weight:650}
-.label span{font-size:12.5px;color:rgba(255,255,255,.72)}
-.pill-o{position:absolute;z-index:3;display:flex;align-items:center;gap:8px;padding:8px 16px 8px 12px;border-radius:99px;font-size:14px;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums;
-  background:color-mix(in srgb,var(--surface) 86%,transparent);border:1px solid var(--border);color:var(--text);box-shadow:0 14px 34px -12px rgba(0,0,0,.5);
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;transform:translateY(14px) scale(.85);transition:opacity .45s,transform .5s cubic-bezier(.2,.9,.3,1.35)}
-.pill-o.on{opacity:1;transform:none;animation:bob 3.2s ease-in-out .6s infinite}
-.pill-o .i{width:17px;height:17px}
-.pill-o small{font-weight:500;color:var(--dim);font-size:12.5px}
-@keyframes bob{50%{translate:0 -5px}}
-.pet{position:absolute;z-index:2;bottom:3px;left:-90px;width:69px;height:64px;opacity:0;pointer-events:none;transform-origin:bottom left}
-.pet.walk{opacity:1;background:url(assets/beagle-walk.webp) 0 0/897px 64px no-repeat;animation:walk .8125s steps(13) infinite}
-.pet.wag{opacity:1;width:70.5px;background:url(assets/beagle-wag.webp) 0 0/987px 64px no-repeat;animation:wag .875s steps(14) infinite}
-@keyframes walk{to{background-position:-897px 0}}
-@keyframes wag{to{background-position:-987px 0}}
-.pal{position:absolute;z-index:3;left:50%;top:18%;width:min(460px,84%);translate:-50% 0;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:#141924;color:#e6eaf3;
-  box-shadow:0 30px 70px -20px rgba(0,0,0,.7);opacity:0;transform:translateY(-8px) scale(.98);transition:opacity .3s,transform .3s;overflow:hidden;text-align:left}
-.pal.on{opacity:1;transform:none}
-.pal .q{display:flex;align-items:center;gap:10px;padding:13px 15px;border-bottom:1px solid rgba(255,255,255,.1);font-size:15.5px}
-.pal .q .i{color:#8f98ad}
-.pal .q .k{margin-left:auto;font:11px var(--mono);color:#6b7489;border:1px solid rgba(255,255,255,.14);border-radius:5px;padding:1px 6px}
-.pal .caret{display:inline-block;width:1.5px;height:18px;background:#7aa2f7;margin-left:1px;vertical-align:-3px;animation:caret 1s steps(1) infinite}
-@keyframes caret{50%{opacity:0}}
-.pal .opt{display:flex;align-items:center;gap:10px;padding:10px 15px;font-size:14px;color:#a3abbd}
-.pal .opt b{color:#fff;font-weight:600}
-.pal .opt.hot{background:rgba(122,162,247,.16);color:#fff}
-.pal .opt .tag{margin-left:auto;font-size:12px;color:#6b7489}
-.toast{position:absolute;right:16px;bottom:16px;z-index:3;display:flex;align-items:center;gap:9px;padding:11px 16px;border-radius:12px;background:#141924;color:#e6eaf3;border:1px solid rgba(255,255,255,.12);
-  font-size:14.5px;box-shadow:0 20px 50px -16px rgba(0,0,0,.7);opacity:0;transform:translateY(12px);transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1.3)}
-.toast.on{opacity:1;transform:none}
-.toast .i{color:#7fd18b}
-.tour{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:22px}
-.tour-cap{margin:0;min-height:1.6em;color:var(--text);font-weight:600;font-size:15.5px;text-align:center}
-.tour-cap span{color:var(--dim);font-weight:400}
-.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.chip{position:relative;overflow:hidden;font:inherit;font-size:13.5px;padding:6px 14px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--dim);cursor:pointer}
-.chip:hover{color:var(--text)}
-.chip.on{color:var(--accent);border-color:transparent;background:var(--accent-soft);font-weight:600}
-.chip .fill{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--accent)}
+/* The app, in screenshots */
+.stage{position:relative;max-width:1100px;margin:52px auto 0}
+.frame{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#0b0e14;box-shadow:var(--shadow)}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
+.frame img.on{opacity:1}
+.skins{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:22px}
+.skin{font:inherit;font-size:13.5px;padding:6px 14px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--dim);cursor:pointer;position:relative;overflow:hidden}
+.skin:hover{color:var(--text)}
+.skin.on{color:var(--text);border-color:color-mix(in srgb,var(--accent) 60%,transparent);background:var(--accent-soft);font-weight:600}
+.skin.on::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--accent);transform-origin:left;animation:fill var(--dur,5s) linear forwards}
+.skins.held .skin.on::after{animation:none;transform:none}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.skin-note{margin:12px 0 0;color:var(--faint);font-size:13.5px}
 
 /* Sections */
-section{padding:96px 0}
+section{padding:110px 0}
 .eyebrow{font-size:13px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
-h2{margin:10px 0 14px;font-size:clamp(30px,4.4vw,44px);line-height:1.1;letter-spacing:-.025em;font-weight:720}
-.sub{max-width:600px;color:var(--dim);font-size:17.5px;margin:0}
+h2{margin:10px 0 14px;font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-.03em;font-weight:730}
+h3{margin:0 0 6px;font-size:18px;letter-spacing:-.01em}
+.sub{max-width:560px;color:var(--dim);font-size:17.5px;margin:0}
 .center{text-align:center}
 .center .sub{margin:0 auto}
+.row{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.row.flip{grid-template-columns:1.2fr .8fr}
+.row.flip > :first-child{order:2}
+.shot{border-radius:12px;overflow:hidden;box-shadow:var(--shadow);background:#0b0e14;line-height:0}
+.shot img{display:block;width:100%}
+.ticks{list-style:none;padding:0;margin:22px 0 0}
+.ticks li{display:flex;gap:10px;padding:5px 0;color:var(--dim)}
+.ticks li b{color:var(--text);font-weight:600}
+.ticks .i{color:var(--accent-3);margin-top:4px}
+.ticks.inline{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;margin-top:26px}
+.shot.wide{max-width:1040px;margin:40px auto 0}
+.kbd{display:inline-block;padding:0 7px;border:1px solid var(--border);border-bottom-width:2px;border-radius:6px;font:12.5px/1.7 var(--mono);background:var(--surface);color:var(--text)}
 
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:64px;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--border)}
-.stat{background:var(--bg);padding:26px 24px}
-.stat .n{font-size:38px;font-weight:700;letter-spacing:-.03em;line-height:1.1;background:linear-gradient(100deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.stat .n small{font-size:18px;font-weight:600;color:var(--dim);margin-left:3px}
-.stat .l{color:var(--dim);font-size:14px;margin-top:4px}
+/* Mini apps */
+.apps-icons{max-width:640px;margin:34px auto 0;opacity:.95}
+.apps-icons img{display:block;width:100%;border-radius:12px}
+.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:36px 0 22px}
+.tab{font:inherit;font-size:14.5px;padding:8px 16px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--dim);cursor:pointer}
+.tab:hover{color:var(--text)}
+.tab.on{color:var(--text);background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 55%,transparent);font-weight:600}
+.app-view{max-width:1000px;margin:0 auto}
+.app-view figure{margin:0}
+.app-view figure[hidden]{display:none}
+.app-view figcaption{margin-top:16px;color:var(--dim);font-size:15px;text-align:center}
+.also{margin:26px auto 0;max-width:720px;text-align:center;color:var(--faint);font-size:14.5px}
 
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
-.card{padding:26px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
-.card .ic{width:40px;height:40px;display:grid;place-items:center;border-radius:11px;background:var(--accent-soft);color:var(--accent);margin-bottom:16px}
-.card h3{margin:0 0 6px;font-size:18px;letter-spacing:-.01em}
+/* Small cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.card{display:flex;flex-direction:column;padding:24px;border:1px solid var(--border);border-radius:16px;background:var(--surface);min-width:0}
 .card p{margin:0;color:var(--dim);font-size:15px}
+.card .ic{width:40px;height:40px;display:grid;place-items:center;border-radius:11px;background:var(--accent-soft);color:var(--accent);margin-bottom:16px}
+.card pre{margin:16px 0 0;padding:12px 14px;border-radius:10px;background:var(--bg-2);border:1px solid var(--border);font-size:12.5px;line-height:1.6;overflow-x:auto}
+.card .thumb{margin:18px -24px -24px;border-top:1px solid var(--border);line-height:0;overflow:hidden;border-radius:0 0 16px 16px}
+.card .thumb img{display:block;width:100%}
+.card a.go{margin-top:14px;color:var(--accent);font-weight:600;font-size:14.5px;text-decoration:none}
+.card a.go:hover{text-decoration:underline}
+.k{color:var(--code-key)}.s{color:var(--code-str)}.c{color:var(--code-com)}
 
-.split{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
-.code{border:1px solid var(--border);border-radius:14px;background:var(--bg-2);overflow:hidden;min-width:0}
-.code-h{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--border);font:12.5px var(--mono);color:var(--dim)}
-.code-h .saved{margin-left:auto;display:flex;align-items:center;gap:6px;color:var(--ok);font-family:var(--font)}
-.code pre{margin:0;padding:18px 20px;font-size:13.5px;line-height:1.65;overflow-x:auto}
-.k{color:var(--code-key)}.s{color:var(--code-str)}.c{color:var(--code-com)}.n{color:var(--code-num)}
-.checks{list-style:none;padding:0;margin:26px 0 0}
-.checks li{display:flex;gap:12px;padding:7px 0;color:var(--dim)}
-.checks li b{color:var(--text);font-weight:600}
-.checks .i{color:var(--ok);margin-top:4px}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
+.more a{display:block;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--surface);text-decoration:none;transition:transform .15s,border-color .15s}
+.more a:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 50%,var(--border))}
+.more img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top}
+.more div{padding:18px 22px}
+.more b{font-size:17px}
+.more span{display:block;color:var(--dim);font-size:14.5px;margin-top:2px}
 
-.widgets{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:44px}
-.wg{display:flex;gap:14px;align-items:flex-start;padding:18px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
-.wg .ic{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:var(--surface-2);color:var(--accent);flex:none}
-.wg h4{margin:0;font-size:15.5px}
-.wg p{margin:2px 0 0;font-size:14px;color:var(--dim)}
-.wg code{font-size:11.5px;color:var(--faint)}
-.wg.new{border-style:dashed;background:transparent}
-.wg[hidden]{display:none}
-.cats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:36px}
-.cat{font:inherit;font-size:14px;padding:7px 14px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--dim);cursor:pointer}
-.cat:hover{color:var(--text)}
-.cat.on{background:var(--accent-soft);border-color:transparent;color:var(--accent);font-weight:600}
-.cat small{margin-left:6px;color:var(--faint);font-weight:500}
-.cats + .widgets{margin-top:24px}
-.more{display:flex;justify-content:center;margin-top:28px}
-.more a{display:inline-flex;align-items:center;gap:8px;color:var(--accent);text-decoration:none;font-weight:600}
-.more a:hover{text-decoration:underline}
-
-.yours{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
-.yours .card{display:flex;flex-direction:column}
-.yours .art{height:132px;margin:-26px -26px 20px;border-bottom:1px solid var(--border);border-radius:16px 16px 0 0;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--bg-2),color-mix(in srgb,var(--accent) 9%,var(--bg-2)))}
-.yours .art span{position:absolute;border-radius:6px;border:1px solid var(--border);background:var(--surface)}
-.yours .art.skin{background:var(--skin-art)}
-.yours .art.skin span{background:var(--skin-pane);border-color:var(--skin-line)}
-.yours .card p{flex:1}
-.yours .card .go{margin-top:16px;color:var(--accent);font-weight:600;font-size:14.5px;text-decoration:none}
-.yours .card .go:hover{text-decoration:underline}
-
-.beyond{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
-.beyond .card{padding:22px}
-.beyond .card h3{font-size:16.5px}
-.beyond .card p{font-size:14.5px}
-
-.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
-.mode{border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--surface)}
-.mode .pic{height:150px;background:linear-gradient(160deg,var(--bg-2),color-mix(in srgb,var(--accent) 10%,var(--bg-2)));position:relative;border-bottom:1px solid var(--border)}
-.mode .pic span{position:absolute;border:1px solid var(--border);border-radius:7px;background:var(--surface)}
-.mode .body{padding:20px 22px 22px}
-.mode h3{margin:0 0 4px;font-size:17px}
-.mode h3 code{font-size:13px;color:var(--accent);margin-left:6px}
-.mode p{margin:0;color:var(--dim);font-size:14.5px}
-.kbd{display:inline-block;padding:1px 7px;border:1px solid var(--border);border-bottom-width:2px;border-radius:6px;font:12.5px var(--mono);background:var(--surface)}
-
-.final{position:relative;padding:72px 32px;border:1px solid var(--border);border-radius:24px;background:radial-gradient(70% 90% at 50% 0%,var(--glow),transparent 70%),var(--surface);text-align:center;overflow:hidden}
+/* Download */
+.dl{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:48px;border:1px solid var(--border);border-radius:24px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(60% 90% at 0% 0%,var(--blob-1),transparent 70%),radial-gradient(50% 80% at 100% 100%,var(--blob-2),transparent 70%),var(--surface)}
+.dl h2{margin-top:6px}
+.dl .cta{justify-content:flex-start;margin:26px 0 10px}
+.facts{list-style:none;margin:0;padding:22px 24px;border-radius:16px;background:color-mix(in srgb,var(--bg) 70%,transparent);border:1px solid var(--border);font-size:14.5px}
+.facts li{display:flex;gap:12px;padding:8px 0;color:var(--dim)}
+.facts li + li{border-top:1px solid color-mix(in srgb,var(--border) 70%,transparent)}
+.facts b{color:var(--text);font-weight:600}
+.facts .i{margin-top:3px;color:var(--accent)}
+.warn{margin-top:18px;padding:14px 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--warn) 45%,transparent);background:color-mix(in srgb,var(--warn) 9%,transparent);color:var(--dim);font-size:14.5px}
+.warn b{color:var(--text)}
+.links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:14.5px}
+.links a{color:var(--accent);text-decoration:none;font-weight:600}
+.links a:hover{text-decoration:underline}
 
 footer{padding:40px 0 56px;color:var(--faint);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
-footer .links{display:flex;gap:22px;margin-left:auto}
+footer .flinks{display:flex;flex-wrap:wrap;gap:8px 22px;margin-left:auto}
 footer a{color:var(--dim);text-decoration:none}
 footer a:hover{color:var(--text)}
 
 @media (max-width:900px){
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .features,.yours{grid-template-columns:1fr}
-  .modes,.beyond{grid-template-columns:repeat(2,1fr)}
-  .split{grid-template-columns:1fr;gap:36px}
   .nav-links{display:none}
   .gh{margin-left:auto}
+  .row,.row.flip,.dl{grid-template-columns:1fr;gap:32px}
+  .row.flip > :first-child{order:0}
+  .cards{grid-template-columns:1fr}
+  .dl{padding:32px 24px}
 }
 @media (max-width:600px){
   .wrap{padding:0 16px}
-  .hero{padding-top:16px}
-  section{padding:72px 0}
-  .pet{scale:.7}
-  .label{left:10px;bottom:10px;padding:7px 10px}
-  .label b{font-size:13px}.label span{font-size:11px}
-  .pill-o{font-size:12.5px;padding:6px 12px 6px 9px}
-  .toast{right:10px;bottom:10px;font-size:12.5px;padding:8px 12px}
-  .stat{padding:20px 18px}
-  .stat .n{font-size:30px}
-  .final{padding:52px 20px}
-  .modes,.beyond{grid-template-columns:1fr}
-  footer .links{margin-left:0}
+  .nav .wrap{gap:12px}
+  .hero{padding-top:44px}
+  section{padding:76px 0}
+  .stage{margin-top:36px}
+  .frame{border-radius:9px}
+  .skins{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:18px -16px 0;padding:0 16px 4px;scrollbar-width:none}
+  .skin{flex:none}
+  .more{grid-template-columns:1fr}
+  .dl .cta .btn{width:100%;justify-content:center}
+  footer .flinks{margin-left:0}
 }
 @media (prefers-reduced-motion:reduce){
-  .pill-o.on,.pet.walk,.pet.wag,.pal .caret,.cam img.drift{animation:none}
-  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
   html{scroll-behavior:auto}
-  .btn,.bar i{transition:none}
+  .frame img,.btn,.more a{transition:none}
+  .skin.on::after{animation:none}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }
 </style>
 </head>
@@ -295,13 +233,14 @@ footer a:hover{color:var(--text)}
   <div class="wrap">
     <a class="logo" href="#top"><svg><use href="#logo"/></svg>Glyx</a>
     <nav class="nav-links">
-      <a href="#features">Features</a>
-      <a href="#config">Config</a>
-      <a href="#plugins">Plugins</a>
+      <a href="/#features">Features</a>
+      <a href="/#apps">Mini apps</a>
       <a href="/templates/">Templates</a>
       <a href="/widgets/">Widgets</a>
+      <a href="/try/">Try it</a>
     </nav>
-    <a class="gh" href="https://github.com/glyxapp"><svg class="i"><use href="#github"/></svg>GitHub</a>
+    <a class="gh" href="https://github.com/glyxapp/glyx" aria-label="Glyx on GitHub"><svg class="i"><use href="#github"/></svg></a>
+    <a class="nav-dl" href="/#download">Download</a>
     <button class="theme" id="themeBtn" type="button" aria-label="Switch theme"><svg class="i sun"><use href="#i-sun"/></svg><svg class="i moon"><use href="#i-moon"/></svg></button>
   </div>
 </header>
@@ -312,54 +251,22 @@ footer a:hover{color:var(--text)}
     <div class="wrap">
       <div class="hero-top">
         <div class="hero-copy">
-          <span class="pill"><b>v0.1</b> Early preview for Windows 10/11</span>
-          <h1>A dashboard that <em>lives on your desktop.</em></h1>
-          <p class="lead">News, weather, servers, your money and your AI quota in one tiny app. Start from a template, drag widgets where you want them, and every one runs as a sandboxed plugin.</p>
+          <a class="pill" href="https://github.com/glyxapp/glyx/releases/latest" data-notes><b data-ver>New</b> Glyx 1.0 is out · release notes</a>
+          <h1>Your day,<br><em>at a glance.</em></h1>
+          <p class="lead">A small dashboard for your Windows desktop. Weather, to-dos, markets, news and notes in one window, arranged the way you like.</p>
           <div class="cta">
-            <span class="btn primary soon" aria-disabled="true"><svg class="i"><use href="#windows"/></svg>Coming soon for Windows</span>
-            <a class="btn ghost" href="/try/">Try it in your browser &rarr;</a>
-            <a class="btn ghost" href="https://github.com/glyxapp"><svg class="i"><use href="#github"/></svg>Follow on GitHub</a>
+            <a class="btn primary" href="https://github.com/glyxapp/glyx/releases/latest" data-dl><svg class="i"><use href="#windows"/></svg><span class="two">Download for Windows<small data-dl-meta>Windows 10 and 11 · free</small></span></a>
+            <a class="btn ghost" href="/try/">Try it in your browser</a>
           </div>
-          <div class="meta">Free and open source · MIT · No account, no telemetry</div>
+          <div class="meta">Free and open source (MIT) · No account · No telemetry</div>
         </div>
         <canvas class="ico" id="ico" role="img" aria-label="The Glyx mark as a spinning icosahedron, twenty tiles in the logo's colours"></canvas>
       </div>
 
-      <div class="shot">
-        <div class="screen" aria-hidden="true">
-          <div class="cam" id="cam">
-            <img id="sh-ai" class="on" src="catalog/previews/template-ai.jpg" alt="" width="1280" height="800" decoding="async">
-            <img id="sh-homelab" data-src="catalog/previews/template-homelab.jpg" alt="" width="1280" height="800" decoding="async">
-            <img id="sh-rig" data-src="catalog/previews/template-battlestation.jpg" alt="" width="1280" height="800" decoding="async">
-            <img id="sh-crypto" data-src="catalog/previews/template-crypto-desk.jpg" alt="" width="1280" height="800" decoding="async">
-            <img id="sh-study" data-src="catalog/previews/template-study.jpg" alt="" width="1280" height="800" decoding="async">
-            <img id="sh-space" data-src="catalog/previews/template-space.jpg" alt="" width="1280" height="800" decoding="async">
-            <img id="sh-morning" data-src="catalog/previews/template-morning.jpg" alt="" width="1280" height="800" decoding="async">
-            <img id="sh-tet" data-src="catalog/previews/template-tet.jpg" alt="" width="1280" height="800" decoding="async">
-            <img id="sh-chinese" data-src="catalog/previews/template-chinese.jpg" alt="" width="1280" height="800" decoding="async">
-            <img id="sh-minimal" data-src="catalog/previews/template-minimal.jpg" alt="" width="1280" height="800" decoding="async">
-            <img id="sh-night" data-src="catalog/previews/template-night.jpg" alt="" width="1280" height="800" decoding="async">
-            <img id="sh-office" data-src="catalog/previews/template-office.jpg" alt="" width="1280" height="800" decoding="async">
-            <div class="spot" id="spot"></div>
-          </div>
-          <div class="dim" id="dim"></div>
-          <div class="label" id="label"><b></b><span></span></div>
-          <div class="pet" id="pet"></div>
-          <div class="pal" id="pal">
-            <div class="q"><svg class="i"><use href="#i-search"/></svg><span id="palq"></span><span class="caret"></span><span class="k">Ctrl K</span></div>
-            <div class="opt" id="palo1"><svg class="i"><use href="#i-wallet"/></svg><b>Spending</b> log 35,000 ₫ · phở<span class="tag">Food</span></div>
-            <div class="opt"><svg class="i"><use href="#i-note"/></svg><b>Notes</b> add to Inbox<span class="tag">note:</span></div>
-            <div class="opt"><svg class="i"><use href="#i-timer"/></svg><b>Timer</b> start a focus round<span class="tag">focus</span></div>
-          </div>
-          <div class="toast" id="toast"><svg class="i"><use href="#i-check"/></svg>Logged 35,000 ₫ · Food</div>
-        </div>
-        <span class="pill-o" id="pill1" aria-hidden="true" style="left:-14px;top:14%"><svg class="i" style="color:#f5a524"><use href="#i-cpu"/></svg>CPU <span id="pv1">21%</span></span>
-        <span class="pill-o" id="pill2" aria-hidden="true" style="right:-14px;top:42%"><svg class="i" style="color:#5ac8fa"><use href="#i-wifi"/></svg><span id="pv2">488</span> <small>Kbps</small></span>
-        <span class="pill-o" id="pill3" aria-hidden="true" style="left:34%;bottom:-20px"><svg class="i" style="color:#bb9af7"><use href="#i-spark"/></svg>Claude <span id="pv3">63%</span></span>
-      </div>
-      <div class="tour">
-        <p class="tour-cap" id="tourCap" aria-live="polite"></p>
-        <div class="chips" id="chips" role="tablist" aria-label="What Glyx can do"></div>
+      <div class="stage">
+        <div class="frame" id="frame" role="img" aria-label="Glyx with clock, weather, lunar calendar, focus timer, to-do, markets, Hacker News and habits, shown in different skins"></div>
+        <div class="skins" id="skins" role="group" aria-label="Skins"></div>
+        <p class="skin-note">Real screenshots of the app. Fifteen skins come with it, each with its own colours, cards and scene.</p>
       </div>
     </div>
   </div>
@@ -367,268 +274,117 @@ footer a:hover{color:var(--text)}
   <section id="features">
     <div class="wrap">
       <div class="center">
-        <div class="eyebrow">Why Glyx</div>
-        <h2>Everything you check every day,<br>in one calm place.</h2>
-        <p class="sub">Stop opening five tabs every morning. Glyx keeps it all on your desktop, and stays light enough that you forget it is running.</p>
+        <div class="eyebrow">Any size</div>
+        <h2>Widgets that fit the space you give them.</h2>
+        <p class="sub">Drag and resize on a 24-column grid. A small card shows the number; a large one adds the hours ahead, the week and a chart.</p>
       </div>
+      <div class="shot wide"><img src="assets/shots/sizes.webp" width="1400" height="620" loading="lazy" decoding="async" alt="The Weather widget at three sizes: a small card with today's temperature, a wide one with the next hours, and a large one with a 24-hour chart and the week"></div>
+      <ul class="ticks inline">
+        <li><svg class="i"><use href="#i-check"/></svg><span><b>Pages and tabs</b> for home, work or markets</span></li>
+        <li><svg class="i"><use href="#i-check"/></svg><span><b>Templates</b> to start from, in one click</span></li>
+        <li><svg class="i"><use href="#i-check"/></svg><span><b>One file,</b> <code>glyx.yml</code>, if you like editing by hand</span></li>
+      </ul>
+    </div>
+  </section>
 
-      <div class="stats">
-        <div class="stat"><div class="n">5<small>MB</small></div><div class="l">Release exe</div></div>
-        <div class="stat"><div class="n">~120<small>MB</small></div><div class="l">RAM with WebView2</div></div>
-        <div class="stat"><div class="n">0.04<small>%</small></div><div class="l">CPU while idle</div></div>
-        <div class="stat"><div class="n">0</div><div class="l">Accounts or trackers</div></div>
+  <section id="apps" style="padding-top:20px">
+    <div class="wrap">
+      <div class="center">
+        <div class="eyebrow">Mini apps</div>
+        <h2>Some widgets open into a full app.</h2>
+        <p class="sub">In a tab of the dashboard or in a window of their own.</p>
       </div>
+      <div class="apps-icons"><img src="assets/shots/apps.webp" width="1000" height="134" loading="lazy" decoding="async" alt="The mini apps: Authenticator, Claude mode, Driving theory, Lunar calendar, Network, Notes, Portfolio, Vocabulary"></div>
+      <div class="tabs" role="tablist" aria-label="Mini apps">
+        <button class="tab on" role="tab" aria-selected="true" data-app="notes">Notes</button>
+        <button class="tab" role="tab" aria-selected="false" data-app="portfolio">Portfolio</button>
+        <button class="tab" role="tab" aria-selected="false" data-app="vocabulary">Vocabulary</button>
+        <button class="tab" role="tab" aria-selected="false" data-app="lunar-calendar">Lunar calendar</button>
+      </div>
+      <div class="app-view">
+        <figure data-app="notes"><div class="shot"><img src="assets/shots/app-notes.webp" width="1400" height="875" loading="lazy" decoding="async" alt="Notes: a list of notes, a Markdown editor and an outline"></div><figcaption>Markdown notes, saved as you type, with search, tags and an outline.</figcaption></figure>
+        <figure data-app="portfolio" hidden><div class="shot"><img data-src="assets/shots/app-portfolio.webp" width="1400" height="875" decoding="async" alt="Portfolio: total value, today's change, a value chart and each holding"></div><figcaption>Stocks, funds, coins and gold at today's price, against what you paid.</figcaption></figure>
+        <figure data-app="vocabulary" hidden><div class="shot"><img data-src="assets/shots/app-vocabulary.webp" width="1400" height="875" decoding="async" alt="Vocabulary: today's cards, quests, a streak and the word of the day"></div><figcaption>English, Chinese or Japanese, a few cards a day with spaced review.</figcaption></figure>
+        <figure data-app="lunar-calendar" hidden><div class="shot"><img data-src="assets/shots/app-lunar-calendar.webp" width="1400" height="875" decoding="async" alt="Lunar calendar: a month with lunar dates, and the details of today"></div><figcaption>The month with lunar dates, solar terms, good hours and your own dates.</figcaption></figure>
+      </div>
+      <p class="also">Also: <b>Authenticator</b> for two-factor codes, <b>Claude mode</b> to switch Claude Code between your plan and an API key, <b>Network</b> and <b>Driving theory</b>.</p>
+    </div>
+  </section>
 
-      <div class="features">
-        <div class="card">
-          <div class="ic"><svg class="i"><use href="#i-file"/></svg></div>
-          <h3>Set up your way</h3>
-          <p>Drag and resize widgets in the app, or write <code>glyx.yml</code> by hand. Either way it is one plain file, and a typo never wipes your setup.</p>
-        </div>
+  <section style="padding-top:20px">
+    <div class="wrap row flip">
+      <div>
+        <div class="eyebrow">Command palette</div>
+        <h2>Press a key, type, done.</h2>
+        <p class="sub"><span class="kbd">Ctrl</span> <span class="kbd">K</span> in Glyx, or <span class="kbd">Ctrl</span> <span class="kbd">Shift</span> <span class="kbd">G</span> from any app. Open a mini app, add a task, log a spend or start a focus timer without reaching for the mouse.</p>
+      </div>
+      <div class="shot"><img src="assets/shots/palette.webp" width="1400" height="875" loading="lazy" decoding="async" alt="The command palette over the dashboard, listing mini apps to open"></div>
+    </div>
+  </section>
+
+  <section id="plugins" style="padding-top:20px">
+    <div class="wrap">
+      <div class="center">
+        <div class="eyebrow">Under the hood</div>
+        <h2>Small, private and open.</h2>
+      </div>
+      <div class="cards">
         <div class="card">
           <div class="ic"><svg class="i"><use href="#i-shield"/></svg></div>
           <h3>Sandboxed plugins</h3>
-          <p>Every widget runs in its own iframe and can only reach the hosts it declares. The Rust host checks every call.</p>
+          <p>Every widget is a plugin in its own frame. It can reach only the hosts its manifest lists, and the app checks every call.</p>
+<pre>{
+  <span class="k">"id"</span>: <span class="s">"my.stars"</span>,
+  <span class="k">"permissions"</span>: {
+    <span class="k">"net"</span>: [<span class="s">"api.github.com"</span>]
+  }
+}</pre>
+          <a class="go" href="https://github.com/glyxapp/glyx/tree/main/examples">Write your own &rarr;</a>
         </div>
         <div class="card">
           <div class="ic"><svg class="i"><use href="#i-home"/></svg></div>
-          <h3>Local-first</h3>
-          <p>No Glyx server, no telemetry, no sign-in. Widgets only talk to the services they show data from, and <a href="https://github.com/glyxapp/glyx/blob/main/PRIVACY.md">the privacy page</a> lists every request.</p>
+          <h3>Stays on your PC</h3>
+          <p>No account, no telemetry, no Glyx server. Widgets talk only to the services they show, and the privacy page lists each one.</p>
+          <a class="go" href="https://github.com/glyxapp/glyx/blob/main/PRIVACY.md">Read PRIVACY.md &rarr;</a>
+        </div>
+        <div class="card">
+          <div class="ic"><svg class="i"><use href="#i-sync"/></svg></div>
+          <h3>Sync, if you want it</h3>
+          <p>Keep two PCs in step through a folder (OneDrive, Dropbox, a network drive) or a server you run. Data is sealed before it leaves. In preview.</p>
+          <div class="thumb"><img src="assets/shots/sync.webp" width="1100" height="765" loading="lazy" decoding="async" alt="Settings, Sync: on a server you run, join with a code, or through a folder"></div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section id="config" style="background:var(--bg-2);border-block:1px solid var(--border)">
-    <div class="wrap split">
-      <div>
-        <div class="eyebrow">Configuration</div>
-        <h2>Edit a file.<br>Watch it update.</h2>
-        <p class="sub">Pages, columns and widgets, all in plain YAML. Back it up, diff it, keep it in your dotfiles or share it with a friend.</p>
-        <ul class="checks">
-          <li><svg class="i"><use href="#i-check"/></svg><span><b>Hot reload</b> in under a second, no restart</span></li>
-          <li><svg class="i"><use href="#i-check"/></svg><span><b>Safe errors:</b> keeps the last good config and points to the line</span></li>
-          <li><svg class="i"><use href="#i-check"/></svg><span><b>Themes</b> in dark, light or system, with your own accent</span></li>
-          <li><svg class="i"><use href="#i-check"/></svg><span><b>No file needed:</b> the layout editor and Settings write it for you</span></li>
-        </ul>
-      </div>
-      <div class="code">
-        <div class="code-h">%APPDATA%\Glyx\glyx.yml<span class="saved"><svg class="i" style="width:14px;height:14px"><use href="#i-check"/></svg>Reloaded</span></div>
-<pre><span class="k">theme</span>:
-  <span class="k">preset</span>: <span class="s">dark</span>
-  <span class="k">accent</span>: <span class="s">"#7aa2f7"</span>
-
-<span class="k">window</span>:
-  <span class="k">mode</span>: <span class="s">widget</span>       <span class="c"># normal | top | widget | tray</span>
-
-<span class="k">pages</span>:
-  - <span class="k">name</span>: <span class="s">Home</span>
-    <span class="k">columns</span>:
-      - <span class="k">size</span>: <span class="s">small</span>
-        <span class="k">widgets</span>:
-          - <span class="k">plugin</span>: <span class="s">glyx.clock</span>
-          - <span class="k">plugin</span>: <span class="s">glyx.weather</span>
-            <span class="k">config</span>: { <span class="k">location</span>: <span class="s">Hanoi</span> }
-      - <span class="k">size</span>: <span class="s">full</span>
-        <span class="k">widgets</span>:
-          - <span class="k">plugin</span>: <span class="s">glyx.rss</span>
-            <span class="k">refresh</span>: <span class="s">15m</span>
-            <span class="k">config</span>:
-              <span class="k">feeds</span>:
-                - <span class="s">https://hnrss.org/frontpage</span></pre>
+      <div class="more">
+        <a href="/templates/"><img src="catalog/previews/template-ai.jpg" width="1280" height="800" loading="lazy" decoding="async" alt=""><div><b>Templates &rarr;</b><span>Dashboards arranged for a job, ready in one click.</span></div></a>
+        <a href="/widgets/"><img src="catalog/previews/template-morning.jpg" width="1280" height="800" loading="lazy" decoding="async" alt=""><div><b>Widgets &rarr;</b><span>Every widget that comes with Glyx, with screenshots.</span></div></a>
       </div>
     </div>
   </section>
 
-  <section id="plugins">
-    <div class="wrap split">
-      <div class="code">
-        <div class="code-h">my.stars/main.js</div>
-<pre><span class="c">// No build step. Just HTML and JS.</span>
-host.onRefresh(<span class="k">async</span> () => {
-  <span class="k">const</span> { repo } = <span class="k">await</span> host.config();
-  <span class="k">const</span> data = <span class="k">await</span> host.fetchJson(
-    <span class="s">`https://api.github.com/repos/${repo}`</span>
-  );
-  stars.textContent = <span class="s">`★ ${data.stargazers_count}`</span>;
-});</pre>
-        <div class="code-h" style="border-top:1px solid var(--border)">my.stars/manifest.json</div>
-<pre>{
-  <span class="k">"id"</span>: <span class="s">"my.stars"</span>,
-  <span class="k">"apiVersion"</span>: <span class="n">1</span>,
-  <span class="k">"permissions"</span>: { <span class="k">"net"</span>: [<span class="s">"api.github.com"</span>] },
-  <span class="k">"refresh"</span>: { <span class="k">"default"</span>: <span class="s">"10m"</span> }
-}</pre>
-      </div>
-      <div>
-        <div class="eyebrow">Plugins</div>
-        <h2>Every widget is a plugin.<br>Write yours in minutes.</h2>
-        <p class="sub">A plugin is a folder with a manifest and a web page. The SDK gives you fetch with caching, storage, system stats and theme colors.</p>
-        <ul class="checks">
-          <li><svg class="i"><use href="#i-check"/></svg><span><b>Declared permissions:</b> a plugin can only call the hosts it lists</span></li>
-          <li><svg class="i"><use href="#i-check"/></svg><span><b>No direct network:</b> raw <code>fetch</code> and WebSocket are blocked</span></li>
-          <li><svg class="i"><use href="#i-check"/></svg><span><b>Typed SDK</b> with TypeScript definitions</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="widgets" style="padding-top:24px">
+  <section id="download" style="padding-top:20px">
     <div class="wrap">
-      <div class="center">
-        <div class="eyebrow">Built in</div>
-        <h2>46 widgets, from the first launch.</h2>
-        <p class="sub">For the day, for work, for your money and for fun. Most need no account and no API key.</p>
-      </div>
-      <div class="cats" role="tablist" aria-label="Widget categories">
-        <button class="cat on" type="button" data-cat="all">All<small>46</small></button>
-        <button class="cat" type="button" data-cat="day">Everyday<small>14</small></button>
-        <button class="cat" type="button" data-cat="work">Work<small>15</small></button>
-        <button class="cat" type="button" data-cat="money">Money<small>6</small></button>
-        <button class="cat" type="button" data-cat="play">Learn & play<small>4</small></button>
-        <button class="cat" type="button" data-cat="pc">PC & home<small>7</small></button>
-      </div>
-      <div class="widgets" id="wgs">
-        <div class="wg" data-cat="day"><div class="ic"><svg class="i"><use href="#i-clock"/></svg></div><div><h4>Clock</h4><p>Local time and other time zones</p><code>glyx.clock</code></div></div>
-        <div class="wg" data-cat="day"><div class="ic"><svg class="i"><use href="#i-sun"/></svg></div><div><h4>Weather</h4><p>Now, the next hours and 7 days</p><code>glyx.weather</code></div></div>
-        <div class="wg" data-cat="day"><div class="ic"><svg class="i"><use href="#i-mountain"/></svg></div><div><h4>Scene</h4><p>The weather painted as a view, by the hour</p><code>glyx.scene</code></div></div>
-        <div class="wg" data-cat="day"><div class="ic"><svg class="i"><use href="#i-wind"/></svg></div><div><h4>Air quality</h4><p>AQI and pollutants against the WHO guide</p><code>glyx.air</code></div></div>
-        <div class="wg" data-cat="day"><div class="ic"><svg class="i"><use href="#i-cal"/></svg></div><div><h4>Calendar</h4><p>Month, week or tear-off day, with lunar dates</p><code>glyx.calendar</code></div></div>
-        <div class="wg" data-cat="day"><div class="ic"><svg class="i"><use href="#i-hourglass"/></svg></div><div><h4>Countdown</h4><p>Days to your dates, lunar ones too</p><code>glyx.countdown</code></div></div>
-        <div class="wg" data-cat="day"><div class="ic"><svg class="i"><use href="#i-video"/></svg></div><div><h4>Agenda</h4><p>Your meetings, with Join for Teams, Meet, Zoom</p><code>glyx.agenda</code></div></div>
-        <div class="wg" data-cat="day"><div class="ic"><svg class="i"><use href="#i-check"/></svg></div><div><h4>To-do</h4><p>A small checklist kept on your PC</p><code>glyx.todo</code></div></div>
-        <div class="wg" data-cat="day"><div class="ic"><svg class="i"><use href="#i-note"/></svg></div><div><h4>Notes</h4><p>Saved as you type, open in a window of their own</p><code>glyx.notes</code></div></div>
-        <div class="wg" data-cat="day"><div class="ic"><svg class="i"><use href="#i-flag"/></svg></div><div><h4>Habits</h4><p>Daily ticks, streaks and a heatmap</p><code>glyx.habits</code></div></div>
-        <div class="wg" data-cat="day"><div class="ic"><svg class="i"><use href="#i-timer"/></svg></div><div><h4>Timer</h4><p>Pomodoro, a quick timer and a stopwatch</p><code>glyx.timer</code></div></div>
-        <div class="wg" data-cat="day"><div class="ic"><svg class="i"><use href="#i-bookmark"/></svg></div><div><h4>Bookmarks</h4><p>Your links as a list or a grid of tiles</p><code>glyx.bookmarks</code></div></div>
-        <div class="wg" data-cat="day"><div class="ic"><svg class="i"><use href="#i-image"/></svg></div><div><h4>Picture of the day</h4><p>From Bing, NASA or Wikimedia</p><code>glyx.picture-of-the-day</code></div></div>
-        <div class="wg" data-cat="day"><div class="ic"><svg class="i"><use href="#i-book"/></svg></div><div><h4>On this day</h4><p>What happened today in history</p><code>glyx.on-this-day</code></div></div>
-        <div class="wg" data-cat="work"><div class="ic"><svg class="i"><use href="#i-git"/></svg></div><div><h4>GitHub</h4><p>Reviews waiting, your PRs and their checks</p><code>glyx.github</code></div></div>
-        <div class="wg" data-cat="work"><div class="ic"><svg class="i"><use href="#i-git"/></svg></div><div><h4>GitLab</h4><p>Merge requests and pipelines, your instance too</p><code>glyx.gitlab</code></div></div>
-        <div class="wg" data-cat="work"><div class="ic"><svg class="i"><use href="#i-brief"/></svg></div><div><h4>Jira</h4><p>Your issues, or any JQL search</p><code>glyx.jira</code></div></div>
-        <div class="wg" data-cat="work"><div class="ic"><svg class="i"><use href="#i-brief"/></svg></div><div><h4>Linear</h4><p>Issues assigned to you, most urgent first</p><code>glyx.linear</code></div></div>
-        <div class="wg" data-cat="work"><div class="ic"><svg class="i"><use href="#i-bug"/></svg></div><div><h4>Sentry</h4><p>Unresolved issues seen most</p><code>glyx.sentry</code></div></div>
-        <div class="wg" data-cat="work"><div class="ic"><svg class="i"><use href="#i-pulse"/></svg></div><div><h4>Monitor</h4><p>Uptime and latency, LAN included</p><code>glyx.monitor</code></div></div>
-        <div class="wg" data-cat="work"><div class="ic"><svg class="i"><use href="#i-cloud"/></svg></div><div><h4>Status</h4><p>Is Claude, GitHub or Cloudflare up?</p><code>glyx.status</code></div></div>
-        <div class="wg" data-cat="work"><div class="ic"><svg class="i"><use href="#i-lock"/></svg></div><div><h4>Certificates</h4><p>When certs and domains run out</p><code>glyx.certs</code></div></div>
-        <div class="wg" data-cat="work"><div class="ic"><svg class="i"><use href="#i-tag"/></svg></div><div><h4>Releases</h4><p>New GitHub releases, marked until opened</p><code>glyx.releases</code></div></div>
-        <div class="wg" data-cat="work"><div class="ic"><svg class="i"><use href="#i-spark"/></svg></div><div><h4>Claude usage</h4><p>Your Claude Code quota and tokens today</p><code>glyx.claude-usage</code></div></div>
-        <div class="wg" data-cat="work"><div class="ic"><svg class="i"><use href="#i-spark"/></svg></div><div><h4>ChatGPT usage</h4><p>Codex 5-hour and weekly quota</p><code>glyx.chatgpt-usage</code></div></div>
-        <div class="wg" data-cat="work"><div class="ic"><svg class="i"><use href="#i-coin"/></svg></div><div><h4>API cost</h4><p>Claude and OpenAI API spend against a budget</p><code>glyx.ai-cost</code></div></div>
-        <div class="wg" data-cat="work"><div class="ic"><svg class="i"><use href="#i-link"/></svg></div><div><h4>Data link</h4><p>A number, chart or list from any JSON or CSV</p><code>glyx.datalink</code></div></div>
-        <div class="wg" data-cat="work"><div class="ic"><svg class="i"><use href="#i-hn"/></svg></div><div><h4>Hacker News</h4><p>Top, new, Ask and Show stories</p><code>glyx.hackernews</code></div></div>
-        <div class="wg" data-cat="work"><div class="ic"><svg class="i"><use href="#i-rss"/></svg></div><div><h4>RSS</h4><p>RSS, Atom and JSON feeds in one list</p><code>glyx.rss</code></div></div>
-        <div class="wg" data-cat="money"><div class="ic"><svg class="i"><use href="#i-chart"/></svg></div><div><h4>Markets</h4><p>Stocks, currencies and crypto with charts</p><code>glyx.markets</code></div></div>
-        <div class="wg" data-cat="money"><div class="ic"><svg class="i"><use href="#i-pie"/></svg></div><div><h4>Portfolio</h4><p>What you hold, worth now, gain or loss</p><code>glyx.portfolio</code></div></div>
-        <div class="wg" data-cat="money"><div class="ic"><svg class="i"><use href="#i-coin"/></svg></div><div><h4>Gold</h4><p>SJC, DOJI, PNJ and world gold, 30 days</p><code>glyx.gold</code></div></div>
-        <div class="wg" data-cat="money"><div class="ic"><svg class="i"><use href="#i-swap"/></svg></div><div><h4>Rates</h4><p>One currency in others, every 6 hours</p><code>glyx.rates</code></div></div>
-        <div class="wg" data-cat="money"><div class="ic"><svg class="i"><use href="#i-bank"/></svg></div><div><h4>Bank rates</h4><p>Vietcombank buy and sell, with the change</p><code>glyx.bank-rates</code></div></div>
-        <div class="wg" data-cat="money"><div class="ic"><svg class="i"><use href="#i-wallet"/></svg></div><div><h4>Spending</h4><p>Type “35k phở” and it is logged</p><code>glyx.spending</code></div></div>
-        <div class="wg" data-cat="play"><div class="ic"><svg class="i"><use href="#i-book"/></svg></div><div><h4>Vocabulary</h4><p>English, Chinese or Japanese, with spaced review</p><code>glyx.vocab</code></div></div>
-        <div class="wg" data-cat="play"><div class="ic"><svg class="i"><use href="#i-tv"/></svg></div><div><h4>TV</h4><p>Your YouTube channels on a retro set</p><code>glyx.tv</code></div></div>
-        <div class="wg" data-cat="play"><div class="ic"><svg class="i"><use href="#i-ball"/></svg></div><div><h4>Football</h4><p>Your teams' next match and live scores</p><code>glyx.football</code></div></div>
-        <div class="wg" data-cat="play"><div class="ic"><svg class="i"><use href="#i-gift"/></svg></div><div><h4>Free games</h4><p>Games free to keep on Epic, Steam, GOG</p><code>glyx.free-games</code></div></div>
-        <div class="wg" data-cat="pc"><div class="ic"><svg class="i"><use href="#i-cpu"/></svg></div><div><h4>System</h4><p>CPU, memory and disk, with history</p><code>glyx.system</code></div></div>
-        <div class="wg" data-cat="pc"><div class="ic"><svg class="i"><use href="#i-wifi"/></svg></div><div><h4>Network</h4><p>Download and upload speed now</p><code>glyx.network</code></div></div>
-        <div class="wg" data-cat="pc"><div class="ic"><svg class="i"><use href="#i-battery"/></svg></div><div><h4>Battery</h4><p>Charge, time left, a warning when low</p><code>glyx.battery</code></div></div>
-        <div class="wg" data-cat="pc"><div class="ic"><svg class="i"><use href="#i-music"/></svg></div><div><h4>Media</h4><p>What is playing, with play and skip</p><code>glyx.media</code></div></div>
-        <div class="wg" data-cat="pc"><div class="ic"><svg class="i"><use href="#i-key"/></svg></div><div><h4>Keys</h4><p>Words per minute today; never which keys</p><code>glyx.keys</code></div></div>
-        <div class="wg" data-cat="pc"><div class="ic"><svg class="i"><use href="#i-coffee"/></svg></div><div><h4>Breaks</h4><p>A nudge to stand up and rest your eyes</p><code>glyx.breaks</code></div></div>
-        <div class="wg" data-cat="pc"><div class="ic"><svg class="i"><use href="#i-home"/></svg></div><div><h4>Home Assistant</h4><p>Your lights and switches, one tap</p><code>glyx.home-assistant</code></div></div>
-        <div class="wg new" data-cat="all"><div class="ic"><svg class="i"><use href="#i-plus"/></svg></div><div><h4>Your plugin</h4><p>Build one and share it with everyone</p><code>you.anything</code></div></div>
-      </div>
-      <div class="more"><a href="/widgets/">See every widget, with screenshots <span aria-hidden="true">&rarr;</span></a></div>
-    </div>
-  </section>
-
-  <section id="yours" style="padding-top:24px">
-    <div class="wrap">
-      <div class="center">
-        <div class="eyebrow">Make it yours</div>
-        <h2>Start from a template.<br>Then move things around.</h2>
-        <p class="sub">Pick a dashboard someone already arranged, give it a new look, and make it fit your day without opening a file.</p>
-      </div>
-      <div class="yours">
-        <div class="card">
-          <div class="art" aria-hidden="true"><span style="left:22px;top:20px;width:30%;height:40px"></span><span style="left:22px;top:68px;width:30%;height:44px"></span><span style="left:calc(30% + 30px);top:20px;right:22px;height:92px;background:var(--accent-soft);border-color:transparent"></span></div>
-          <h3>Templates</h3>
-          <p>Developer desk, Engineering lead, Market watch, Mission control, Tết &amp; gia đình and more, each built around one job. One click installs it with its widgets.</p>
-          <a class="go" href="/templates/">Browse templates &rarr;</a>
+      <div class="dl">
+        <div>
+          <div class="eyebrow">Download</div>
+          <h2>Get Glyx for Windows.</h2>
+          <p class="sub">One installer from GitHub Releases. It installs for your user only, needs no admin rights, and updates itself.</p>
+          <div class="cta">
+            <a class="btn primary" href="https://github.com/glyxapp/glyx/releases/latest" data-dl><svg class="i"><use href="#windows"/></svg><span class="two">Download for Windows<small data-dl-meta>Windows 10 and 11 · free</small></span></a>
+          </div>
+          <div class="links">
+            <a href="https://github.com/glyxapp/glyx/releases/latest" data-notes>Release notes</a>
+            <a href="https://github.com/glyxapp/glyx/releases">All releases</a>
+            <a href="https://github.com/glyxapp/glyx/blob/main/PRIVACY.md">Privacy</a>
+            <a href="https://github.com/glyxapp/glyx">Source code</a>
+          </div>
         </div>
-        <div class="card">
-          <div class="art skin" aria-hidden="true"><span style="left:22px;top:22px;width:40%;height:88px"></span><span style="right:22px;top:22px;width:40%;height:40px"></span><span style="right:22px;top:70px;width:40%;height:40px"></span></div>
-          <h3>Skins</h3>
-          <p>Change the whole look at once: Aurora, Lo-fi Café, Paper, Neon, Phosphor and more restyle the colours, the cards and the details inside each widget.</p>
-          <a class="go" href="/templates/">See them on templates &rarr;</a>
-        </div>
-        <div class="card">
-          <div class="art" aria-hidden="true"><span style="left:22px;top:20px;width:28%;height:92px"></span><span style="left:calc(28% + 30px);top:20px;right:22px;height:40px;border-style:dashed;border-color:var(--accent)"></span><span style="left:calc(28% + 30px);top:68px;width:30%;height:44px"></span></div>
-          <h3>Layout editor</h3>
-          <p>Drag widgets on a 24-column grid, resize them and stack them in tabs. Each one lays itself out for the size you give it.</p>
-          <a class="go" href="#config">Or keep it in YAML &rarr;</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section style="padding-top:24px">
-    <div class="wrap">
-      <div class="center">
-        <div class="eyebrow">Window modes</div>
-        <h2>Out of the way until you need it.</h2>
-        <p class="sub">Press <span class="kbd">Ctrl</span> <span class="kbd">Alt</span> <span class="kbd">G</span> anywhere to show or hide your dashboard.</p>
-      </div>
-      <div class="modes">
-        <div class="mode">
-          <div class="pic"><span style="inset:22px 30px 22px 30px"></span><span style="left:30px;right:30px;top:22px;height:16px;border-radius:7px 7px 0 0;background:var(--surface-2)"></span></div>
-          <div class="body"><h3>Window<code>normal</code></h3><p>A regular app window on your taskbar.</p></div>
-        </div>
-        <div class="mode">
-          <div class="pic"><span style="left:22px;top:30px;width:58%;height:84px;opacity:.55"></span><span style="right:24px;top:18px;width:46%;height:76px;box-shadow:0 10px 24px -10px rgba(0,0,0,.45);border-color:var(--accent)"></span></div>
-          <div class="body"><h3>On top<code>top</code></h3><p>A window that stays above your other apps.</p></div>
-        </div>
-        <div class="mode">
-          <div class="pic"><span style="left:22px;top:22px;width:64px;height:46px;opacity:.85"></span><span style="left:22px;top:76px;width:64px;height:52px;opacity:.85"></span><span style="left:94px;top:22px;width:92px;height:106px;opacity:.85"></span></div>
-          <div class="body"><h3>Desktop widget<code>widget</code></h3><p>Borderless and translucent, pinned below your windows like a live wallpaper.</p></div>
-        </div>
-        <div class="mode">
-          <div class="pic"><span style="right:16px;bottom:30px;width:110px;height:92px"></span><span style="left:0;right:0;bottom:0;height:22px;border-radius:0;border-width:1px 0 0"></span><span style="right:22px;bottom:5px;width:12px;height:12px;border-radius:3px;background:var(--accent);border:0"></span></div>
-          <div class="body"><h3>Tray popup<code>tray</code></h3><p>Lives in the tray. One click pops it up, and it hides when you click away.</p></div>
-        </div>
-      </div>
-      <div class="beyond">
-        <div class="card">
-          <div class="ic"><svg class="i"><use href="#i-pill"/></svg></div>
-          <h3>Pills over your apps</h3>
-          <p>Keep a number in sight while you work: the temperature, your Claude quota or a server's ping, floating small over any app.</p>
-        </div>
-        <div class="card">
-          <div class="ic"><svg class="i"><use href="#i-search"/></svg></div>
-          <h3>Command palette</h3>
-          <p><span class="kbd">Ctrl</span> <span class="kbd">K</span> in Glyx, or <span class="kbd">Ctrl</span> <span class="kbd">Shift</span> <span class="kbd">G</span> from any app, to search and act: add a note, log a spend, open a widget.</p>
-        </div>
-        <div class="card">
-          <div class="ic"><svg class="i"><use href="#i-window"/></svg></div>
-          <h3>Mini apps</h3>
-          <p>Notes, Vocabulary and the lunar calendar open full size, in a tab or in a window of their own.</p>
-        </div>
-        <div class="card">
-          <div class="ic"><svg class="i"><use href="#i-spark"/></svg></div>
-          <h3>An assistant</h3>
-          <p>A small helper in the corner that reminds you to take a break and, with your own key, answers about your dashboard.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section style="padding-top:24px">
-    <div class="wrap">
-      <div class="final">
-        <h2>Put your desktop to work.</h2>
-        <p class="sub" style="margin:0 auto">Free, open source and about the size of a photo.</p>
-        <div class="cta" style="margin-bottom:0">
-          <span class="btn primary soon" aria-disabled="true"><svg class="i"><use href="#windows"/></svg>Coming soon for Windows</span>
-          <a class="btn ghost" href="https://github.com/glyxapp"><svg class="i"><use href="#github"/></svg>Follow on GitHub</a>
+        <div>
+          <ul class="facts">
+            <li><svg class="i"><use href="#windows"/></svg><span><b>Windows 10 or 11,</b> 64-bit</span></li>
+            <li><svg class="i"><use href="#i-file"/></svg><span><b data-dl-name>Glyx_x.y.z_x64-setup.exe</b><br><span data-dl-size>From the latest release on GitHub</span></span></li>
+            <li><svg class="i"><use href="#i-cloud"/></svg><span><b>WebView2</b> is fetched by the installer if this PC lacks it</span></li>
+          </ul>
+          <div class="warn"><b>The installer is not code-signed yet,</b> so Windows SmartScreen may stop it the first time. Choose <b>More info › Run anyway</b>.</div>
         </div>
       </div>
     </div>
@@ -639,11 +395,13 @@ host.onRefresh(<span class="k">async</span> () => {
   <div class="wrap">
     <a class="logo" href="#top" style="font-size:15px"><svg style="width:22px;height:22px"><use href="#logo"/></svg>Glyx</a>
     <span>MIT licensed · Made by Cleon</span>
-    <div class="links">
+    <div class="flinks">
+      <a href="/#download">Download</a>
       <a href="/try/">Try it</a>
       <a href="/templates/">Templates</a>
       <a href="/widgets/">Widgets</a>
-      <a href="https://github.com/glyxapp">GitHub</a>
+      <a href="https://github.com/glyxapp/glyx/blob/main/PRIVACY.md">Privacy</a>
+      <a href="https://github.com/glyxapp/glyx">GitHub</a>
     </div>
   </div>
 </footer>
@@ -653,226 +411,110 @@ host.onRefresh(<span class="k">async</span> () => {
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
-  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
-  <symbol id="i-rss" viewBox="0 0 24 24"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.2"/></symbol>
-  <symbol id="i-hn" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 7l4 6 4-6M12 13v4"/></symbol>
-  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></symbol>
-  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
-  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
-  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/></symbol>
-  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l9 9-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></symbol>
-  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-  <symbol id="i-mountain" viewBox="0 0 24 24"><path d="M3 19l6-9 4 6 2-3 6 6z"/><circle cx="17" cy="6" r="2"/></symbol>
-  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3"/></symbol>
-  <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/></symbol>
-  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></symbol>
-  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5M8 9h8M8 13h4"/></symbol>
-  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
-  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></symbol>
-  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol>
-  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13v2"/></symbol>
-  <symbol id="i-git" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 8v8M18 11c0 4-6 3-10 6"/></symbol>
-  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></symbol>
-  <symbol id="i-bug" viewBox="0 0 24 24"><rect x="7" y="8" width="10" height="12" rx="5"/><path d="M9 8V6a3 3 0 0 1 6 0v2M3 13h4M17 13h4M4 7l3 3M20 7l-3 3M4 19l3-2M20 19l-3-2"/></symbol>
   <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9.5 4 4 0 0 1 17.5 18z"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
-  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2s1.3 1.7 3 2 3 .9 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></symbol>
-  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
-  <symbol id="i-pie" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></symbol>
-  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></symbol>
-  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></symbol>
-  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h11v4"/><rect x="4" y="9" width="16" height="11" rx="2"/><circle cx="16" cy="14.5" r="1.2"/></symbol>
-  <symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 3l4 4 4-4"/></symbol>
-  <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10zM12 7V3M16 10l4-1M14.5 14.5l2 4M9.5 14.5l-2 4M8 10L4 9"/></symbol>
-  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1.5S10 9 12 9c2 0 6 1 6-1.5S14 5 12 9"/></symbol>
-  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></symbol>
-  <symbol id="i-battery" viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M6 10v4M9.5 10v4"/></symbol>
-  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
-  <symbol id="i-key" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h1M10 10h1M14 10h1M18 10h0M7 14h10"/></symbol>
-  <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></symbol>
-  <symbol id="i-pill" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4"/><circle cx="8" cy="12" r="1.5"/><path d="M12 12h5"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
-  <symbol id="i-window" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></symbol>
+  <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></symbol>
 </svg>
 
 <script>
 (() => {
-  // Dark unless the visitor has chosen light with the button; the choice is kept.
-  // The button shows the theme it switches to.
   const root = document.documentElement;
   const isDark = () => root.dataset.theme !== "light";
+  const btn = document.getElementById("themeBtn");
   const mark = () => {
     root.toggleAttribute("data-dark", isDark());
-    const btn = document.getElementById("themeBtn");
-    if (btn) btn.setAttribute("aria-label", isDark() ? "Switch to light mode" : "Switch to dark mode");
+    btn?.setAttribute("aria-label", isDark() ? "Switch to light mode" : "Switch to dark mode");
   };
   mark();
-  document.getElementById("themeBtn")?.addEventListener("click", () => {
+  btn?.addEventListener("click", () => {
     root.dataset.theme = isDark() ? "light" : "dark";
     try { localStorage.setItem("glyx-theme", root.dataset.theme); } catch {}
     mark();
   });
 
-
-  // Widget categories: show one group, or all of them.
-  const cats = document.querySelectorAll(".cat"), cards = document.querySelectorAll("#wgs .wg");
-  cats.forEach((b) => b.addEventListener("click", () => {
-    const k = b.dataset.cat;
-    cats.forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); });
-    cards.forEach((c) => { c.hidden = k !== "all" && c.dataset.cat !== k && c.dataset.cat !== "all"; });
-  }));
+  // The download: the installer of the latest release, named by the GitHub API. Until it answers,
+  // or if it cannot (a draft, offline, rate-limited), the buttons open the releases page.
+  const RELEASE_API = "https://api.github.com/repos/glyxapp/glyx/releases/latest";
+  const apply = (r) => {
+    const exe = (r.assets || []).find((a) => /^Glyx_.+_x64-setup\.exe$/.test(a.name));
+    const ver = String(r.tag_name || "").replace(/^v/, "");
+    document.querySelectorAll("[data-notes]").forEach((a) => r.html_url && (a.href = r.html_url));
+    if (ver) document.querySelectorAll("[data-ver]").forEach((e) => (e.textContent = "v" + ver));
+    if (ver) document.querySelectorAll(".pill[data-notes]").forEach((e) => (e.lastChild.textContent = " Now available · release notes"));
+    if (!exe) return;
+    const mb = (exe.size / 1048576).toFixed(1);
+    document.querySelectorAll("[data-dl]").forEach((a) => a.href = exe.browser_download_url);
+    document.querySelectorAll("[data-dl-meta]").forEach((e) => (e.textContent = `v${ver} · 64-bit installer · ${mb} MB`));
+    document.querySelectorAll("[data-dl-name]").forEach((e) => (e.textContent = exe.name));
+    document.querySelectorAll("[data-dl-size]").forEach((e) => (e.textContent = `${mb} MB · released ${new Date(r.published_at).toLocaleDateString("en", { day: "numeric", month: "short", year: "numeric" })}`));
+  };
+  (async () => {
+    try {
+      const kept = JSON.parse(sessionStorage.getItem("glyx-release") || "null");
+      if (kept && Date.now() - kept.at < 3600_000) return apply(kept.r);
+    } catch {}
+    try {
+      const res = await fetch(RELEASE_API, { headers: { Accept: "application/vnd.github+json" } });
+      if (!res.ok) return;
+      const r = await res.json();
+      const slim = { tag_name: r.tag_name, html_url: r.html_url, published_at: r.published_at, assets: (r.assets || []).map(({ name, size, browser_download_url }) => ({ name, size, browser_download_url })) };
+      try { sessionStorage.setItem("glyx-release", JSON.stringify({ at: Date.now(), r: slim })); } catch {}
+      apply(slim);
+    } catch {}
+  })();
 
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  tour(still);
-  space(still);
-  if (still) return;
 
-  // The showcase plays a tour of the real app, in screenshots from the gallery: skins, widgets
-  // up close, pills, the pet and the command palette, each a scene with a caption and a chip
-  // to jump to it. It runs only while on screen; under reduced motion it waits for the chips.
-  function tour(still) {
-    const $ = (id) => document.getElementById(id);
-    const cam = $("cam"), cap = $("tourCap"), chipBox = $("chips"), label = $("label");
-    if (!cam || !cap || !chipBox) return;
-    const say = (title, more) => { cap.innerHTML = more ? `${title} <span>· ${more}</span>` : title; };
-    const on = (id, yes) => $(id).classList.toggle("on", yes);
-    const fetchShot = (id) => { const img = $("sh-" + id); if (img && !img.src && img.dataset.src) img.src = img.dataset.src; };
-    function show(id) {
-      fetchShot(id);
-      for (const img of cam.querySelectorAll("img")) {
-        const it = img.id === "sh-" + id;
-        img.classList.toggle("on", it);
-        if (it && !still) { img.classList.remove("drift"); void img.offsetWidth; img.classList.add("drift"); }
-      }
-    }
-    function tag(title, more) {
-      if (!title) { label.classList.remove("on"); return; }
-      label.firstChild.textContent = title; label.lastChild.textContent = more;
-      label.classList.remove("on"); void label.offsetWidth; label.classList.add("on");
-    }
-    // Look closely at a part of the screenshot (its box in the 1280 x 800 image), or let go.
-    function zoom(box, most = 2.2) {
-      if (!box) { cam.style.transform = ""; return; }
-      const [x0, y0, x1, y1] = box, cx = (x0 + x1) / 2 / 12.8, cy = (y0 + y1) / 2 / 8;
-      const s = Math.max(1, Math.min(most, 86 / ((x1 - x0) / 12.8), 86 / ((y1 - y0) / 8)));
-      const lim = (s - 1) * 50, tx = Math.max(-lim, Math.min(lim, -s * (cx - 50))), ty = Math.max(-lim, Math.min(lim, -s * (cy - 50)));
-      cam.style.transform = `translate(${tx}%, ${ty}%) scale(${s})`;
-    }
-    // Put one card in the light: everything else dims, the camera leans in a little.
-    const spot = $("spot");
-    function light(box) {
-      if (!box) { spot.classList.remove("on"); zoom(null); return; }
-      const [x0, y0, x1, y1] = box, place = { left: x0 / 12.8 + "%", top: y0 / 8 + "%", width: (x1 - x0) / 12.8 + "%", height: (y1 - y0) / 8 + "%" };
-      // Out of the light, it jumps to the new card and fades in there; it only glides between
-      // cards of one picture.
-      if (!spot.classList.contains("on")) { spot.style.transition = "none"; Object.assign(spot.style, place); void spot.offsetWidth; spot.style.transition = ""; }
-      else Object.assign(spot.style, place);
-      spot.classList.add("on");
-      zoom(box, 1.4);
-    }
-    const pet = $("pet");
-    function petTo(x, secs) { pet.style.transition = `left ${secs}s linear`; pet.style.left = x; }
-    function reset() {
-      zoom(null); tag(null); spot.classList.remove("on");
-      ["pill1", "pill2", "pill3", "pal", "dim", "toast"].forEach((id) => on(id, false));
-      pet.className = "pet"; pet.style.transition = "none"; pet.style.left = "-90px";
-      $("palq").textContent = ""; $("palo1").classList.remove("hot");
-    }
-
-    // The pills' numbers keep moving while they are out.
-    let ticking = false, lastTick = 0;
-    const pv = { cpu: 21, net: 488, ai: 63 };
-    function tickPills(at) {
-      if (!ticking || at - lastTick < 0.7) return;
-      lastTick = at;
-      pv.cpu = Math.max(6, Math.min(48, pv.cpu + Math.round((Math.random() - 0.5) * 9)));
-      pv.net = Math.max(120, Math.min(980, pv.net + Math.round((Math.random() - 0.45) * 160)));
-      if (Math.random() < 0.3) pv.ai = Math.min(99, pv.ai + 1);
-      $("pv1").textContent = pv.cpu + "%"; $("pv2").textContent = pv.net; $("pv3").textContent = pv.ai + "%";
-    }
-
-    const typed = "chi 35k phở";
-    const SCENES = [
-      { key: "overview", label: "Overview", shots: ["ai", "homelab", "rig", "crypto", "study"], len: 11, cues: [
-        [0, () => { show("ai"); say("Overview: everything at a glance", "balanced, nothing louder than the rest"); tag("AI desk", "Neon skin"); }],
-        [2.2, () => { show("homelab"); tag("Home lab", "Phosphor skin"); }],
-        [4.4, () => { show("rig"); tag("Battle station", "Mecha skin"); }],
-        [6.6, () => { show("crypto"); tag("Crypto", "Liquid skin"); }],
-        [8.8, () => { show("study"); tag("Study desk", "Mochi skin"); }],
-      ] },
-      { key: "specific", label: "Specific", shots: ["space", "morning", "tet", "chinese", "minimal"], len: 12.5, cues: [
-        [0, () => { show("space"); say("Specific: one thing up front", "the rest steps back"); }],
-        [0.4, () => { light([16, 60, 632, 784]); tag("Viewscreen", "Mission control · live Earth from the ISS"); }],
-        [2.6, () => { light(null); show("morning"); }],
-        [2.9, () => { light([648, 60, 1264, 784]); tag("Tin chính", "Buổi sáng · five Vietnamese papers"); }],
-        [5.1, () => { light(null); show("tet"); }],
-        [5.4, () => { light([16, 60, 632, 784]); tag("Lịch âm", "Tết & gia đình · the lunar month, Tết counted down"); }],
-        [7.6, () => { light(null); show("chinese"); }],
-        [7.9, () => { light([16, 60, 632, 784]); tag("HSK 1", "Học tiếng Trung · the whole character sheet"); }],
-        [10.1, () => { light(null); show("minimal"); }],
-        [10.4, () => { light([16, 60, 1264, 414]); tag("Picture of the day", "Minimal desk · a photo across the top"); }],
-      ] },
-      { key: "pills", label: "Pills", shots: ["rig"], len: 7, cues: [
-        [0, () => { show("rig"); say("Pills keep a number in sight", "floating over any app"); ticking = true; }],
-        [0.4, () => on("pill1", true)], [0.9, () => on("pill2", true)], [1.4, () => on("pill3", true)],
-        [6.6, () => { ticking = false; }],
-      ] },
-      { key: "pet", label: "Pet", shots: ["night"], len: 7.5, cues: [
-        [0, () => { show("night"); say("Beagle, a pet that lives on your dashboard"); }],
-        [0.3, () => { pet.className = "pet walk"; petTo("58%", 3.6); }],
-        [3.9, () => { pet.className = "pet wag"; }],
-      ] },
-      { key: "palette", label: "Ctrl K", shots: ["office"], len: 7.5, cues: [
-        [0, () => { show("office"); say("Ctrl K from any app", "type it the way you say it"); }],
-        [0.3, () => { on("dim", true); on("pal", true); }],
-        ...[...typed].map((_, i) => [0.8 + i * 0.12, () => { $("palq").textContent = typed.slice(0, i + 1); }]),
-        [2.4, () => $("palo1").classList.add("hot")],
-        [3.2, () => { on("pal", false); on("dim", false); on("toast", true); say("Ctrl K from any app", "logged to Spending"); }],
-        [6.4, () => on("toast", false)],
-      ] },
-    ];
-
-    let scene = 0, at = 0, done = 0, visible = false, last = 0;
-    const chips = SCENES.map((s, i) => {
-      const b = document.createElement("button");
-      b.className = "chip"; b.type = "button"; b.setAttribute("role", "tab");
-      b.innerHTML = `${s.label}<span class="fill"></span>`;
-      b.addEventListener("click", () => go(i));
-      chipBox.appendChild(b);
-      return b;
-    });
-    function go(i) {
-      for (const k of [i, (i + 1) % SCENES.length]) SCENES[k].shots.forEach(fetchShot);
-      reset();
-      scene = i; at = 0; done = 0; ticking = false;
-      chips.forEach((c, k) => { c.classList.toggle("on", k === i); c.setAttribute("aria-selected", k === i); c.lastChild.style.width = "0"; });
-      if (still) SCENES[i].cues.slice(0, i === 1 ? 2 : undefined).forEach(([, f]) => f()); // a scene at rest, no motion
-      else step(0);
-    }
-    function step(dt) {
-      const s = SCENES[scene];
-      at += dt;
-      while (done < s.cues.length && s.cues[done][0] <= at) s.cues[done++][1]();
-      tickPills(at);
-      chips[scene].lastChild.style.width = Math.min(100, (at / s.len) * 100) + "%";
-      if (at >= s.len) go((scene + 1) % SCENES.length);
-    }
-    function frame(now) {
-      if (!visible) return;
-      step(Math.min(0.1, (now - last) / 1000)); last = now;
-      requestAnimationFrame(frame);
-    }
-    go(0);
-    if (still) return;
-    new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      if (visible) { last = performance.now(); requestAnimationFrame(frame); }
-    }, { threshold: 0.25 }).observe(cam);
+  // The hero: one dashboard in several skins, a real screenshot each, taking turns while on screen.
+  const SKINS = [
+    ["aurora-dark", "Aurora"], ["neon-dark", "Neon 84"], ["mochi-light", "Mochi"], ["lofi-dark", "Lo-fi Café"],
+    ["nasa-dark", "Mission Control"], ["nature-light", "Grove"], ["ocean-dark", "Ocean"], ["paper-light", "Paper"], ["glyx-dark", "Glyx"],
+  ];
+  const frame = document.getElementById("frame"), box = document.getElementById("skins");
+  const DUR = 5000;
+  let at = 0, timer = 0, held = still, seen = true;
+  const imgs = SKINS.map(([id], i) => {
+    const img = new Image(1600, 1000);
+    img.alt = "";
+    img.decoding = "async";
+    if (i === 0) { img.src = `assets/shots/skin-${id}.webp`; img.className = "on"; img.fetchPriority = "high"; }
+    frame.append(img);
+    return img;
+  });
+  const chips = SKINS.map(([, name], i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "skin" + (i ? "" : " on"); b.textContent = name;
+    b.setAttribute("aria-pressed", String(!i));
+    b.onclick = () => { held = true; box.classList.add("held"); show(i); };
+    box.append(b);
+    return b;
+  });
+  box.style.setProperty("--dur", DUR + "ms");
+  if (held) box.classList.add("held");
+  const load = (i) => { const img = imgs[i]; if (!img.src) img.src = `assets/shots/skin-${SKINS[i][0]}.webp`; return img; };
+  function show(i) {
+    at = i;
+    const img = load(i);
+    const swap = () => {
+      imgs.forEach((x, j) => x.classList.toggle("on", j === i));
+      chips.forEach((c, j) => { c.classList.toggle("on", j === i); c.setAttribute("aria-pressed", String(j === i)); });
+      // Restart the chip's progress bar.
+      const c = chips[i]; c.classList.remove("on"); void c.offsetWidth; c.classList.add("on");
+      load((i + 1) % imgs.length);
+      schedule();
+    };
+    img.complete ? swap() : img.decode().then(swap, swap);
   }
+  function schedule() {
+    clearTimeout(timer);
+    if (!held && seen) timer = setTimeout(() => show((at + 1) % imgs.length), DUR);
+  }
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; schedule(); }).observe(frame);
+  document.addEventListener("visibilitychange", () => { seen = !document.hidden; schedule(); });
+  if (!still) load(1);
+
+  space(still);
 
   // Hero: the mark as an icosahedron tumbling through a field of stars.
   function space(still) {
@@ -1215,6 +857,18 @@ host.onRefresh(<span class="k">async</span> () => {
       requestAnimationFrame(frame);
     }
   }
+
+  // Mini apps: one screenshot at a time.
+  const tabs = document.querySelectorAll(".tab"), figs = document.querySelectorAll(".app-view figure");
+  tabs.forEach((t) => t.addEventListener("click", () => {
+    tabs.forEach((x) => { x.classList.toggle("on", x === t); x.setAttribute("aria-selected", String(x === t)); });
+    figs.forEach((f) => {
+      const it = f.dataset.app === t.dataset.app;
+      f.hidden = !it;
+      const img = f.querySelector("img[data-src]");
+      if (it && img) { img.src = img.dataset.src; img.removeAttribute("data-src"); }
+    });
+  }));
 })();
 </script>
 </body>

@@ -46,15 +46,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 .i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 .nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid color-mix(in srgb,var(--border) 60%,transparent)}
-.nav .wrap{display:flex;align-items:center;gap:28px;height:60px}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:60px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:.01em;text-decoration:none}
 .logo svg{width:28px;height:28px}
 .nav-links{display:flex;gap:22px;margin-left:auto;font-size:14.5px}
 .nav-links a{color:var(--dim);text-decoration:none}
 .nav-links a:hover,.nav-links a[aria-current]{color:var(--text)}
-.gh{display:flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--border);border-radius:9px;font-size:14px;text-decoration:none}
+.gh{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--border);border-radius:9px;color:var(--text)}
+.nav-dl{display:inline-flex;align-items:center;padding:7px 14px;border-radius:9px;background:var(--accent);color:var(--on-accent);font-size:14px;font-weight:600;text-decoration:none}
+.nav-dl:hover{filter:brightness(1.08)}
 .gh:hover{background:var(--surface)}
-.theme{display:grid;place-items:center;width:36px;height:36px;margin-left:-16px;border:1px solid var(--border);border-radius:9px;background:none;color:var(--dim)}
+.theme{display:grid;place-items:center;width:36px;height:36px;margin-left:-12px;border:1px solid var(--border);border-radius:9px;background:none;color:var(--dim)}
 .theme:hover{background:var(--surface);color:var(--text)}
 .theme .sun,:root[data-dark] .theme .moon{display:none}
 :root[data-dark] .theme .sun{display:block}
