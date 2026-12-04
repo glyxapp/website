@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Beagle, the Glyx companion</title>
+<!-- The Beagle companion of Glyx (packages/cleon.beagle in the Glyx repo), run on the home page
+     with a few lines standing in for the app's host. pet.css, pet.js, sprites.js, sounds.js,
+     sheets/ and props/ are copied from the package as they are. -->
+<link rel="stylesheet" href="pet.css">
+<style>
+  html, body { background: transparent; padding: 0; margin: 0; overflow: hidden; }
+  #stage { cursor: default; }
+</style>
+<script>
+  // What the pet asks of Glyx, answered here: the English words, its options (plays on its own,
+  // no sound), and the title row's buttons, which the home page sends as messages.
+  (() => {
+    const handlers = {}, ticks = [];
+    window.host = {
+      visible: true,
+      t: (o) => o.en ?? Object.values(o)[0],
+      widget: (o) => setTimeout(() => o.render({ config: { auto: true, sound: false } })),
+      config: { patch: async () => {} },
+      actions: { on: (id, fn) => (handlers[id] = fn) },
+      setHeader() {},
+      onTick: (_, fn) => ticks.push(fn),
+      onVisibility() {},
+    };
+    setInterval(() => ticks.forEach((fn) => { try { fn(); } catch {} }), 1000);
+    addEventListener("message", (e) => {
+      if (e.origin === location.origin && typeof e.data?.petAction === "string") handlers[e.data.petAction]?.();
+    });
+  })();
+</script>
+</head>
+<body class="glyx">
+<canvas id="stage" aria-label="Beagle"></canvas>
+<div id="hud" hidden><b id="state"></b><span id="info"></span></div>
+<div id="bar" hidden></div>
+<script src="sprites.js"></script>
+<script src="sounds.js"></script>
+<script src="pet.js"></script>
+</body>
+</html>

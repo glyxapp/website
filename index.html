@@ -9,10 +9,10 @@
 <meta property="og:description" content="Weather, to-dos, markets, news and notes in one small window. Free and open source.">
 <meta property="og:url" content="https://glyx.org/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://glyx.org/assets/shots/skin-aurora-dark.webp">
+<meta property="og:image" content="https://glyx.org/assets/shots/board-ai.webp">
 <meta name="theme-color" content="#0d1017">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="assets/shots/skin-aurora-dark.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/shots/board-ai.webp" fetchpriority="high">
 <script>{ let t = "dark"; try { if (localStorage.getItem("glyx-theme") === "light") t = "light"; } catch {} document.documentElement.dataset.theme = t; }</script>
 <style>
 :root{
@@ -110,6 +110,7 @@ h1 em{font-style:normal;background:linear-gradient(100deg,var(--accent) 10%,var(
 .skins{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:22px}
 .skin{font:inherit;font-size:13.5px;padding:6px 14px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--dim);cursor:pointer;position:relative;overflow:hidden}
 .skin:hover{color:var(--text)}
+.skin small{margin-left:6px;font-size:11.5px;color:var(--faint);font-weight:500}
 .skin.on{color:var(--text);border-color:color-mix(in srgb,var(--accent) 60%,transparent);background:var(--accent-soft);font-weight:600}
 .skin.on::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--accent);transform-origin:left;animation:fill var(--dur,5s) linear forwards}
 .skins.held .skin.on::after{animation:none;transform:none}
@@ -136,6 +137,33 @@ h3{margin:0 0 6px;font-size:18px;letter-spacing:-.01em}
 .ticks.inline{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;margin-top:26px}
 .shot.wide{max-width:1040px;margin:40px auto 0}
 .kbd{display:inline-block;padding:0 7px;border:1px solid var(--border);border-bottom-width:2px;border-radius:6px;font:12.5px/1.7 var(--mono);background:var(--surface);color:var(--text)}
+
+/* Spotlight */
+.spot{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.sp{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:18px;background:var(--surface);overflow:hidden;min-width:0}
+.sp.wide{grid-column:span 2}
+.sp .pics{display:flex;gap:12px;padding:20px 20px 0;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 10%,var(--bg-2)),var(--surface));justify-content:center;align-items:flex-start;overflow:hidden;height:300px}
+.sp .pics img{display:block;width:auto;height:330px;border-radius:12px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+.sp .pics img.big{width:100%;max-width:620px;height:auto}
+.sp .txt{padding:20px 24px 24px}
+.sp .txt p{margin:0;color:var(--dim);font-size:15px}
+/* Pills */
+.shot.pills{background:none;border-radius:14px}
+/* The beagle */
+.yard{position:relative;height:300px;margin-top:30px;border:1px solid var(--border);border-radius:20px;overflow:hidden;
+  background:radial-gradient(60% 120% at 50% 110%,color-mix(in srgb,var(--accent-3) 16%,transparent),transparent 70%),var(--surface)}
+.yard iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color-scheme:normal}
+.wake{position:absolute;left:50%;top:50%;translate:-50% -50%;font:inherit;font-weight:600;padding:12px 20px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);cursor:pointer}
+.pet-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.pet-acts button{font:inherit;font-size:14px;padding:7px 14px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--dim);cursor:pointer}
+.pet-acts button:hover{color:var(--text)}
+/* The beagle that walks along the top of the hero's screenshot */
+.walker{position:absolute;bottom:100%;left:0;width:69px;height:64px;margin-bottom:-6px;z-index:2;cursor:pointer;background:url(assets/beagle-walk.webp) 0 0/897px 64px no-repeat;transform-origin:center bottom}
+.walker.walk{animation:walk .8125s steps(13) infinite}
+.walker.wag{width:70.5px;background-image:url(assets/beagle-wag.webp);background-size:987px 64px;animation:wag .875s steps(14) infinite}
+.walker.left{scale:-1 1}
+@keyframes walk{to{background-position:-897px 0}}
+@keyframes wag{to{background-position:-987px 0}}
 
 /* Mini apps */
 .apps-icons{max-width:640px;margin:34px auto 0;opacity:.95}
@@ -193,6 +221,10 @@ footer a{color:var(--dim);text-decoration:none}
 footer a:hover{color:var(--text)}
 
 @media (max-width:900px){
+  .spot{grid-template-columns:1fr}
+  .sp.wide{grid-column:auto}
+  .sp .pics{height:240px}
+  .sp .pics img{height:270px}
   .nav-links{display:none}
   .gh{margin-left:auto}
   .row,.row.flip,.dl{grid-template-columns:1fr;gap:32px}
@@ -214,6 +246,7 @@ footer a:hover{color:var(--text)}
   footer .flinks{margin-left:0}
 }
 @media (prefers-reduced-motion:reduce){
+  .walker.walk,.walker.wag{animation:none}
   html{scroll-behavior:auto}
   .frame img,.btn,.more a{transition:none}
   .skin.on::after{animation:none}
@@ -264,9 +297,10 @@ footer a:hover{color:var(--text)}
       </div>
 
       <div class="stage">
-        <div class="frame" id="frame" role="img" aria-label="Glyx with clock, weather, lunar calendar, focus timer, to-do, markets, Hacker News and habits, shown in different skins"></div>
+        <a class="walker walk" id="walker" href="#pet" aria-label="Meet the beagle"></a>
+        <div class="frame" id="frame" role="img" aria-label="Real screenshots of Glyx: nine dashboards with different widgets, layouts and skins, taking turns"></div>
         <div class="skins" id="skins" role="group" aria-label="Skins"></div>
-        <p class="skin-note">Real screenshots of the app. Fifteen skins come with it, each with its own colours, cards and scene.</p>
+        <p class="skin-note">Real screenshots: nine dashboards, each with its own widgets, layout and skin.</p>
       </div>
     </div>
   </div>
@@ -274,16 +308,59 @@ footer a:hover{color:var(--text)}
   <section id="features">
     <div class="wrap">
       <div class="center">
-        <div class="eyebrow">Any size</div>
-        <h2>Widgets that fit the space you give them.</h2>
-        <p class="sub">Drag and resize on a 24-column grid. A small card shows the number; a large one adds the hours ahead, the week and a chart.</p>
+        <div class="eyebrow">What it does best</div>
+        <h2>The things you glance at all day.</h2>
+        <p class="sub">A few widgets you will not find in other dashboards.</p>
       </div>
-      <div class="shot wide"><img src="assets/shots/sizes.webp" width="1400" height="620" loading="lazy" decoding="async" alt="The Weather widget at three sizes: a small card with today's temperature, a wide one with the next hours, and a large one with a 24-hour chart and the week"></div>
-      <ul class="ticks inline">
-        <li><svg class="i"><use href="#i-check"/></svg><span><b>Pages and tabs</b> for home, work or markets</span></li>
-        <li><svg class="i"><use href="#i-check"/></svg><span><b>Templates</b> to start from, in one click</span></li>
-        <li><svg class="i"><use href="#i-check"/></svg><span><b>One file,</b> <code>glyx.yml</code>, if you like editing by hand</span></li>
-      </ul>
+      <div class="spot">
+        <div class="sp wide">
+          <div class="pics"><img src="assets/shots/w-claude.webp" width="520" height="609" loading="lazy" decoding="async" alt="Claude usage: 5-hour and weekly quota with reset times, a week chart and tokens today"><img src="assets/shots/w-chatgpt.webp" width="520" height="609" loading="lazy" decoding="async" alt="ChatGPT usage: Codex 5-hour and weekly quota with reset times and tokens today"></div>
+          <div class="txt"><h3>Claude and ChatGPT quota</h3><p>Your 5-hour and weekly limits for Claude Code and Codex, when they reset, whether you are on pace, and the tokens you used today.</p></div>
+        </div>
+        <div class="sp">
+          <div class="pics"><img src="assets/shots/w-typing.webp" width="520" height="609" loading="lazy" decoding="async" alt="Typing: keys and words today, words per minute and a chart of the day"></div>
+          <div class="txt"><h3>Typing</h3><p>Keys and words today and your words per minute. It counts presses, never which keys.</p></div>
+        </div>
+        <div class="sp">
+          <div class="pics"><img src="assets/shots/w-pomodoro.webp" width="520" height="609" loading="lazy" decoding="async" alt="Timer in Pomodoro mode: a 50-minute focus round running"></div>
+          <div class="txt"><h3>Pomodoro</h3><p>Focus rounds and breaks toward a daily goal. The countdown can float over your work.</p></div>
+        </div>
+        <div class="sp wide">
+          <div class="pics"><img src="assets/shots/app-lunar-calendar.webp" class="big" width="1400" height="875" loading="lazy" decoding="async" alt="The Lunar calendar mini app: a month with lunar dates and the details of today"></div>
+          <div class="txt"><h3>Lunar calendar · Âm lịch</h3><p>Lunar dates beside the solar ones, can chi, solar terms, good hours, and a reminder before rằm, mùng 1 and the dates you add.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pills" style="padding-top:20px">
+    <div class="wrap row">
+      <div>
+        <div class="eyebrow">Pills</div>
+        <h2>One number, floating over your apps.</h2>
+        <p class="sub">Keep your quota, a focus countdown or the weather in sight while you work in anything else. Stack a few in a corner or drag each one where you like. The tray icon can show one too.</p>
+      </div>
+      <div class="shot pills"><img src="assets/shots/pills.webp" width="1080" height="609" loading="lazy" decoding="async" alt="Four pills in the corner of the screen: Claude quota, ChatGPT quota, a 49-minute focus countdown and the weather"></div>
+    </div>
+  </section>
+
+  <section id="pet" style="padding-top:20px">
+    <div class="wrap">
+      <div class="center">
+        <div class="eyebrow">Companion</div>
+        <h2>And a beagle.</h2>
+        <p class="sub">A puppy that lives on your dashboard. Pet it, lift it, throw it a ball, or leave it to play on its own and nap. This is the real one: try it.</p>
+      </div>
+      <div class="yard" id="yard">
+        <iframe id="petFrame" title="Beagle, the Glyx companion" loading="lazy" tabindex="-1"></iframe>
+        <button class="wake" id="wake" type="button" hidden>Wake the beagle</button>
+      </div>
+      <div class="pet-acts">
+        <button type="button" data-pet="ball">🎾 Throw the ball</button>
+        <button type="button" data-pet="home">🐾 Sit</button>
+        <button type="button" data-pet="sleep">💤 Sleep</button>
+      </div>
+      <p class="also">Beagle is a free package in the Gallery, inside Glyx.</p>
     </div>
   </section>
 
@@ -319,6 +396,22 @@ footer a:hover{color:var(--text)}
         <p class="sub"><span class="kbd">Ctrl</span> <span class="kbd">K</span> in Glyx, or <span class="kbd">Ctrl</span> <span class="kbd">Shift</span> <span class="kbd">G</span> from any app. Open a mini app, add a task, log a spend or start a focus timer without reaching for the mouse.</p>
       </div>
       <div class="shot"><img src="assets/shots/palette.webp" width="1400" height="875" loading="lazy" decoding="async" alt="The command palette over the dashboard, listing mini apps to open"></div>
+    </div>
+  </section>
+
+  <section id="sizes" style="padding-top:20px">
+    <div class="wrap">
+      <div class="center">
+        <div class="eyebrow">Any size</div>
+        <h2>Widgets that fit the space you give them.</h2>
+        <p class="sub">Drag and resize on a 24-column grid. A small card shows the number; a large one adds the hours ahead, the week and a chart.</p>
+      </div>
+      <div class="shot wide"><img src="assets/shots/sizes.webp" width="1400" height="620" loading="lazy" decoding="async" alt="The Weather widget at three sizes: a small card with today's temperature, a wide one with the next hours, and a large one with a 24-hour chart and the week"></div>
+      <ul class="ticks inline">
+        <li><svg class="i"><use href="#i-check"/></svg><span><b>Pages and tabs</b> for home, work or markets</span></li>
+        <li><svg class="i"><use href="#i-check"/></svg><span><b>Templates</b> to start from, in one click</span></li>
+        <li><svg class="i"><use href="#i-check"/></svg><span><b>One file,</b> <code>glyx.yml</code>, if you like editing by hand</span></li>
+      </ul>
     </div>
   </section>
 
@@ -466,10 +559,12 @@ footer a:hover{color:var(--text)}
 
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // The hero: one dashboard in several skins, a real screenshot each, taking turns while on screen.
+  // The hero: real screenshots of nine dashboards, each its own widgets, layout and skin, taking
+  // turns while on screen. [file, name, skin]
   const SKINS = [
-    ["aurora-dark", "Aurora"], ["neon-dark", "Neon 84"], ["mochi-light", "Mochi"], ["lofi-dark", "Lo-fi Café"],
-    ["nasa-dark", "Mission Control"], ["nature-light", "Grove"], ["ocean-dark", "Ocean"], ["paper-light", "Paper"], ["glyx-dark", "Glyx"],
+    ["ai", "AI desk", "Neon 84"], ["lunar", "Lịch âm", "Tết"], ["study", "Study", "Mochi"], ["daily", "Today", "Aurora"],
+    ["servers", "Homelab", "Mission Control"], ["evening", "Evening", "Lo-fi Café"], ["morning", "Morning", "Grove"],
+    ["work", "Work", "Paper"], ["markets", "Markets", "Ocean"],
   ];
   const frame = document.getElementById("frame"), box = document.getElementById("skins");
   const DUR = 5000;
@@ -478,13 +573,15 @@ footer a:hover{color:var(--text)}
     const img = new Image(1600, 1000);
     img.alt = "";
     img.decoding = "async";
-    if (i === 0) { img.src = `assets/shots/skin-${id}.webp`; img.className = "on"; img.fetchPriority = "high"; }
+    if (i === 0) { img.src = `assets/shots/board-${id}.webp`; img.className = "on"; img.fetchPriority = "high"; }
     frame.append(img);
     return img;
   });
-  const chips = SKINS.map(([, name], i) => {
+  const chips = SKINS.map(([, name, skin], i) => {
     const b = document.createElement("button");
     b.type = "button"; b.className = "skin" + (i ? "" : " on"); b.textContent = name;
+    b.title = `Skin: ${skin}`;
+    b.append(Object.assign(document.createElement("small"), { textContent: skin }));
     b.setAttribute("aria-pressed", String(!i));
     b.onclick = () => { held = true; box.classList.add("held"); show(i); };
     box.append(b);
@@ -492,7 +589,7 @@ footer a:hover{color:var(--text)}
   });
   box.style.setProperty("--dur", DUR + "ms");
   if (held) box.classList.add("held");
-  const load = (i) => { const img = imgs[i]; if (!img.src) img.src = `assets/shots/skin-${SKINS[i][0]}.webp`; return img; };
+  const load = (i) => { const img = imgs[i]; if (!img.src) img.src = `assets/shots/board-${SKINS[i][0]}.webp`; return img; };
   function show(i) {
     at = i;
     const img = load(i);
@@ -857,6 +954,53 @@ footer a:hover{color:var(--text)}
       requestAnimationFrame(frame);
     }
   }
+
+
+  // A beagle walks along the top of the screenshot, stops to wag now and then, and turns round
+  // at the ends. A click goes to the real one further down.
+  (() => {
+    const dog = document.getElementById("walker"), stage = dog?.parentElement;
+    if (!dog) return;
+    if (still) { dog.className = "walker wag"; dog.style.left = "62%"; return; }
+    let x = -70, dir = 1, until = 0, wagging = false, last = performance.now(), on = true;
+    const SPEED = 46; // px a second, matched to the steps of the sheet
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) { last = performance.now(); requestAnimationFrame(step); } }).observe(stage);
+    function step(now) {
+      if (!on) return;
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      const max = stage.clientWidth - 60;
+      if (wagging) {
+        if (now > until) { wagging = false; dog.className = "walker walk" + (dir < 0 ? " left" : ""); until = now + 5000 + Math.random() * 6000; }
+      } else {
+        x += dir * SPEED * dt;
+        if (x > max) { x = max; dir = -1; dog.classList.add("left"); }
+        if (x < 0 && dir < 0) { x = 0; dir = 1; dog.classList.remove("left"); }
+        if (until && now > until && x > 40 && x < max - 40) { wagging = true; until = now + 2600; dog.className = "walker wag" + (dir < 0 ? " left" : ""); }
+        if (!until) until = now + 4000;
+      }
+      dog.style.transform = `translateX(${x}px)`;
+      requestAnimationFrame(step);
+    }
+  })();
+
+  // The real Beagle (pet/, the package as it is): its pictures weigh a few MB, so it comes only
+  // when its yard is on screen, on a phone only when asked.
+  (() => {
+    const yard = document.getElementById("yard"), fr = document.getElementById("petFrame"), wake = document.getElementById("wake");
+    if (!yard || !fr) return;
+    const start = () => { if (!fr.src) fr.src = "pet/"; wake.hidden = true; };
+    if (matchMedia("(max-width: 700px)").matches || navigator.connection?.saveData) {
+      wake.hidden = false;
+      wake.onclick = start;
+    } else {
+      new IntersectionObserver(([e], o) => { if (e.isIntersecting) { start(); o.disconnect(); } }, { rootMargin: "300px" }).observe(yard);
+    }
+    document.querySelectorAll("[data-pet]").forEach((b) => b.addEventListener("click", () => {
+      start();
+      const send = () => fr.contentWindow?.postMessage({ petAction: b.dataset.pet }, location.origin);
+      fr.contentDocument?.readyState === "complete" ? send() : fr.addEventListener("load", () => setTimeout(send, 800), { once: true });
+    }));
+  })();
 
   // Mini apps: one screenshot at a time.
   const tabs = document.querySelectorAll(".tab"), figs = document.querySelectorAll(".app-view figure");
