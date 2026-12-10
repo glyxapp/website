@@ -13,60 +13,65 @@
 <link rel="stylesheet" href="/assets/site.css">
 <script>{ let t = "dark"; try { if (localStorage.getItem("glyx-theme") === "light") t = "light"; } catch {} document.documentElement.dataset.theme = t; }</script>
 <style>
-.fb{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:8px}
-.panel{padding:24px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
-.panel h2{margin:0 0 4px;font-size:20px}
-.panel > .sub{margin:0 0 20px;color:var(--dim);font-size:14.5px}
-.field{display:flex;flex-direction:column;gap:7px;margin:0 0 18px;border:0;padding:0}
+.fb-main{max-width:760px}
+.fb-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:24px}
+.fb-head h1{margin-bottom:8px}
+.fb-head .lead{font-size:16.5px}
+.lang{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--border);border-radius:9px;background:var(--surface)}
+.lang button{height:28px;padding:0 11px;border:0;border-radius:7px;background:none;font-size:13px;color:var(--dim);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--surface-2);color:var(--text);font-weight:600}
+.panel{padding:26px 28px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.field{display:flex;flex-direction:column;gap:8px;margin:0 0 20px;border:0;padding:0;min-width:0}
 .field > label,.field > legend{padding:0;font-size:14px;font-weight:600}
-.field small{color:var(--faint);font-size:13px;font-weight:400}
-.kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.field small,.opt{color:var(--faint);font-size:12.5px;font-weight:400}
+.kinds{display:flex;flex-wrap:wrap;gap:8px}
 .kind{position:relative}
 .kind input{position:absolute;opacity:0;pointer-events:none}
-.kind .tile-k{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border:1px solid var(--border);border-radius:11px;background:var(--bg-2);font-size:13.5px;color:var(--dim);cursor:pointer;text-align:center}
-.kind .tile-k:hover{color:var(--text)}
-.kind input:checked + .tile-k{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
-.kind input:focus-visible + .tile-k{outline:2px solid var(--accent);outline-offset:2px}
-.kind .i{width:20px;height:20px}
-textarea,input[type=email],input[type=text]{width:100%;padding:11px 13px;border:1px solid var(--border);border-radius:10px;background:var(--bg-2);font:inherit;font-size:15px;color:var(--text)}
-textarea{min-height:150px;resize:vertical;line-height:1.5}
+.kind .chip{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border:1px solid var(--border);border-radius:99px;background:var(--bg-2);font-size:14px;color:var(--dim);cursor:pointer;user-select:none}
+.kind .chip:hover{color:var(--text)}
+.kind input:checked + .chip{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.kind input:focus-visible + .chip{outline:2px solid var(--accent);outline-offset:2px}
+.kind .i{width:16px;height:16px}
+textarea,input[type=email],input[type=text]{width:100%;padding:10px 13px;border:1px solid var(--border);border-radius:10px;background:var(--bg-2);font:inherit;font-size:15px;color:var(--text)}
+textarea{min-height:140px;resize:vertical;line-height:1.5}
 textarea:focus,input:focus{outline:2px solid var(--accent);outline-offset:-1px}
-.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--dim);cursor:pointer}
-.check input{margin-top:4px;accent-color:var(--accent)}
+.row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0 16px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.send{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-top:6px}
-.send .btn{height:42px;padding:0 20px;font-size:15px}
+.drop{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;padding:12px 16px;border:1px dashed var(--border);border-radius:10px;background:var(--bg-2);font-size:14px;color:var(--dim);cursor:pointer;text-align:center}
+.drop:hover,.drop.over{border-color:var(--accent);color:var(--text)}
+.drop.over{background:var(--accent-soft)}
+.drop b{color:var(--accent);font-weight:600}
+.drop .i{width:18px;height:18px;flex:none}
+.drop input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.shots{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.shots:empty{display:none}
+.shots li{position:relative;width:76px;height:56px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--bg-2)}
+.shots img{width:100%;height:100%;object-fit:cover;display:block}
+.shots button{position:absolute;top:3px;right:3px;width:20px;height:20px;display:grid;place-items:center;padding:0;border:0;border-radius:99px;background:rgba(0,0,0,.65);color:#fff;font-size:13px;line-height:1;cursor:pointer}
+#challenge{margin:0 0 16px}
+.send{display:flex;flex-wrap:wrap-reverse;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:4px;padding-top:18px;border-top:1px solid var(--border)}
+.send .btn{height:40px;padding:0 22px;font-size:15px}
 .send .btn:disabled{opacity:.55;cursor:not-allowed;filter:none}
-.privacy{flex:1 1 220px;margin:0;font-size:13px;color:var(--faint);line-height:1.5}
+.privacy{flex:1 1 300px;margin:0;font-size:12.5px;color:var(--faint);line-height:1.5}
 .status{margin:16px 0 0;padding:12px 14px;border-radius:10px;font-size:14.5px}
 .status:empty{display:none}
 .status.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--text)}
 .status.err{background:color-mix(in srgb,var(--err) 14%,transparent);color:var(--text)}
-.status a{color:var(--accent)}
-.ways{display:flex;flex-direction:column;gap:10px}
-.way{display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid var(--border);border-radius:13px;background:var(--surface);text-decoration:none}
-.way:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
-.way .ic{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:var(--accent-soft);color:var(--accent)}
-.way b{display:block;font-size:15px}
-.way span{display:block;margin-top:2px;color:var(--dim);font-size:13.5px;line-height:1.45}
-.way em{font-style:normal;color:var(--faint);font-size:12px}
-.ways h3{margin:8px 0 2px;font-size:13px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
-.ways h3:first-child,.ways > div:first-child h3{margin-top:0}
-.ways > div{display:flex;flex-direction:column;gap:10px}
-.lang{display:inline-flex;gap:2px;margin-top:18px;padding:3px;border:1px solid var(--border);border-radius:9px}
-.lang button{height:28px;padding:0 11px;border:0;border-radius:7px;background:none;font-size:13px;color:var(--dim)}
-.lang button[aria-pressed="true"]{background:var(--surface-2);color:var(--text);font-weight:600}
-.from{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:2px 10px;border-radius:99px;background:var(--surface-2);font-size:12.5px;color:var(--dim);vertical-align:middle}
-[hidden]{display:none!important}
-input[type=file]{padding:9px;border:1px dashed var(--border);border-radius:10px;background:var(--bg-2);font:inherit;font-size:14px;color:var(--dim)}
-input[type=file]::file-selector-button{margin-right:12px;padding:6px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);font:inherit;font-size:13.5px;color:var(--text);cursor:pointer}
-#shotList{color:var(--dim)}
-#challenge{margin:0 0 14px}
-.shot-alt{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--border);font-size:13.5px;color:var(--dim)}
+.shot-alt{margin:16px 0 0;font-size:13.5px;color:var(--dim)}
 .shot-alt a{color:var(--accent);font-weight:600}
-@media (max-width:900px){
-  .fb{grid-template-columns:minmax(0,1fr)}
-  .kinds{grid-template-columns:repeat(2,1fr)}
+.others{margin:36px 0 0}
+.others h2{margin:0 0 12px;font-size:15px;font-weight:650;color:var(--dim)}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.way{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);text-decoration:none;min-width:0}
+.way:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
+.way .ic{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:var(--accent-soft);color:var(--accent)}
+.way .ic .i{width:17px;height:17px}
+.way b{display:block;font-size:14px;font-weight:600}
+.way span{display:block;color:var(--dim);font-size:12.5px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[hidden]{display:none!important}
+@media (max-width:640px){
+  .panel{padding:20px 18px}
+  .row,.ways{grid-template-columns:minmax(0,1fr)}
 }
 </style>
 </head>
@@ -99,77 +104,79 @@ input[type=file]::file-selector-button{margin-right:12px;padding:6px 12px;border
   </div>
 </header>
 
-<main class="wrap">
-  <div class="head">
-    <div class="eyebrow" data-t="eyebrow">Feedback</div>
-    <h1 data-t="title">Tell us what you think</h1>
-    <p class="lead" data-t="lead">Something broke, something is missing, or you just like it: every note is read. Write a few lines below, no account needed, or pick the way that suits you on the right.</p>
+<main class="wrap fb-main">
+  <div class="head fb-head">
+    <div>
+      <div class="eyebrow" data-t="eyebrow">Feedback</div>
+      <h1 data-t="title">Tell us what you think</h1>
+      <p class="lead" data-t="lead">A bug, an idea, or just a word: every note is read. No account needed.</p>
+    </div>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="en" aria-pressed="true">English</button>
       <button type="button" data-lang="vi" aria-pressed="false">Tiếng Việt</button>
     </div>
   </div>
 
-  <div class="fb">
-    <form class="panel" id="form" novalidate>
-      <h2><span data-t="formTitle">Quick note</span><span class="from" id="from" hidden></span></h2>
-      <p class="sub" data-t="formSub">Anonymous unless you leave an email. Takes a minute.</p>
-
-      <fieldset class="field">
-        <legend data-t="kindLabel">What is it about?</legend>
-        <div class="kinds">
-          <label class="kind"><input type="radio" name="kind" value="bug"><span class="tile-k"><svg class="i"><use href="#i-bug"/></svg><span data-t="kBug">Something is wrong</span></span></label>
-          <label class="kind"><input type="radio" name="kind" value="idea"><span class="tile-k"><svg class="i"><use href="#i-idea"/></svg><span data-t="kIdea">An idea</span></span></label>
-          <label class="kind"><input type="radio" name="kind" value="question"><span class="tile-k"><svg class="i"><use href="#i-ask"/></svg><span data-t="kAsk">A question</span></span></label>
-          <label class="kind"><input type="radio" name="kind" value="other" checked><span class="tile-k"><svg class="i"><use href="#i-chat"/></svg><span data-t="kOther">Something else</span></span></label>
-        </div>
-      </fieldset>
-
-      <div class="field">
-        <label for="msg" data-t="msgLabel">Your note</label>
-        <textarea id="msg" name="message" maxlength="4000" required data-tp="msgHint" placeholder="What happened, what you would like, or what you think. A few words are enough."></textarea>
+  <form class="panel" id="form" novalidate>
+    <fieldset class="field">
+      <legend data-t="kindLabel">What is it about?</legend>
+      <div class="kinds">
+        <label class="kind"><input type="radio" name="kind" value="bug"><span class="chip"><svg class="i"><use href="#i-bug"/></svg><span data-t="kBug">A bug</span></span></label>
+        <label class="kind"><input type="radio" name="kind" value="idea"><span class="chip"><svg class="i"><use href="#i-idea"/></svg><span data-t="kIdea">An idea</span></span></label>
+        <label class="kind"><input type="radio" name="kind" value="question"><span class="chip"><svg class="i"><use href="#i-ask"/></svg><span data-t="kAsk">A question</span></span></label>
+        <label class="kind"><input type="radio" name="kind" value="other" checked><span class="chip"><svg class="i"><use href="#i-chat"/></svg><span data-t="kOther">Something else</span></span></label>
       </div>
+    </fieldset>
 
+    <div class="field">
+      <label for="msg" data-t="msgLabel">Your note</label>
+      <textarea id="msg" name="message" maxlength="4000" required data-tp="msgHint" placeholder="What happened, what you would like, or what you think. A few words are enough."></textarea>
+    </div>
+
+    <div class="row">
       <div class="field">
-        <label for="contact"><span data-t="contactLabel">Email</span> <small data-t="contactHint">optional, only if you want an answer</small></label>
+        <label for="contact"><span data-t="contactLabel">Email</span> <span class="opt" data-t="contactHint">optional, for an answer</span></label>
         <input type="email" id="contact" name="contact" maxlength="200" autocomplete="email" placeholder="you@example.com">
       </div>
-
-      <div class="field" id="shotRow" hidden>
-        <label for="shots"><span data-t="shotLabel">Screenshots</span> <small data-t="shotHint">optional, up to 3 pictures, 5 MB each</small></label>
-        <input type="file" id="shots" name="shot" accept="image/png,image/jpeg,image/webp,image/gif" multiple>
-        <small id="shotList"></small>
+      <div class="field">
+        <label for="ver"><span data-t="verLabel">Glyx version</span> <span class="opt" data-t="optional">optional</span></label>
+        <input type="text" id="ver" name="version" maxlength="40" list="vers" autocomplete="off" spellcheck="false" data-tp="verHint" placeholder="e.g. 1.0.0">
+        <datalist id="vers"></datalist>
       </div>
+    </div>
 
-      <div id="challenge" hidden></div>
+    <div class="field" id="shotRow" hidden>
+      <span class="label-like" style="font-size:14px;font-weight:600"><span data-t="shotLabel">Screenshots</span> <span class="opt" data-t="shotHint">optional, up to 3, 5 MB each</span></span>
+      <label class="drop" id="drop">
+        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>
+        <span><span data-t="dropText">Drop pictures here, paste, or</span> <b data-t="dropPick">choose files</b></span>
+        <input type="file" id="shots" accept="image/png,image/jpeg,image/webp,image/gif" multiple>
+      </label>
+      <ul class="shots" id="shotList"></ul>
+    </div>
 
-      <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div id="challenge" hidden></div>
 
-      <label class="check" id="verRow" hidden><input type="checkbox" id="withVer" checked><span id="verText"></span></label>
+    <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 
-      <div class="send">
-        <button class="btn primary" type="submit" id="sendBtn" data-t="send">Send</button>
-        <p class="privacy" data-t="privacy">Only what you type here is sent, to a form only the maker of Glyx reads. No name, no IP address on our side, no tracking.</p>
-      </div>
-      <div class="status" id="status" role="status" aria-live="polite"></div>
-      <p class="shot-alt" id="shotAlt" hidden><span data-t="shotAlt">Want to add a screenshot?</span> <a id="shotForm" target="_blank" rel="noopener" data-t="shotFormLink">Send it with pictures</a> <span data-t="shotFormNote">(asks you to sign in with Google)</span><span id="shotOr" data-t="shotOr">, or use email or GitHub on the right.</span></p>
-    </form>
+    <div class="send">
+      <p class="privacy" data-t="privacy">Only what you type is sent, to a form only the maker of Glyx reads. No name, no IP address kept, no tracking.</p>
+      <button class="btn primary" type="submit" id="sendBtn" data-t="send">Send</button>
+    </div>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+    <p class="shot-alt" id="shotAlt" hidden><span data-t="shotAlt">Want to add a screenshot?</span> <a id="shotForm" target="_blank" rel="noopener" data-t="shotFormLink">Send it with pictures</a> <span data-t="shotFormNote">(asks you to sign in with Google)</span></p>
+  </form>
 
-    <aside class="ways">
-      <div id="byMail" hidden>
-      <h3 data-t="mailHead">By email</h3>
-      <a class="way" id="wayMail"><div class="ic"><svg class="i"><use href="#i-mail"/></svg></div><div><b data-t="mailTitle">Email</b><span data-t="mailSub">For a longer story, screenshots or anything private.</span><em id="mailAddr"></em></div></a>
-      </div>
-
-      <h3 data-t="ghTitle">On GitHub</h3>
-      <a class="way" id="wayBug" href="https://github.com/glyxapp/glyx/issues/new?template=bug.yml"><div class="ic"><svg class="i"><use href="#i-bug"/></svg></div><div><b data-t="ghBug">Report a bug</b><span data-t="ghBugSub">With steps, your version and the log. Public, and you can follow the fix.</span></div></a>
-      <a class="way" href="https://github.com/glyxapp/glyx/issues/new?template=idea.yml"><div class="ic"><svg class="i"><use href="#i-idea"/></svg></div><div><b data-t="ghIdea">Suggest a widget or feature</b><span data-t="ghIdeaSub">Others can vote with a 👍 and join in.</span></div></a>
-      <a class="way" id="wayDisc" href="https://github.com/glyxapp/glyx/discussions" hidden><div class="ic"><svg class="i"><use href="#i-chat"/></svg></div><div><b data-t="ghDisc">Ask or show your setup</b><span data-t="ghDiscSub">Questions, tips, and the widgets and skins you made.</span></div></a>
-
-      <h3 data-t="secTitle">Security</h3>
-      <a class="way" href="https://github.com/glyxapp/glyx/security/advisories/new"><div class="ic"><svg class="i"><use href="#i-shield"/></svg></div><div><b data-t="sec">Report a security problem</b><span data-t="secSub">Privately, never in a public issue or in the form.</span></div></a>
-    </aside>
-  </div>
+  <section class="others">
+    <h2 data-t="othersTitle">Other ways to reach us</h2>
+    <div class="ways">
+      <a class="way" id="wayMail" hidden><div class="ic"><svg class="i"><use href="#i-mail"/></svg></div><div><b data-t="mailTitle">Email</b><span id="mailAddr"></span></div></a>
+      <a class="way" id="wayBug" href="https://github.com/glyxapp/glyx/issues/new?template=bug.yml"><div class="ic"><svg class="i"><use href="#i-bug"/></svg></div><div><b data-t="ghBug">Report a bug on GitHub</b><span data-t="ghBugSub">Public, follow the fix</span></div></a>
+      <a class="way" href="https://github.com/glyxapp/glyx/issues/new?template=idea.yml"><div class="ic"><svg class="i"><use href="#i-idea"/></svg></div><div><b data-t="ghIdea">Suggest a feature</b><span data-t="ghIdeaSub">Others can vote with 👍</span></div></a>
+      <a class="way" id="wayDisc" href="https://github.com/glyxapp/glyx/discussions" hidden><div class="ic"><svg class="i"><use href="#i-chat"/></svg></div><div><b data-t="ghDisc">Ask or show your setup</b><span data-t="ghDiscSub">GitHub Discussions</span></div></a>
+      <a class="way" href="https://github.com/glyxapp/glyx/security/advisories/new"><div class="ic"><svg class="i"><use href="#i-shield"/></svg></div><div><b data-t="sec">Security problem</b><span data-t="secSub">Report it privately</span></div></a>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -226,64 +233,59 @@ input[type=file]::file-selector-button{margin-right:12px;padding:6px 12px;border
     vi: {
       eyebrow: "Góp ý",
       title: "Bạn thấy Glyx thế nào?",
-      lead: "Gặp lỗi, thiếu tính năng hay chỉ đơn giản là thích nó: góp ý nào cũng được đọc. Viết vài dòng bên dưới, không cần tài khoản, hoặc chọn cách khác bên phải.",
-      formTitle: "Góp ý nhanh",
-      formSub: "Ẩn danh, trừ khi bạn để lại email. Chỉ mất một phút.",
+      lead: "Lỗi, ý tưởng hay chỉ một lời nhắn: góp ý nào cũng được đọc. Không cần tài khoản.",
       kindLabel: "Bạn muốn nói về điều gì?",
-      kBug: "Có gì đó bị lỗi", kIdea: "Một ý tưởng", kAsk: "Một câu hỏi", kOther: "Điều khác",
+      kBug: "Lỗi", kIdea: "Ý tưởng", kAsk: "Câu hỏi", kOther: "Điều khác",
       msgLabel: "Nội dung",
       msgHint: "Chuyện gì đã xảy ra, bạn mong muốn điều gì, hay bạn nghĩ gì. Vài chữ là đủ.",
-      contactLabel: "Email", contactHint: "không bắt buộc, chỉ khi bạn muốn được trả lời",
+      contactLabel: "Email", contactHint: "không bắt buộc, để được trả lời",
+      verLabel: "Phiên bản Glyx", optional: "không bắt buộc", verHint: "vd. 1.0.0",
+      shotLabel: "Ảnh chụp màn hình", shotHint: "không bắt buộc, tối đa 3 ảnh, mỗi ảnh 5 MB",
+      dropText: "Kéo ảnh vào đây, dán (Ctrl+V), hoặc", dropPick: "chọn tệp",
+      removeShot: "Bỏ ảnh này",
       send: "Gửi",
-      privacy: "Chỉ những gì bạn nhập ở đây được gửi đi, tới một biểu mẫu chỉ người làm Glyx đọc. Không tên, không địa chỉ IP ở phía chúng tôi, không theo dõi.",
-      verText: "Gửi kèm phiên bản: Glyx {v}",
-      from: "từ Glyx {v}",
+      privacy: "Chỉ những gì bạn nhập được gửi đi, tới một biểu mẫu chỉ người làm Glyx đọc. Không tên, không lưu địa chỉ IP, không theo dõi.",
       sending: "Đang gửi…",
       sent: "Cảm ơn bạn! Góp ý đã được gửi.",
       sentReply: "Cảm ơn bạn! Góp ý đã được gửi, bạn sẽ nhận trả lời qua email.",
+      sentShots: "Cảm ơn bạn! Góp ý và {n} ảnh đã được gửi.",
       empty: "Hãy viết vài chữ trước khi gửi.",
       badEmail: "Email này có vẻ chưa đúng. Bạn có thể để trống để gửi ẩn danh.",
+      badVer: "Phiên bản có dạng 1.2.3. Để trống nếu bạn không rõ.",
       wait: "Bạn vừa gửi xong. Đợi một chút rồi gửi tiếp nhé.",
-      failed: "Không gửi được (có thể do mất mạng). Hãy thử lại, hoặc dùng một cách khác bên cạnh.",
-      notReady: "Biểu mẫu chưa sẵn sàng. Hãy dùng một cách khác bên cạnh.",
-      mailHead: "Qua email",
-      mailTitle: "Email", mailSub: "Cho câu chuyện dài, ảnh chụp màn hình hay điều riêng tư.",
-      ghTitle: "Trên GitHub",
-      ghBug: "Báo lỗi", ghBugSub: "Kèm các bước, phiên bản và log. Công khai, bạn theo dõi được tiến độ sửa.",
-      ghIdea: "Đề xuất widget hay tính năng", ghIdeaSub: "Người khác có thể bình chọn bằng 👍 và cùng bàn.",
-      ghDisc: "Hỏi đáp hoặc khoe dashboard", ghDiscSub: "Câu hỏi, mẹo, cùng widget và skin bạn tự làm.",
-      shotLabel: "Ảnh chụp màn hình", shotHint: "không bắt buộc, tối đa 3 ảnh, mỗi ảnh 5 MB",
-      shotCount: "{n} ảnh đã chọn",
-      shotAlt: "Muốn gửi kèm ảnh chụp màn hình?",
-      shotFormLink: "Gửi qua biểu mẫu có ảnh",
-      shotFormNote: "(cần đăng nhập Google)",
-      shotOr: ", hoặc dùng email hay GitHub bên cạnh.",
-      sentShots: "Cảm ơn bạn! Góp ý và {n} ảnh đã được gửi.",
+      failed: "Không gửi được (có thể do mất mạng). Hãy thử lại, hoặc dùng một cách khác bên dưới.",
+      notReady: "Biểu mẫu chưa sẵn sàng. Hãy dùng một cách khác bên dưới.",
       tooMany: "Chỉ gửi được tối đa 3 ảnh.",
       tooBig: "Mỗi ảnh tối đa 5 MB.",
       notPicture: "Chỉ nhận ảnh PNG, JPG, WebP hoặc GIF.",
       slowDown: "Bạn gửi hơi nhanh. Đợi một phút rồi thử lại nhé.",
       challenge: "Hãy hoàn tất bước xác minh phía trên rồi gửi lại.",
-      secTitle: "Bảo mật",
-      sec: "Báo lỗ hổng bảo mật", secSub: "Gửi riêng tư, đừng đăng công khai hay gửi qua biểu mẫu.",
+      shotAlt: "Muốn gửi kèm ảnh chụp màn hình?",
+      shotFormLink: "Gửi qua biểu mẫu có ảnh",
+      shotFormNote: "(cần đăng nhập Google)",
+      othersTitle: "Cách khác để liên hệ",
+      mailTitle: "Email",
+      ghBug: "Báo lỗi trên GitHub", ghBugSub: "Công khai, theo dõi được tiến độ sửa",
+      ghIdea: "Đề xuất tính năng", ghIdeaSub: "Mọi người bình chọn bằng 👍",
+      ghDisc: "Hỏi đáp, khoe dashboard", ghDiscSub: "GitHub Discussions",
+      sec: "Lỗ hổng bảo mật", secSub: "Báo riêng tư, không công khai",
     },
   };
   const EN = {};
   document.querySelectorAll("[data-t]").forEach((el) => { EN[el.dataset.t] = el.textContent; });
   document.querySelectorAll("[data-tp]").forEach((el) => { EN[el.dataset.tp] = el.placeholder; });
   Object.assign(EN, {
-    verText: "Include the version: Glyx {v}",
-    from: "from Glyx {v}",
+    removeShot: "Remove this picture",
     sending: "Sending…",
     sent: "Thank you! Your note was sent.",
     sentReply: "Thank you! Your note was sent, and the answer will come by email.",
+    sentShots: "Thank you! Your note and {n} pictures were sent.",
     empty: "Write a few words before sending.",
     badEmail: "This email does not look right. Leave it empty to stay anonymous.",
+    badVer: "A version looks like 1.2.3. Leave it empty if you are not sure.",
     wait: "You just sent one. Wait a moment before the next.",
-    failed: "Could not send it (are you offline?). Try again, or use one of the other ways.",
-    notReady: "The form is not ready yet. Please use one of the other ways.",
-    shotCount: "{n} chosen",
-    sentShots: "Thank you! Your note and {n} pictures were sent.",
+    failed: "Could not send it (are you offline?). Try again, or use one of the ways below.",
+    notReady: "The form is not ready yet. Please use one of the ways below.",
     tooMany: "Up to 3 pictures, please.",
     tooBig: "Each picture can be up to 5 MB.",
     notPicture: "Only PNG, JPG, WebP or GIF pictures.",
@@ -292,25 +294,25 @@ input[type=file]::file-selector-button{margin-right:12px;padding:6px 12px;border
   });
 
   const q = new URLSearchParams(location.search);
-  // From the app (feedback.rs): ?from=app&v=1.0.0&lang=vi&kind=bug. Only a plain version is shown.
-  const version = /^\d+\.\d+\.\d+([-.+][\w.]+)?$/.test(q.get("v") || "") ? q.get("v") : "";
+  const VER_RE = /^v?\d+\.\d+\.\d+([-.+][\w.]+)?$/;
+  // From the app (feedback.rs): ?from=app&v=1.0.0&lang=vi&kind=bug. The version is only a starting
+  // value: the visitor can change it or clear it, and the releases on GitHub are offered to pick from.
+  const fromApp = VER_RE.test(q.get("v") || "") ? q.get("v").replace(/^v/, "") : "";
   let lang = q.get("lang") || (() => { try { return localStorage.getItem("glyx-lang"); } catch { return null; } })()
     || ((navigator.language || "").toLowerCase().startsWith("vi") ? "vi" : "en");
   if (lang !== "vi") lang = "en";
   const say = (k, v = {}) => ((lang === "vi" ? WORDS.vi[k] : null) ?? EN[k] ?? k).replace(/\{(\w+)\}/g, (_, n) => v[n] ?? "");
 
   const $ = (id) => document.getElementById(id);
-  const form = $("form"), status = $("status"), send = $("sendBtn");
+  const form = $("form"), status = $("status"), send = $("sendBtn"), ver = $("ver");
+  const version = () => ver.value.trim().replace(/^v/, "");
 
   function render() {
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = say(el.dataset.t); });
     document.querySelectorAll("[data-tp]").forEach((el) => { el.placeholder = say(el.dataset.tp); });
     document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
-    if (version) {
-      $("verText").textContent = say("verText", { v: version });
-      $("from").textContent = say("from", { v: version });
-    }
+    document.querySelectorAll(".shots button").forEach((b) => b.setAttribute("aria-label", say("removeShot")));
     if (status.dataset.k) status.textContent = say(status.dataset.k, shown || {});
   }
   document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => {
@@ -323,26 +325,80 @@ input[type=file]::file-selector-button{margin-right:12px;padding:6px 12px;border
   const kind = q.get("kind");
   const pick = form.querySelector(`input[name=kind][value="${["bug", "idea", "question"].includes(kind) ? kind : "other"}"]`);
   if (pick) pick.checked = true;
-  if (version) {
-    $("verRow").hidden = false;
-    $("from").hidden = false;
-    $("wayBug").href += "&version=" + encodeURIComponent(version);
-  }
+  ver.value = fromApp;
+
+  // The released versions, newest first, to pick from; without them the field still takes any version.
+  fetch("https://api.github.com/repos/glyxapp/glyx/releases?per_page=30")
+    .then((r) => (r.ok ? r.json() : []))
+    .then((list) => {
+      const seen = new Set();
+      for (const rel of Array.isArray(list) ? list : []) {
+        const v = String(rel.tag_name || "").replace(/^v/, "");
+        if (rel.draft || !VER_RE.test(v) || seen.has(v)) continue;
+        seen.add(v);
+        const o = document.createElement("option");
+        o.value = v;
+        if (rel.prerelease) o.label = "pre-release";
+        $("vers").append(o);
+      }
+    })
+    .catch(() => {});
+
+  const bugBase = $("wayBug").href;
+  const syncLinks = () => {
+    const v = VER_RE.test(version()) ? version() : "";
+    $("wayBug").href = bugBase + (v ? "&version=" + encodeURIComponent(v) : "");
+    if (CONFIG.email) $("wayMail").href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("Glyx" + (v ? " " + v : ""));
+  };
+  ver.addEventListener("input", syncLinks);
   if (CONFIG.email) {
-    $("byMail").hidden = false;
-    $("wayMail").href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("Glyx" + (version ? " " + version : ""));
+    $("wayMail").hidden = false;
     $("mailAddr").textContent = CONFIG.email;
   }
   if (CONFIG.discussions) $("wayDisc").hidden = false;
+  syncLinks();
 
-  // Screenshots: in the quick note when the worker is there, else through the second form.
-  const MAX_SHOTS = 3, MAX_SHOT_BYTES = 5 * 1024 * 1024;
+  // Screenshots: kept in a list of our own, so they can be dropped, pasted and removed one by one.
+  const MAX_SHOTS = 3, MAX_SHOT_BYTES = 5 * 1024 * 1024, TYPES = ["image/png", "image/jpeg", "image/webp", "image/gif"];
   const upload = CONFIG.upload.replace(/\/$/, "");
-  const shots = $("shots");
+  let files = [];
+  function drawShots() {
+    const ul = $("shotList");
+    ul.querySelectorAll("img").forEach((img) => URL.revokeObjectURL(img.src));
+    ul.replaceChildren(...files.map((f, i) => {
+      const li = document.createElement("li");
+      const img = document.createElement("img");
+      img.src = URL.createObjectURL(f);
+      img.alt = f.name;
+      const x = document.createElement("button");
+      x.type = "button";
+      x.textContent = "×";
+      x.setAttribute("aria-label", say("removeShot"));
+      x.addEventListener("click", () => { files.splice(i, 1); drawShots(); });
+      li.append(img, x);
+      return li;
+    }));
+    $("drop").hidden = files.length >= MAX_SHOTS;
+  }
+  function addShots(list) {
+    for (const f of list) {
+      if (!TYPES.includes(f.type)) { show("notPicture", false); continue; }
+      if (f.size > MAX_SHOT_BYTES) { show("tooBig", false); continue; }
+      if (files.length >= MAX_SHOTS) { show("tooMany", false); break; }
+      files.push(f);
+    }
+    drawShots();
+  }
   if (upload) {
     $("shotRow").hidden = false;
-    shots.addEventListener("change", () => {
-      $("shotList").textContent = shots.files.length ? say("shotCount", { n: shots.files.length }) : "";
+    const shots = $("shots"), drop = $("drop");
+    shots.addEventListener("change", () => { addShots([...shots.files]); shots.value = ""; });
+    drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
+    drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+    drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); addShots([...e.dataTransfer.files]); });
+    document.addEventListener("paste", (e) => {
+      const pics = [...(e.clipboardData?.files || [])].filter((f) => f.type.startsWith("image/"));
+      if (pics.length) { e.preventDefault(); addShots(pics); }
     });
     if (CONFIG.turnstile) {
       // Cloudflare's check against bots, loaded only when the worker asks for it.
@@ -366,7 +422,7 @@ input[type=file]::file-selector-button{margin-right:12px;padding:6px 12px;border
           if (!/^entry\.\d+$/.test(k)) continue;
           const name = v.trim().toUpperCase();
           if (name === "MESSAGE") u.searchParams.set(k, $("msg").value.trim());
-          else if (name === "VERSION") u.searchParams.set(k, version && $("withVer").checked ? version : "");
+          else if (name === "VERSION") u.searchParams.set(k, VER_RE.test(version()) ? version() : "");
           else u.searchParams.delete(k);
         }
         return u.toString();
@@ -400,7 +456,7 @@ input[type=file]::file-selector-button{margin-right:12px;padding:6px 12px;border
   async function viaWorker(data, fields) {
     const body = new FormData();
     for (const [k, v] of Object.entries(fields)) body.set(k, v);
-    for (const f of shots.files) body.append("shot", f);
+    for (const f of files) body.append("shot", f);
     const token = data.get("cf-turnstile-response");
     if (token) body.set("cf-turnstile-response", token);
     const r = await fetch(upload + "/note", { method: "POST", body });
@@ -433,26 +489,20 @@ input[type=file]::file-selector-button{margin-right:12px;padding:6px 12px;border
     if (data.get("website")) return show("sent", true); // a bot filled the hidden field
     if (message.length < 3) { $("msg").focus(); return show("empty", false); }
     if (contact && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) { $("contact").focus(); return show("badEmail", false); }
-    if (upload) {
-      if (shots.files.length > MAX_SHOTS) return show("tooMany", false);
-      if ([...shots.files].some((f) => f.size > MAX_SHOT_BYTES)) return show("tooBig", false);
-    }
+    if (version() && !VER_RE.test(version())) { ver.focus(); return show("badVer", false); }
     try { if (Date.now() - Number(localStorage.getItem(LAST) || 0) < 30_000) return show("wait", false); } catch {}
     if (!upload && !target()) return show("notReady", false);
 
-    const fields = {
-      kind: String(data.get("kind") || "other"),
-      message,
-      contact,
-      version: version && $("withVer").checked ? version : "",
-    };
+    const fields = { kind: String(data.get("kind") || "other"), message, contact, version: version() };
     send.disabled = true;
     send.textContent = say("sending");
     try {
       const done = upload ? await viaWorker(data, fields) : await viaForm(fields);
       try { localStorage.setItem(LAST, String(Date.now())); } catch {}
       form.reset();
-      $("shotList").textContent = "";
+      ver.value = fromApp;
+      files = [];
+      drawShots();
       if (pick) pick.checked = true;
       if (window.turnstile) window.turnstile.reset();
       show(done.k, true, { n: done.n });
