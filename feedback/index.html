@@ -59,19 +59,26 @@ textarea:focus,input:focus{outline:2px solid var(--accent);outline-offset:-1px}
 .status.err{background:color-mix(in srgb,var(--err) 14%,transparent);color:var(--text)}
 .shot-alt{margin:16px 0 0;font-size:13.5px;color:var(--dim)}
 .shot-alt a{color:var(--accent);font-weight:600}
-.others{margin:36px 0 0}
-.others h2{margin:0 0 12px;font-size:15px;font-weight:650;color:var(--dim)}
-.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.way{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);text-decoration:none;min-width:0}
+.others{margin:28px 0 0}
+.way{display:flex;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:var(--surface);text-decoration:none}
 .way:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
-.way .ic{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:var(--accent-soft);color:var(--accent)}
+.way .ic{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:var(--accent-soft);color:var(--accent)}
 .way .ic .i{width:17px;height:17px}
-.way b{display:block;font-size:14px;font-weight:600}
-.way span{display:block;color:var(--dim);font-size:12.5px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.way b{display:block;font-size:14.5px;font-weight:600}
+.way span{display:block;color:var(--dim);font-size:13px;line-height:1.45}
+.way em{font-style:normal;color:var(--accent);font-size:13px}
+.gh-box{margin:28px 0 0;padding:16px 18px;border:1px dashed var(--border);border-radius:12px}
+.gh-box h2{display:flex;align-items:center;gap:8px;margin:0;font-size:14px;font-weight:650;color:var(--dim)}
+.gh-box h2 .i{width:16px;height:16px}
+.gh-box p{margin:4px 0 12px;font-size:13px;color:var(--faint);line-height:1.5}
+.gh-links{display:flex;flex-wrap:wrap;gap:8px}
+.gh-links a{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--border);border-radius:8px;font-size:13px;color:var(--dim);text-decoration:none}
+.gh-links a:hover{color:var(--text);border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
+.gh-links .ext{width:11px;height:11px;opacity:.7}
 [hidden]{display:none!important}
 @media (max-width:640px){
   .panel{padding:20px 18px}
-  .row,.ways{grid-template-columns:minmax(0,1fr)}
+  .row{grid-template-columns:minmax(0,1fr)}
 }
 </style>
 </head>
@@ -167,14 +174,18 @@ textarea:focus,input:focus{outline:2px solid var(--accent);outline-offset:-1px}
     <p class="shot-alt" id="shotAlt" hidden><span data-t="shotAlt">Want to add a screenshot?</span> <a id="shotForm" target="_blank" rel="noopener" data-t="shotFormLink">Send it with pictures</a> <span data-t="shotFormNote">(asks you to sign in with Google)</span></p>
   </form>
 
-  <section class="others">
-    <h2 data-t="othersTitle">Other ways to reach us</h2>
-    <div class="ways">
-      <a class="way" id="wayMail" hidden><div class="ic"><svg class="i"><use href="#i-mail"/></svg></div><div><b data-t="mailTitle">Email</b><span id="mailAddr"></span></div></a>
-      <a class="way" id="wayBug" href="https://github.com/glyxapp/glyx/issues/new?template=bug.yml"><div class="ic"><svg class="i"><use href="#i-bug"/></svg></div><div><b data-t="ghBug">Report a bug on GitHub</b><span data-t="ghBugSub">Public, follow the fix</span></div></a>
-      <a class="way" href="https://github.com/glyxapp/glyx/issues/new?template=idea.yml"><div class="ic"><svg class="i"><use href="#i-idea"/></svg></div><div><b data-t="ghIdea">Suggest a feature</b><span data-t="ghIdeaSub">Others can vote with 👍</span></div></a>
-      <a class="way" id="wayDisc" href="https://github.com/glyxapp/glyx/discussions" hidden><div class="ic"><svg class="i"><use href="#i-chat"/></svg></div><div><b data-t="ghDisc">Ask or show your setup</b><span data-t="ghDiscSub">GitHub Discussions</span></div></a>
-      <a class="way" href="https://github.com/glyxapp/glyx/security/advisories/new"><div class="ic"><svg class="i"><use href="#i-shield"/></svg></div><div><b data-t="sec">Security problem</b><span data-t="secSub">Report it privately</span></div></a>
+  <section class="others" id="byMail" hidden>
+    <a class="way" id="wayMail"><div class="ic"><svg class="i"><use href="#i-mail"/></svg></div><div><b data-t="mailTitle">Prefer email?</b><span data-t="mailSub">For a longer story or anything private, a security problem included.</span><em id="mailAddr"></em></div></a>
+  </section>
+
+  <section class="gh-box" aria-labelledby="ghHead">
+    <h2 id="ghHead"><svg class="i"><use href="#github"/></svg><span data-t="ghTitle">Have a GitHub account?</span></h2>
+    <p data-t="ghNote">These open github.com and need an account there. Without one, the form above is all you need: every note gets read.</p>
+    <div class="gh-links">
+      <a id="wayBug" href="https://github.com/glyxapp/glyx/issues/new?template=bug.yml" target="_blank" rel="noopener"><span data-t="ghBug">Open a bug issue</span><svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+      <a href="https://github.com/glyxapp/glyx/issues/new?template=idea.yml" target="_blank" rel="noopener"><span data-t="ghIdea">Propose a feature (others can vote)</span><svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+      <a id="wayDisc" href="https://github.com/glyxapp/glyx/discussions" target="_blank" rel="noopener" hidden><span data-t="ghDisc">Discussions</span><svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+      <a href="https://github.com/glyxapp/glyx/security/advisories/new" target="_blank" rel="noopener"><span data-t="sec">Private security advisory</span><svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
     </div>
   </section>
 </main>
@@ -253,8 +264,8 @@ textarea:focus,input:focus{outline:2px solid var(--accent);outline-offset:-1px}
       badEmail: "Email này có vẻ chưa đúng. Bạn có thể để trống để gửi ẩn danh.",
       badVer: "Phiên bản có dạng 1.2.3. Để trống nếu bạn không rõ.",
       wait: "Bạn vừa gửi xong. Đợi một chút rồi gửi tiếp nhé.",
-      failed: "Không gửi được (có thể do mất mạng). Hãy thử lại, hoặc dùng một cách khác bên dưới.",
-      notReady: "Biểu mẫu chưa sẵn sàng. Hãy dùng một cách khác bên dưới.",
+      failed: "Không gửi được (có thể do mất mạng). Hãy thử lại, hoặc gửi qua email bên dưới.",
+      notReady: "Biểu mẫu chưa sẵn sàng. Hãy gửi qua email bên dưới.",
       tooMany: "Chỉ gửi được tối đa 3 ảnh.",
       tooBig: "Mỗi ảnh tối đa 5 MB.",
       notPicture: "Chỉ nhận ảnh PNG, JPG, WebP hoặc GIF.",
@@ -263,12 +274,13 @@ textarea:focus,input:focus{outline:2px solid var(--accent);outline-offset:-1px}
       shotAlt: "Muốn gửi kèm ảnh chụp màn hình?",
       shotFormLink: "Gửi qua biểu mẫu có ảnh",
       shotFormNote: "(cần đăng nhập Google)",
-      othersTitle: "Cách khác để liên hệ",
-      mailTitle: "Email",
-      ghBug: "Báo lỗi trên GitHub", ghBugSub: "Công khai, theo dõi được tiến độ sửa",
-      ghIdea: "Đề xuất tính năng", ghIdeaSub: "Mọi người bình chọn bằng 👍",
-      ghDisc: "Hỏi đáp, khoe dashboard", ghDiscSub: "GitHub Discussions",
-      sec: "Lỗ hổng bảo mật", secSub: "Báo riêng tư, không công khai",
+      mailTitle: "Thích gửi email hơn?", mailSub: "Cho câu chuyện dài hay điều riêng tư, kể cả lỗ hổng bảo mật.",
+      ghTitle: "Bạn có tài khoản GitHub?",
+      ghNote: "Các link này mở github.com và cần tài khoản ở đó. Không có cũng không sao: form ở trên là đủ, góp ý nào cũng được đọc.",
+      ghBug: "Mở issue báo lỗi",
+      ghIdea: "Đề xuất tính năng (mọi người bình chọn được)",
+      ghDisc: "Thảo luận",
+      sec: "Báo lỗ hổng bảo mật riêng tư",
     },
   };
   const EN = {};
@@ -284,8 +296,8 @@ textarea:focus,input:focus{outline:2px solid var(--accent);outline-offset:-1px}
     badEmail: "This email does not look right. Leave it empty to stay anonymous.",
     badVer: "A version looks like 1.2.3. Leave it empty if you are not sure.",
     wait: "You just sent one. Wait a moment before the next.",
-    failed: "Could not send it (are you offline?). Try again, or use one of the ways below.",
-    notReady: "The form is not ready yet. Please use one of the ways below.",
+    failed: "Could not send it (are you offline?). Try again, or write to us by email.",
+    notReady: "The form is not ready yet. Please write to us by email.",
     tooMany: "Up to 3 pictures, please.",
     tooBig: "Each picture can be up to 5 MB.",
     notPicture: "Only PNG, JPG, WebP or GIF pictures.",
@@ -352,7 +364,7 @@ textarea:focus,input:focus{outline:2px solid var(--accent);outline-offset:-1px}
   };
   ver.addEventListener("input", syncLinks);
   if (CONFIG.email) {
-    $("wayMail").hidden = false;
+    $("byMail").hidden = false;
     $("mailAddr").textContent = CONFIG.email;
   }
   if (CONFIG.discussions) $("wayDisc").hidden = false;
