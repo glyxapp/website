@@ -4,92 +4,644 @@
     {
       "id": "developer",
       "name": "Developer desk",
-      "description": "Hacker News, release notes of your tools, AI quota, service checks and a to-do list on one page.",
+      "description": "An instrument panel in three even bands: Claude and ChatGPT quota, the services you build on and the machine; a scratchpad, today's tasks, new releases and your links; a 50/10 timer beside the week. Hacker News and blogs wait on a second page.",
       "tags": [
+        "overview",
         "dev",
-        "ai"
+        "ai",
+        "focus"
       ],
       "file": "/catalog/templates/developer.yml",
       "pages": [
-        "Code"
+        "Work",
+        "Read"
       ],
       "widgets": [
-        "AI usage",
-        "Clock",
+        "Bookmarks",
+        "Calendar",
+        "ChatGPT usage",
+        "Claude usage",
         "Hacker News",
-        "Monitor",
+        "Notes",
         "RSS",
         "Releases",
+        "Service status",
         "System",
+        "Timer",
         "To-do"
       ],
-      "count": 8,
+      "count": 12,
       "link": "glyx://import?url=https://glyx.org/catalog/templates/developer.yml",
       "preview": "https://glyx.org/catalog/previews/template-developer.jpg"
     },
     {
-      "id": "news",
-      "name": "Morning news",
-      "description": "Vietnamese and world headlines next to the weather, this week and the dollar and gold rates.",
+      "id": "morning",
+      "name": "Buổi sáng",
+      "description": "The morning paper first: the right half is a front page of lead stories from five papers, on the light Grove skin. Your painted sky, the lunar date, today's list and gold stay small on the left. A second page has the world, business, stocks, bank rates and this day in history.",
       "tags": [
+        "specific",
+        "morning",
         "news",
         "vietnam"
       ],
-      "file": "/catalog/templates/news.yml",
+      "file": "/catalog/templates/morning.yml",
       "pages": [
-        "News"
+        "Sáng nay",
+        "Trong ngày"
       ],
       "widgets": [
+        "Bank exchange rates",
         "Calendar",
-        "Clock",
+        "Gold prices",
         "Markets",
+        "On this day",
         "RSS",
-        "Weather"
+        "To-do",
+        "Weather scene"
       ],
-      "count": 6,
-      "link": "glyx://import?url=https://glyx.org/catalog/templates/news.yml",
-      "preview": "https://glyx.org/catalog/previews/template-news.jpg"
+      "count": 10,
+      "link": "glyx://import?url=https://glyx.org/catalog/templates/morning.yml",
+      "preview": "https://glyx.org/catalog/previews/template-morning.jpg"
     },
     {
       "id": "markets",
       "name": "Market watch",
-      "description": "Indices with monthly charts, crypto, market news and the clocks of the big exchanges.",
+      "description": "Every number gets the same room: the four Vietnamese indices as one band of charts, then blue chips, market news, gold and bank rates. A second page has world indices and crypto as charts, then commodities, big tech, Europe and business news.",
       "tags": [
-        "finance"
+        "overview",
+        "finance",
+        "vietnam"
       ],
       "file": "/catalog/templates/markets.yml",
       "pages": [
-        "Markets"
+        "Việt Nam",
+        "Global"
       ],
       "widgets": [
-        "Calendar",
-        "Clock",
+        "Bank exchange rates",
+        "Gold prices",
         "Markets",
         "RSS"
       ],
-      "count": 5,
+      "count": 11,
       "link": "glyx://import?url=https://glyx.org/catalog/templates/markets.yml",
       "preview": "https://glyx.org/catalog/previews/template-markets.jpg"
     },
     {
+      "id": "study",
+      "name": "Study desk",
+      "description": "A study session in four even columns on the soft Mochi skin: a pomodoro over your study habits, your notes, your homework, today's word over a quiz. Nothing for passing the time, and no card louder than the others.",
+      "tags": [
+        "overview",
+        "focus",
+        "learning"
+      ],
+      "file": "/catalog/templates/study.yml",
+      "pages": [
+        "Study"
+      ],
+      "widgets": [
+        "Habits",
+        "Notes",
+        "Timer",
+        "To-do",
+        "Vocabulary"
+      ],
+      "count": 6,
+      "link": "glyx://import?url=https://glyx.org/catalog/templates/study.yml",
+      "preview": "https://glyx.org/catalog/previews/template-study.jpg"
+    },
+    {
+      "id": "homelab",
+      "name": "Home lab",
+      "description": "Eight cards of one size like a rack, on the green Phosphor terminal skin: uptime checks, CPU and network traces, the cloud you depend on; releases of the apps you self-host, certificates and domains running out, your LAN's admin pages and a runbook.",
+      "tags": [
+        "overview",
+        "dev",
+        "ops"
+      ],
+      "file": "/catalog/templates/homelab.yml",
+      "pages": [
+        "Ops"
+      ],
+      "widgets": [
+        "Bookmarks",
+        "Domains and certificates",
+        "Monitor",
+        "Network",
+        "Notes",
+        "Releases",
+        "Service status",
+        "System"
+      ],
+      "count": 8,
+      "link": "glyx://import?url=https://glyx.org/catalog/templates/homelab.yml",
+      "preview": "https://glyx.org/catalog/previews/template-homelab.jpg"
+    },
+    {
+      "id": "night",
+      "name": "Night chill",
+      "description": "The music first: a lo-fi stream on an old wooden set down the left half, on the Lo-fi Café skin. Your sky after dark, tonight's habits, tomorrow's list and a few lines of journal stay small beside it. No news, no prices.",
+      "tags": [
+        "specific",
+        "night",
+        "calm"
+      ],
+      "file": "/catalog/templates/night.yml",
+      "pages": [
+        "Night"
+      ],
+      "widgets": [
+        "Habits",
+        "Notes",
+        "TV",
+        "To-do",
+        "Weather scene"
+      ],
+      "count": 5,
+      "link": "glyx://import?url=https://glyx.org/catalog/templates/night.yml",
+      "preview": "https://glyx.org/catalog/previews/template-night.jpg"
+    },
+    {
       "id": "minimal",
       "name": "Minimal desk",
-      "description": "An analog clock, the weather and a to-do list pinned to the desktop. Nothing else.",
+      "description": "A photo of the day across the whole top half, and under it four quiet things with no cards or titles: a clock face, the weather, today's lunar date and your list. Nothing that scrolls.",
       "tags": [
-        "minimal"
+        "specific",
+        "minimal",
+        "calm"
       ],
       "file": "/catalog/templates/minimal.yml",
       "pages": [
         "Desk"
       ],
       "widgets": [
+        "Calendar",
         "Clock",
+        "Picture of the day",
         "To-do",
         "Weather"
       ],
-      "count": 3,
+      "count": 5,
       "link": "glyx://import?url=https://glyx.org/catalog/templates/minimal.yml",
       "preview": "https://glyx.org/catalog/previews/template-minimal.jpg"
+    },
+    {
+      "id": "ai",
+      "name": "AI desk",
+      "description": "Eight cards of one size on the Neon skin: Claude and ChatGPT quota left and when it resets, whether Claude, OpenAI and GitHub are up, how hard the machine is working; then AI news, Hacker News, new releases of your tools and your prompts.",
+      "tags": [
+        "overview",
+        "ai",
+        "dev"
+      ],
+      "file": "/catalog/templates/ai.yml",
+      "pages": [
+        "Agents"
+      ],
+      "widgets": [
+        "ChatGPT usage",
+        "Claude usage",
+        "Hacker News",
+        "Notes",
+        "RSS",
+        "Releases",
+        "Service status",
+        "System"
+      ],
+      "count": 8,
+      "link": "glyx://import?url=https://glyx.org/catalog/templates/ai.yml",
+      "preview": "https://glyx.org/catalog/previews/template-ai.jpg"
+    },
+    {
+      "id": "japanese",
+      "name": "Học tiếng Nhật",
+      "description": "The words first: today's word with its Hán Việt reading and Vietnamese meaning over the whole JLPT N5 level as a sheet, one tinted column on the Aurora skin. A timer, a quiz, your daily practice and the days to the next JLPT stay small on the right.",
+      "tags": [
+        "specific",
+        "learning",
+        "vietnam"
+      ],
+      "file": "/catalog/templates/japanese.yml",
+      "pages": [
+        "日本語"
+      ],
+      "widgets": [
+        "Countdown",
+        "Habits",
+        "Timer",
+        "Vocabulary"
+      ],
+      "count": 6,
+      "link": "glyx://import?url=https://glyx.org/catalog/templates/japanese.yml",
+      "preview": "https://glyx.org/catalog/previews/template-japanese.jpg"
+    },
+    {
+      "id": "wellbeing",
+      "name": "Sống khoẻ",
+      "description": "Eight cards of one size on the Ocean skin, for days at a desk: your habits with streaks, the air outside, the week's weather and a nudge to stand up after 50 minutes; then this week's list, a timer to breathe, the check-ups coming up and a calm photo of the day.",
+      "tags": [
+        "overview",
+        "health",
+        "calm"
+      ],
+      "file": "/catalog/templates/wellbeing.yml",
+      "pages": [
+        "Hôm nay"
+      ],
+      "widgets": [
+        "Air quality",
+        "Breaks",
+        "Countdown",
+        "Habits",
+        "Picture of the day",
+        "Timer",
+        "To-do",
+        "Weather"
+      ],
+      "count": 8,
+      "link": "glyx://import?url=https://glyx.org/catalog/templates/wellbeing.yml",
+      "preview": "https://glyx.org/catalog/previews/template-wellbeing.jpg"
+    },
+    {
+      "id": "space",
+      "name": "Mission control",
+      "description": "The view from orbit first: a starship viewscreen down the left half plays Earth live from the ISS, on the NASA skin. Mission time in three zones, NASA's picture of the day and this day in history stay quieter on the right.",
+      "tags": [
+        "specific",
+        "space",
+        "calm"
+      ],
+      "file": "/catalog/templates/space.yml",
+      "pages": [
+        "Mission"
+      ],
+      "widgets": [
+        "Clock",
+        "On this day",
+        "Picture of the day",
+        "TV"
+      ],
+      "count": 4,
+      "link": "glyx://import?url=https://glyx.org/catalog/templates/space.yml",
+      "preview": "https://glyx.org/catalog/previews/template-space.jpg"
+    },
+    {
+      "id": "tet",
+      "name": "Tết & gia đình",
+      "description": "The lunar year first: the month with its lunar dates and today's good hours, then Tết, rằm and the family's own days counted down, as one tinted column on the red and gold Tết skin. Gold, bank rates, the weather, the Tết shopping list and the tray stay smaller on the right.",
+      "tags": [
+        "specific",
+        "vietnam",
+        "family"
+      ],
+      "file": "/catalog/templates/tet.yml",
+      "pages": [
+        "Nhà mình"
+      ],
+      "widgets": [
+        "Bank exchange rates",
+        "Calendar",
+        "Countdown",
+        "Gold prices",
+        "Notes",
+        "To-do",
+        "Weather"
+      ],
+      "count": 7,
+      "link": "glyx://import?url=https://glyx.org/catalog/templates/tet.yml",
+      "preview": "https://glyx.org/catalog/previews/template-tet.jpg"
+    },
+    {
+      "id": "chinese",
+      "name": "Học tiếng Trung",
+      "description": "The characters first: the whole HSK 1 level as one tinted sheet down the left half, in simplified characters with pinyin, Hán Việt and Vietnamese meanings, on the Paper skin. Today's word, a quiz, your practice and a timer stay small on the right.",
+      "tags": [
+        "specific",
+        "learning",
+        "vietnam"
+      ],
+      "file": "/catalog/templates/chinese.yml",
+      "pages": [
+        "中文"
+      ],
+      "widgets": [
+        "Habits",
+        "Timer",
+        "Vocabulary"
+      ],
+      "count": 5,
+      "link": "glyx://import?url=https://glyx.org/catalog/templates/chinese.yml",
+      "preview": "https://glyx.org/catalog/previews/template-chinese.jpg"
+    },
+    {
+      "id": "battlestation",
+      "name": "Battle station",
+      "description": "The gaming PC as a HUD on the Mecha skin: CPU, memory and disks as live graphs, the network's speed, whether Discord and Reddit are up and the gaming news across the top; music and the games free to keep this week under them.",
+      "tags": [
+        "overview",
+        "gaming",
+        "pc"
+      ],
+      "file": "/catalog/templates/battlestation.yml",
+      "pages": [
+        "Rig"
+      ],
+      "widgets": [
+        "Free games",
+        "Network",
+        "RSS",
+        "Service status",
+        "System",
+        "TV"
+      ],
+      "count": 6,
+      "link": "glyx://import?url=https://glyx.org/catalog/templates/battlestation.yml",
+      "preview": "https://glyx.org/catalog/previews/template-battlestation.jpg"
+    },
+    {
+      "id": "crypto-desk",
+      "name": "Crypto",
+      "description": "The four biggest coins as one band of charts on the Liquid skin, then four cards of one size: your altcoins, news from CoinDesk and Cointelegraph, gold and the dollar, and why you hold what you hold. No API key, no exchange account.",
+      "tags": [
+        "overview",
+        "finance",
+        "crypto"
+      ],
+      "file": "/catalog/templates/crypto-desk.yml",
+      "pages": [
+        "Crypto"
+      ],
+      "widgets": [
+        "Markets",
+        "Notes",
+        "RSS"
+      ],
+      "count": 5,
+      "link": "glyx://import?url=https://glyx.org/catalog/templates/crypto-desk.yml",
+      "preview": "https://glyx.org/catalog/previews/template-crypto-desk.jpg"
+    },
+    {
+      "id": "lead",
+      "name": "Engineering lead",
+      "description": "Four columns of one width on the PROJECT skin: meetings with a Join button, pull requests waiting for your review with their checks, your Linear issues over one-on-one notes, service status over follow-ups. Needs a GitHub token, a Linear key and your calendar's iCal link.",
+      "tags": [
+        "overview",
+        "dev",
+        "work"
+      ],
+      "file": "/catalog/templates/lead.yml",
+      "pages": [
+        "Lead"
+      ],
+      "widgets": [
+        "Agenda",
+        "GitHub",
+        "Linear",
+        "Notes",
+        "Service status",
+        "To-do"
+      ],
+      "count": 6,
+      "link": "glyx://import?url=https://glyx.org/catalog/templates/lead.yml",
+      "preview": "https://glyx.org/catalog/previews/template-lead.jpg"
+    },
+    {
+      "id": "office",
+      "name": "Văn phòng",
+      "description": "Today's meetings first: the day's calendar down the left half with a Join button for Teams, Meet or Zoom, on the light Glyx skin. Jira issues, today's list, meeting minutes and your partners' time zones stay smaller on the right. Needs your Jira API token and your calendar's iCal link.",
+      "tags": [
+        "specific",
+        "work",
+        "vietnam"
+      ],
+      "file": "/catalog/templates/office.yml",
+      "pages": [
+        "Hôm nay"
+      ],
+      "widgets": [
+        "Agenda",
+        "Clock",
+        "Jira",
+        "Notes",
+        "To-do"
+      ],
+      "count": 5,
+      "link": "glyx://import?url=https://glyx.org/catalog/templates/office.yml",
+      "preview": "https://glyx.org/catalog/previews/template-office.jpg"
+    },
+    {
+      "id": "smarthome",
+      "name": "Nhà thông minh",
+      "description": "Your home in four columns on the Hextech skin: the sky over your city and the week's weather, Home Assistant's lights and switches (a tap turns them on or off), the sensors, the air outside and the network. Needs your Home Assistant address and token.",
+      "tags": [
+        "overview",
+        "home",
+        "vietnam"
+      ],
+      "file": "/catalog/templates/smarthome.yml",
+      "pages": [
+        "Nhà"
+      ],
+      "widgets": [
+        "Air quality",
+        "Home Assistant",
+        "Network",
+        "To-do",
+        "Weather",
+        "Weather scene"
+      ],
+      "count": 8,
+      "link": "glyx://import?url=https://glyx.org/catalog/templates/smarthome.yml",
+      "preview": "https://glyx.org/catalog/previews/template-smarthome.jpg"
+    },
+    {
+      "id": "workday",
+      "name": "Ngày làm việc",
+      "description": "An office day with no account to set up: how long until you go home, the weekend and payday across the top beside the weather, then today's tasks, a notepad and a nudge to stand up, with a focus timer, this month's spending and what is playing along the bottom.",
+      "tags": [
+        "work",
+        "vietnam",
+        "focus"
+      ],
+      "file": "/catalog/templates/workday.yml",
+      "pages": [
+        "Hôm nay"
+      ],
+      "widgets": [
+        "Breaks",
+        "Countdown",
+        "Notes",
+        "Now playing",
+        "Spending",
+        "Timer",
+        "To-do",
+        "Weather"
+      ],
+      "count": 8,
+      "link": "glyx://import?url=https://glyx.org/catalog/templates/workday.yml"
+    },
+    {
+      "id": "exam",
+      "name": "Ôn thi",
+      "description": "Counting down to one exam: the days left first, with a reminder a week before, the pomodoro and your study habits beside them, today's word under them, then the papers still to do, your notes, a word quiz and music.",
+      "tags": [
+        "study",
+        "focus",
+        "learning"
+      ],
+      "file": "/catalog/templates/exam.yml",
+      "pages": [
+        "Ôn thi"
+      ],
+      "widgets": [
+        "Countdown",
+        "Habits",
+        "Notes",
+        "Now playing",
+        "Timer",
+        "To-do",
+        "Vocabulary"
+      ],
+      "count": 8,
+      "link": "glyx://import?url=https://glyx.org/catalog/templates/exam.yml"
+    },
+    {
+      "id": "family",
+      "name": "Nhà mình",
+      "description": "The family computer, every day: mùng 1, rằm and the family's death anniversaries counted down by the lunar calendar and reminded days before, today's calendar page, gold and the week's weather, then this day in history, the air outside and a television.",
+      "tags": [
+        "vietnam",
+        "family"
+      ],
+      "file": "/catalog/templates/family.yml",
+      "pages": [
+        "Nhà mình"
+      ],
+      "widgets": [
+        "Air quality",
+        "Calendar",
+        "Countdown",
+        "Gold prices",
+        "On this day",
+        "TV",
+        "Weather"
+      ],
+      "count": 7,
+      "link": "glyx://import?url=https://glyx.org/catalog/templates/family.yml"
+    },
+    {
+      "id": "shop",
+      "name": "Shop online",
+      "description": "A small online shop: today's sales from your Google Sheet with their chart, the newest orders and the sale days ahead counted down, then whether your website is up, the orders to ship, notes on customers and the bank's rates.",
+      "tags": [
+        "business",
+        "vietnam"
+      ],
+      "file": "/catalog/templates/shop.yml",
+      "pages": [
+        "Cửa hàng"
+      ],
+      "widgets": [
+        "Bank exchange rates",
+        "Countdown",
+        "Data link",
+        "Monitor",
+        "Notes",
+        "To-do"
+      ],
+      "count": 7,
+      "link": "glyx://import?url=https://glyx.org/catalog/templates/shop.yml"
+    },
+    {
+      "id": "weekend",
+      "name": "Cuối tuần",
+      "description": "For the days off on the Lo-fi skin: the games free to keep on Epic, Steam and GOG beside the photo of the day, then lo-fi radio on a television, how long until the weekend and the next holiday, and your sky as it is now.",
+      "tags": [
+        "fun",
+        "gaming"
+      ],
+      "file": "/catalog/templates/weekend.yml",
+      "pages": [
+        "Cuối tuần"
+      ],
+      "widgets": [
+        "Countdown",
+        "Free games",
+        "Picture of the day",
+        "TV",
+        "Weather scene"
+      ],
+      "count": 5,
+      "link": "glyx://import?url=https://glyx.org/catalog/templates/weekend.yml"
+    },
+    {
+      "id": "football",
+      "name": "Fan bóng đá",
+      "description": "For the late nights on the Neon skin: your Premier League teams with the next kick-off in your time, a reminder before it and the last result, the national team, the time in London and Madrid, then the Champions League night with live scores and the football news.",
+      "tags": [
+        "sport",
+        "vietnam",
+        "fun"
+      ],
+      "file": "/catalog/templates/football.yml",
+      "pages": [
+        "Bóng đá"
+      ],
+      "widgets": [
+        "Clock",
+        "Football",
+        "RSS"
+      ],
+      "count": 5,
+      "link": "glyx://import?url=https://glyx.org/catalog/templates/football.yml"
+    },
+    {
+      "id": "wallet",
+      "name": "Ví tiền của tôi",
+      "description": "What you own in one look: stocks, gold and crypto with what you paid, the gain and today's change, amounts blurred until you point at them, beside VN-Index and the stocks you watch; then gold, the bank's rates and the market news.",
+      "tags": [
+        "finance",
+        "vietnam"
+      ],
+      "file": "/catalog/templates/wallet.yml",
+      "pages": [
+        "Tài sản"
+      ],
+      "widgets": [
+        "Bank exchange rates",
+        "Gold prices",
+        "Markets",
+        "Portfolio",
+        "RSS"
+      ],
+      "count": 5,
+      "link": "glyx://import?url=https://glyx.org/catalog/templates/wallet.yml"
+    },
+    {
+      "id": "devops",
+      "name": "On call",
+      "description": "For whoever keeps the services up, on the Phosphor skin: the Sentry issues seen most today, what the Claude and OpenAI APIs cost this month, when the certificates and domains run out; then your endpoints' uptime, the cloud services you depend on, your Claude Code quota and new releases.",
+      "tags": [
+        "dev",
+        "ai",
+        "ops"
+      ],
+      "file": "/catalog/templates/devops.yml",
+      "pages": [
+        "On call"
+      ],
+      "widgets": [
+        "API cost",
+        "Claude usage",
+        "Domains and certificates",
+        "Monitor",
+        "Releases",
+        "Sentry",
+        "Service status"
+      ],
+      "count": 7,
+      "link": "glyx://import?url=https://glyx.org/catalog/templates/devops.yml"
     }
   ],
   "widgets": [
@@ -267,6 +819,148 @@
       "builtin": false,
       "link": "glyx://add?url=https://glyx.org/catalog/widgets/pomodoro-deep-work.json",
       "preview": "https://glyx.org/catalog/previews/widget-pomodoro-deep-work.jpg"
+    },
+    {
+      "id": "ngay-gio",
+      "name": "Giỗ, rằm, mùng 1",
+      "description": "Mùng 1, rằm and the family's death anniversaries by the lunar calendar, counted down and reminded a day or three before.",
+      "tags": [
+        "time",
+        "vietnam",
+        "family"
+      ],
+      "file": "/catalog/widgets/ngay-gio.json",
+      "plugin": "glyx.countdown",
+      "pluginName": "Countdown",
+      "builtin": true,
+      "link": "glyx://add?url=https://glyx.org/catalog/widgets/ngay-gio.json"
+    },
+    {
+      "id": "gio-ve",
+      "name": "Giờ về",
+      "description": "How long until the end of the work day, the weekend and payday.",
+      "tags": [
+        "time",
+        "work"
+      ],
+      "file": "/catalog/widgets/gio-ve.json",
+      "plugin": "glyx.countdown",
+      "pluginName": "Countdown",
+      "builtin": true,
+      "link": "glyx://add?url=https://glyx.org/catalog/widgets/gio-ve.json"
+    },
+    {
+      "id": "free-games-pc",
+      "name": "Free PC games",
+      "description": "Games free to keep right now on Epic Games Store, Steam and GOG, with what they usually cost and when the offer ends.",
+      "tags": [
+        "fun",
+        "gaming"
+      ],
+      "file": "/catalog/widgets/free-games-pc.json",
+      "plugin": "glyx.free-games",
+      "pluginName": "Free games",
+      "builtin": true,
+      "link": "glyx://add?url=https://glyx.org/catalog/widgets/free-games-pc.json"
+    },
+    {
+      "id": "google-sheet",
+      "name": "Google Sheet number",
+      "description": "The last value of a column in a Google Sheet published as CSV, large, with a chart of the column. Paste the sheet's CSV link and the column's name.",
+      "tags": [
+        "data",
+        "business"
+      ],
+      "file": "/catalog/widgets/google-sheet.json",
+      "plugin": "glyx.datalink",
+      "pluginName": "Data link",
+      "builtin": true,
+      "link": "glyx://add?url=https://glyx.org/catalog/widgets/google-sheet.json"
+    },
+    {
+      "id": "ngoai-hang-anh",
+      "name": "Ngoại hạng Anh",
+      "description": "Manchester United, Arsenal and Liverpool: the next match in your time with a reminder, the last result, and the day's matches with live scores.",
+      "tags": [
+        "sport",
+        "fun"
+      ],
+      "file": "/catalog/widgets/ngoai-hang-anh.json",
+      "plugin": "glyx.football",
+      "pluginName": "Football",
+      "builtin": true,
+      "link": "glyx://add?url=https://glyx.org/catalog/widgets/ngoai-hang-anh.json"
+    },
+    {
+      "id": "doi-tuyen-viet-nam",
+      "name": "Đội tuyển Việt Nam",
+      "description": "The national team's next match and last result in the AFF Cup, the Asian qualifiers and friendlies, reminded half an hour before.",
+      "tags": [
+        "sport",
+        "vietnam"
+      ],
+      "file": "/catalog/widgets/doi-tuyen-viet-nam.json",
+      "plugin": "glyx.football",
+      "pluginName": "Football",
+      "builtin": true,
+      "link": "glyx://add?url=https://glyx.org/catalog/widgets/doi-tuyen-viet-nam.json"
+    },
+    {
+      "id": "danh-muc",
+      "name": "Danh mục đầu tư",
+      "description": "Your stocks, gold and crypto with what you paid, the gain, today's change and each one's share, amounts blurred until you point at them.",
+      "tags": [
+        "finance",
+        "vietnam"
+      ],
+      "file": "/catalog/widgets/danh-muc.json",
+      "plugin": "cleon.portfolio",
+      "pluginName": "Portfolio",
+      "builtin": false,
+      "link": "glyx://add?url=https://glyx.org/catalog/widgets/danh-muc.json"
+    },
+    {
+      "id": "chi-tieu",
+      "name": "Chi tiêu",
+      "description": "Type what you spend as you say it (35k phở, 1,2tr tiền điện): this month against a budget, today, by category and the latest entries, kept on your computer.",
+      "tags": [
+        "productivity",
+        "vietnam",
+        "money"
+      ],
+      "file": "/catalog/widgets/chi-tieu.json",
+      "plugin": "glyx.spending",
+      "pluginName": "Spending",
+      "builtin": true,
+      "link": "glyx://add?url=https://glyx.org/catalog/widgets/chi-tieu.json"
+    },
+    {
+      "id": "ssl-domains",
+      "name": "SSL & domains",
+      "description": "When the certificates of your sites and the domains themselves run out, with a reminder weeks before. No key.",
+      "tags": [
+        "dev",
+        "ops"
+      ],
+      "file": "/catalog/widgets/ssl-domains.json",
+      "plugin": "glyx.certs",
+      "pluginName": "Domains and certificates",
+      "builtin": true,
+      "link": "glyx://add?url=https://glyx.org/catalog/widgets/ssl-domains.json"
+    },
+    {
+      "id": "api-cost",
+      "name": "API cost",
+      "description": "What the Claude and OpenAI APIs cost your organization this month, against a budget, by day and by model.",
+      "tags": [
+        "dev",
+        "ai"
+      ],
+      "file": "/catalog/widgets/api-cost.json",
+      "plugin": "glyx.ai-cost",
+      "pluginName": "API cost",
+      "builtin": true,
+      "link": "glyx://add?url=https://glyx.org/catalog/widgets/api-cost.json"
     }
   ],
   "sources": [
@@ -280,12 +974,151 @@
       "version": "1.0.0",
       "description": "A focus timer: work, short breaks and a long break every few rounds",
       "permissions": [],
+      "kinds": [
+        "widget"
+      ],
       "file": "/catalog/sources/cleon.pomodoro.zip",
       "size": 2347,
       "sha256": "e448bb48ce507dc1e9c67720f966ee58f13dbafa29cd0db8292dbdc7db8892d0",
       "code": "https://github.com/glyxapp/website/tree/main/sources/cleon.pomodoro",
       "link": "glyx://install?url=https://glyx.org/catalog/sources/cleon.pomodoro.zip",
       "preview": "https://glyx.org/catalog/previews/source-cleon.pomodoro.jpg"
+    },
+    {
+      "id": "cleon.uptime",
+      "author": "Cleon",
+      "tags": [
+        "monitoring"
+      ],
+      "name": "Uptime alert",
+      "version": "0.1.0",
+      "description": "Checks a web address every few minutes in the background, shows Up or Down in a pill or the tray icon, and notifies you when it goes down or comes back",
+      "permissions": [
+        "Connect to the addresses you enter in its settings",
+        "Show notifications",
+        "Show text in the tray icon and pills"
+      ],
+      "kinds": [
+        "plugin"
+      ],
+      "file": "/catalog/sources/cleon.uptime.zip",
+      "size": 1668,
+      "sha256": "05e5c1edbdb4983c537dbde01b70b74fb8ae3adf167555989dd6ff6a5fb8c312",
+      "code": "https://github.com/glyxapp/website/tree/main/sources/cleon.uptime",
+      "link": "glyx://install?url=https://glyx.org/catalog/sources/cleon.uptime.zip"
+    },
+    {
+      "id": "cleon.beagle",
+      "author": "Cleon",
+      "tags": [
+        "pet"
+      ],
+      "name": "Beagle",
+      "version": "0.2.0",
+      "description": "A puppy that lives on your dashboard: pet it, lift it, throw it a ball, or let it play on its own and nap",
+      "permissions": [],
+      "kinds": [
+        "companion"
+      ],
+      "file": "/catalog/sources/cleon.beagle.zip",
+      "size": 7002520,
+      "sha256": "f056e05a6457c1b31585adaccdbea228d72c0940e11ce43bb7e4df30eeeb6e72",
+      "code": "https://github.com/glyxapp/website/tree/main/sources/cleon.beagle",
+      "link": "glyx://install?url=https://glyx.org/catalog/sources/cleon.beagle.zip"
+    },
+    {
+      "id": "cleon.dusk",
+      "author": "Cleon",
+      "tags": [
+        "dark"
+      ],
+      "name": "Dusk",
+      "version": "0.1.0",
+      "description": "A skin of the hour after sunset: violet cards, an orange accent and a sky of faint stars",
+      "permissions": [],
+      "kinds": [
+        "theme"
+      ],
+      "file": "/catalog/sources/cleon.dusk.zip",
+      "size": 1521,
+      "sha256": "71fbbb0e518836ee84d9f56b156538d6237f26c93b22ec53cc260f2a9686d347",
+      "code": "https://github.com/glyxapp/website/tree/main/sources/cleon.dusk",
+      "link": "glyx://install?url=https://glyx.org/catalog/sources/cleon.dusk.zip"
+    },
+    {
+      "id": "cleon.gplx",
+      "author": "Cleon",
+      "tags": [
+        "learning",
+        "vietnam"
+      ],
+      "name": "Driving theory",
+      "version": "0.3.0",
+      "description": "Study for Vietnam's driving license theory test (GPLX) with the official 600-question set of the Traffic Police Department, in use since June 2025: by chapter, the 60 critical questions (điểm liệt), the ones you got wrong, the ones you marked. Mock tests are made as the real one is for your license (A1, A, B1, B, C1, C, D, E), timed, passed or failed as it would be, then gone through answer by answer. A card asks one question at a time. Keywords: Ôn thi lý thuyết lái xe. 600 câu. Thi thử. Câu điểm liệt.",
+      "permissions": [
+        "Keep its own data on this PC",
+        "Show text in the tray icon and pills"
+      ],
+      "kinds": [
+        "widget",
+        "app"
+      ],
+      "file": "/catalog/sources/cleon.gplx.zip",
+      "size": 2681586,
+      "sha256": "c68b44ce495975612d1a836f19798d09d08242df74b7ef1f325cb22034bbcac9",
+      "code": "https://github.com/glyxapp/website/tree/main/sources/cleon.gplx",
+      "link": "glyx://install?url=https://glyx.org/catalog/sources/cleon.gplx.zip"
+    },
+    {
+      "id": "cleon.vocab",
+      "author": "Cleon",
+      "tags": [
+        "learning",
+        "study"
+      ],
+      "name": "Vocabulary",
+      "version": "0.12.0",
+      "description": "Words to learn by level in English (CEFR), Chinese (HSK) or Japanese (JLPT): how to say it, the meaning in your language and an example, and study sessions with spaced review and varied exercises: pick, listen, build, fill the gap; a daily goal, quests, streaks and badges; games: speed round and match pairs; Listen, words, meanings and examples read aloud hands-free; a word map of the level; difficult words; a quick quiz card. Keywords: vocab, flashcards, word of the day, quiz.",
+      "permissions": [
+        "Keep its own data on this PC",
+        "Show text in the tray icon and pills"
+      ],
+      "kinds": [
+        "widget",
+        "app"
+      ],
+      "file": "/catalog/sources/cleon.vocab.zip",
+      "size": 332308,
+      "sha256": "2866e13253d8521664e5ef86e48f82751a1da3fefac19cc285484aab90e93757",
+      "code": "https://github.com/glyxapp/website/tree/main/sources/cleon.vocab",
+      "link": "glyx://install?url=https://glyx.org/catalog/sources/cleon.vocab.zip"
+    },
+    {
+      "id": "cleon.portfolio",
+      "author": "Cleon",
+      "tags": [
+        "finance",
+        "vietnam"
+      ],
+      "name": "Portfolio",
+      "version": "0.5.0",
+      "description": "What you hold, worth now: Vietnamese stocks (DNSE), stocks, funds and crypto from Yahoo Finance, gold by the tael (vang.today), and anything else at a price you type in. A table of buys, sales, dividends and fees, to see and edit in the app or in Settings › Data as CSV, makes each position at its average cost, with the gain realized and not yet, today's change and each one's share. Open it for the value over time against the VN-Index and gold, each day's rise and fall and a daily report; alerts on a price or a day's drop. Type dt: buy 100 FPT 95k in the command palette to add a transaction. Kept on this computer; amounts can stay blurred until you point at them",
+      "permissions": [
+        "Connect to query1.finance.yahoo.com, services.entrade.com.vn, www.vang.today",
+        "Keep its own data on this PC",
+        "Show notifications",
+        "Show text in the tray icon and pills"
+      ],
+      "kinds": [
+        "widget",
+        "app",
+        "plugin"
+      ],
+      "file": "/catalog/sources/cleon.portfolio.zip",
+      "size": 54943,
+      "sha256": "64ddcc7d998095ca061cea4b7345c8cd4de73e0fb068665e3d1607104234971d",
+      "code": "https://github.com/glyxapp/website/tree/main/sources/cleon.portfolio",
+      "link": "glyx://install?url=https://glyx.org/catalog/sources/cleon.portfolio.zip"
     }
   ]
 }

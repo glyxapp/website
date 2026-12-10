@@ -44,6 +44,9 @@ BUILTIN = {
     "glyx.picture-of-the-day": "Picture of the day", "glyx.bank-rates": "Bank exchange rates",
     "glyx.on-this-day": "On this day", "glyx.breaks": "Breaks",
     "glyx.agenda": "Agenda", "glyx.linear": "Linear", "glyx.jira": "Jira", "glyx.home-assistant": "Home Assistant",
+    "glyx.countdown": "Countdown", "glyx.free-games": "Free games", "glyx.datalink": "Data link",
+    "glyx.football": "Football", "glyx.spending": "Spending",
+    "glyx.certs": "Domains and certificates", "glyx.sentry": "Sentry", "glyx.ai-cost": "API cost",
 }
 # Templates use the page grid (docs/settings.md §3.6 in the Glyx repo): what one screen holds.
 GRID_COLS, SCREEN_ROWS = 24, 16
@@ -112,6 +115,36 @@ def permissions(p: dict) -> list:
     return out
 
 
+def kinds(m: dict) -> list:
+    """What a package brings, as Glyx works it out (plugins.rs compute_kinds), so the gallery puts
+    it in the right tab: Widgets, Mini apps, Companions, Plugins, Themes. No `contributes`: a widget."""
+    c = m.get("contributes")
+    if c is None:
+        return ["widget"]
+    apps = c.get("apps", [])
+    out = []
+    if c.get("widgets") or any(isinstance(a, dict) and isinstance(a.get("widget"), dict) for a in apps):
+        out.append("widget")
+    if apps:
+        out.append("app")
+    if c.get("companions"):
+        out.append("companion")
+    if any(c.get(k) for k in ("commands", "accounts", "services", "events")):
+        out.append("plugin")
+    if c.get("themes"):
+        out.append("theme")
+    return out
+
+
+def entries(m: dict) -> list:
+    """The pages a package runs: its widget's `entry`, then each app's screen, companion and service."""
+    out = [m.get("entry", "index.html")] if "widget" in kinds(m) else []
+    c = m.get("contributes") or {}
+    out += [a.get("screen", {}).get("entry") for a in c.get("apps", [])]
+    out += [x.get("entry") for x in c.get("companions", []) + c.get("services", [])]
+    return [e for e in out if e]
+
+
 def sign(path: Path):
     """Signs `path` into `<path>.sig` with the Glyx release key, or says why it cannot."""
     key_path = os.environ.get("TAURI_SIGNING_PRIVATE_KEY_PATH")
@@ -135,15 +168,16 @@ def main():
         m = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
         if m["id"] != meta["id"] or m["id"].startswith("glyx."):
             fail(f"sources/{meta['id']}: bad manifest id {m['id']}")
-        if not (folder / m.get("entry", "index.html")).is_file():
-            fail(f"sources/{meta['id']}: entry file missing")
+        for entry in entries(m):
+            if not (folder / entry).is_file():
+                fail(f"sources/{meta['id']}: entry file {entry} missing")
         data = pack(folder)
         path = f"catalog/sources/{m['id']}.zip"
         files[path] = data
         names[m["id"]] = m["name"]
         out["sources"].append({
             **meta, "name": m["name"], "version": m["version"], "description": m.get("description", ""),
-            "permissions": permissions(m.get("permissions", {})), "file": f"/{path}", "size": len(data),
+            "permissions": permissions(m.get("permissions", {})), "kinds": kinds(m), "file": f"/{path}", "size": len(data),
             # What Glyx compares the package it downloads with, and the gallery adds to its link.
             "sha256": hashlib.sha256(data).hexdigest(),
             "code": f"{REPO}/sources/{m['id']}",

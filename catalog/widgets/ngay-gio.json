@@ -1,0 +1,34 @@
+{
+  "plugin": "glyx.countdown",
+  "title": "Giỗ, rằm, mùng 1",
+  "config": {
+    "upcoming": 5,
+    "events": [
+      {
+        "date": "L *-01",
+        "label": "Mùng 1",
+        "remind": 1
+      },
+      {
+        "date": "L *-15",
+        "label": "Rằm",
+        "remind": 1
+      },
+      {
+        "date": "L 07-15",
+        "label": "Rằm tháng Bảy",
+        "remind": 3
+      },
+      {
+        "date": "L 12-23",
+        "label": "Ông Công ông Táo",
+        "remind": 3
+      },
+      {
+        "date": "L 09-12",
+        "label": "Giỗ ông nội (đổi ngày)",
+        "remind": 3
+      }
+    ]
+  }
+}

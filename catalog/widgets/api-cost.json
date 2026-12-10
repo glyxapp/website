@@ -1,0 +1,7 @@
+{
+  "plugin": "glyx.ai-cost",
+  "title": "API cost",
+  "config": {
+    "budget": 200
+  }
+}

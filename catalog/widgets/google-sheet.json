@@ -1,0 +1,10 @@
+{
+  "plugin": "glyx.datalink",
+  "title": "Doanh thu",
+  "config": {
+    "value": "Doanh thu",
+    "label": "Doanh thu",
+    "unit": "₫",
+    "decimals": 0
+  }
+}

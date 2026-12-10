@@ -1,0 +1,73 @@
+# Glyx template "Ôn thi" from glyx.org/templates
+# Counting down to one exam, on the Mochi skin. The days left are the first thing you see, with a
+# reminder a week before; beside them the pomodoro and the habits that get you there, under them
+# today's word. Then the papers still to do, your formulas and notes, a quiz on the words you have
+# seen, and music for the hours in between. Put your exam's date in Countdown's settings and
+# your level in Vocabulary's (IELTS: English B1–C1).
+theme: { skin: mochi, preset: system }
+label:
+  tray: glyx.countdown
+  pills: [glyx.countdown, glyx.timer]
+pages:
+  - name: Ôn thi
+    mode: fit
+    widgets:
+      - plugin: glyx.countdown
+        title: Ngày thi
+        x: 0
+        y: 0
+        cols: 12
+        rows: 4
+        style: { background: tinted }
+        config:
+          upcoming: 0
+          events:
+            - { date: "2027-06-01", label: Ngày thi (đổi ngày), remind: 7 }
+      - plugin: glyx.timer
+        variant: pomodoro
+        x: 12
+        y: 0
+        cols: 6
+        rows: 8
+        config: { focus: 50, shortBreak: 10, longBreak: 20, dailyGoal: 6 }
+      - plugin: glyx.habits
+        title: Mỗi ngày
+        x: 18
+        y: 0
+        cols: 6
+        rows: 8
+        config: { list: exam }
+      - plugin: cleon.vocab
+        variant: card
+        x: 0
+        y: 4
+        cols: 12
+        rows: 4
+        config: { language: en, cefr: b1 }
+      - plugin: glyx.todo
+        title: Đề cần làm
+        x: 0
+        y: 8
+        cols: 6
+        rows: 8
+        config: { list: exam }
+      - plugin: glyx.notes
+        title: Công thức, ghi chú
+        x: 6
+        y: 8
+        cols: 6
+        rows: 8
+        config: { name: exam }
+      - plugin: cleon.vocab
+        title: Quiz
+        variant: quiz
+        x: 12
+        y: 8
+        cols: 6
+        rows: 8
+        config: { language: en, cefr: b1 }
+      - plugin: glyx.media
+        x: 18
+        y: 8
+        cols: 6
+        rows: 8

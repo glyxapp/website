@@ -1,0 +1,7 @@
+{
+  "plugin": "glyx.spending",
+  "title": "Chi tiêu",
+  "config": {
+    "budget": 6000000
+  }
+}

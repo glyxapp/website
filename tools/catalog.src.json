@@ -3,134 +3,511 @@
     {
       "id": "developer",
       "name": "Developer desk",
-      "description": "An instrument panel: Claude and ChatGPT quota, the status of the services you build on and the machine across the top; a scratchpad, today's tasks, new releases and a 50/10 timer under them. Hacker News, blogs and your links wait on a second page.",
-      "tags": ["dev", "ai", "focus"]
+      "description": "An instrument panel in three even bands: Claude and ChatGPT quota, the services you build on and the machine; a scratchpad, today's tasks, new releases and your links; a 50/10 timer beside the week. Hacker News and blogs wait on a second page.",
+      "tags": [
+        "overview",
+        "dev",
+        "ai",
+        "focus"
+      ]
     },
     {
       "id": "morning",
       "name": "Buổi sáng",
-      "description": "A magazine spread for the first coffee: your sky painted as it is now, the lunar date and today's list on the left, a column of lead stories from five papers on the right. A second page has the world, business, gold, Vietcombank rates and this day in history.",
-      "tags": ["morning", "news", "vietnam"]
+      "description": "The morning paper first: the right half is a front page of lead stories from five papers, on the light Grove skin. Your painted sky, the lunar date, today's list and gold stay small on the left. A second page has the world, business, stocks, bank rates and this day in history.",
+      "tags": [
+        "specific",
+        "morning",
+        "news",
+        "vietnam"
+      ]
     },
     {
       "id": "markets",
       "name": "Market watch",
-      "description": "The four Vietnamese indices as one band of charts, with blue chips, market news and gold under it. A second page has world indices and crypto as charts, then commodities, big tech and business news.",
-      "tags": ["finance", "vietnam"]
+      "description": "Every number gets the same room: the four Vietnamese indices as one band of charts, then blue chips, market news, gold and bank rates. A second page has world indices and crypto as charts, then commodities, big tech, Europe and business news.",
+      "tags": [
+        "overview",
+        "finance",
+        "vietnam"
+      ]
     },
     {
       "id": "study",
       "name": "Study desk",
-      "description": "Only what helps you learn: a big word card, a pomodoro and your study habits with their streaks, then notes, homework and a quiz on the words you have seen, in the soft Mochi skin.",
-      "tags": ["focus", "learning"]
+      "description": "A study session in four even columns on the soft Mochi skin: a pomodoro over your study habits, your notes, your homework, today's word over a quiz. Nothing for passing the time, and no card louder than the others.",
+      "tags": [
+        "overview",
+        "focus",
+        "learning"
+      ]
     },
     {
       "id": "homelab",
       "name": "Home lab",
-      "description": "Uptime checks beside CPU and network traces, then releases of the apps you self-host, the status of the cloud you depend on and a runbook, on the green Phosphor terminal skin.",
-      "tags": ["dev", "ops"]
+      "description": "Eight cards of one size like a rack, on the green Phosphor terminal skin: uptime checks, CPU and network traces, the cloud you depend on; releases of the apps you self-host, certificates and domains running out, your LAN's admin pages and a runbook.",
+      "tags": [
+        "overview",
+        "dev",
+        "ops"
+      ]
     },
     {
       "id": "night",
       "name": "Night chill",
-      "description": "Your sky after dark, painted, and a lo-fi stream on an old wooden TV; tonight's habits, tomorrow's list and a tall journal. No news, no prices.",
-      "tags": ["night", "calm"]
+      "description": "The music first: a lo-fi stream on an old wooden set down the left half, on the Lo-fi Café skin. Your sky after dark, tonight's habits, tomorrow's list and a few lines of journal stay small beside it. No news, no prices.",
+      "tags": [
+        "specific",
+        "night",
+        "calm"
+      ]
     },
     {
       "id": "minimal",
       "name": "Minimal desk",
-      "description": "A photo of the day, a clock face and the weather; your list and the lunar month under them. No titles, nothing that scrolls.",
-      "tags": ["minimal", "calm"]
+      "description": "A photo of the day across the whole top half, and under it four quiet things with no cards or titles: a clock face, the weather, today's lunar date and your list. Nothing that scrolls.",
+      "tags": [
+        "specific",
+        "minimal",
+        "calm"
+      ]
     },
     {
       "id": "ai",
       "name": "AI desk",
-      "description": "Four tall gauges on the Neon skin: Claude and ChatGPT quota left and when it resets, whether Claude, OpenAI and GitHub are up, and how hard the machine is working. AI news, new releases of your tools and your prompts under them.",
-      "tags": ["ai", "dev"]
+      "description": "Eight cards of one size on the Neon skin: Claude and ChatGPT quota left and when it resets, whether Claude, OpenAI and GitHub are up, how hard the machine is working; then AI news, Hacker News, new releases of your tools and your prompts.",
+      "tags": [
+        "overview",
+        "ai",
+        "dev"
+      ]
     },
     {
       "id": "japanese",
       "name": "Học tiếng Nhật",
-      "description": "JLPT N5 words with their Hán Việt reading and Vietnamese meaning: a big word card, a quiz and a timer, and the whole level as a band of tiles under them. On the Aurora skin.",
-      "tags": ["learning", "vietnam"]
+      "description": "The words first: today's word with its Hán Việt reading and Vietnamese meaning over the whole JLPT N5 level as a sheet, one tinted column on the Aurora skin. A timer, a quiz, your daily practice and the days to the next JLPT stay small on the right.",
+      "tags": [
+        "specific",
+        "learning",
+        "vietnam"
+      ]
     },
     {
       "id": "wellbeing",
       "name": "Sống khoẻ",
-      "description": "For days at a desk: your habits with streaks and a heatmap, the air quality outside and the week's weather, a nudge to stand up after 50 minutes, this week's list and a calm photo of the day. On the Ocean skin.",
-      "tags": ["health", "calm"]
+      "description": "Eight cards of one size on the Ocean skin, for days at a desk: your habits with streaks, the air outside, the week's weather and a nudge to stand up after 50 minutes; then this week's list, a timer to breathe, the check-ups coming up and a calm photo of the day.",
+      "tags": [
+        "overview",
+        "health",
+        "calm"
+      ]
     },
     {
       "id": "space",
       "name": "Mission control",
-      "description": "A window on space on the NASA skin: a live view of Earth from orbit on a starship viewscreen, NASA's picture of the day, this day in history, mission time in three zones and the month.",
-      "tags": ["space", "calm"]
+      "description": "The view from orbit first: a starship viewscreen down the left half plays Earth live from the ISS, on the NASA skin. Mission time in three zones, NASA's picture of the day and this day in history stay quieter on the right.",
+      "tags": [
+        "specific",
+        "space",
+        "calm"
+      ]
     },
     {
       "id": "tet",
       "name": "Tết & gia đình",
-      "description": "The family's year by the lunar calendar on the red and gold Tết skin: the month and today's page with the family's own days counted down, this day in history, gold and bank rates, then the Tết shopping list, the tray, and the week's weather.",
-      "tags": ["vietnam", "family"]
+      "description": "The lunar year first: the month with its lunar dates and today's good hours, then Tết, rằm and the family's own days counted down, as one tinted column on the red and gold Tết skin. Gold, bank rates, the weather, the Tết shopping list and the tray stay smaller on the right.",
+      "tags": [
+        "specific",
+        "vietnam",
+        "family"
+      ]
     },
     {
       "id": "chinese",
       "name": "Học tiếng Trung",
-      "description": "HSK 1 in simplified characters with pinyin, Hán Việt and Vietnamese meanings on the Paper skin: the whole level as a sheet down the left, a big word card, a quiz and your daily practice on the right.",
-      "tags": ["learning", "vietnam"]
+      "description": "The characters first: the whole HSK 1 level as one tinted sheet down the left half, in simplified characters with pinyin, Hán Việt and Vietnamese meanings, on the Paper skin. Today's word, a quiz, your practice and a timer stay small on the right.",
+      "tags": [
+        "specific",
+        "learning",
+        "vietnam"
+      ]
     },
     {
       "id": "battlestation",
       "name": "Battle station",
-      "description": "For the gaming PC on the Mecha skin: CPU, memory and disks as live graphs beside a music screen, the network's speed, whether Discord and Reddit are up, gaming news and the time.",
-      "tags": ["gaming", "pc"]
+      "description": "The gaming PC as a HUD on the Mecha skin: CPU, memory and disks as live graphs, the network's speed, whether Discord and Reddit are up and the gaming news across the top; music and the games free to keep this week under them.",
+      "tags": [
+        "overview",
+        "gaming",
+        "pc"
+      ]
     },
     {
       "id": "crypto-desk",
       "name": "Crypto",
-      "description": "The four biggest coins as one band of charts on the Liquid skin, then your altcoins, news from CoinDesk and Cointelegraph, and gold, the dollar and stocks beside them. No API key, no exchange account.",
-      "tags": ["finance", "crypto"]
+      "description": "The four biggest coins as one band of charts on the Liquid skin, then four cards of one size: your altcoins, news from CoinDesk and Cointelegraph, gold and the dollar, and why you hold what you hold. No API key, no exchange account.",
+      "tags": [
+        "overview",
+        "finance",
+        "crypto"
+      ]
     },
     {
       "id": "lead",
       "name": "Engineering lead",
-      "description": "For a day of reviews and meetings on the PROJECT skin: meetings down the left with a Join button, pull requests waiting for your review with their checks, your Linear issues, then one-on-one notes, service status and follow-ups. Needs a GitHub token, a Linear key and your calendar's iCal link.",
-      "tags": ["dev", "work"]
+      "description": "Four columns of one width on the PROJECT skin: meetings with a Join button, pull requests waiting for your review with their checks, your Linear issues over one-on-one notes, service status over follow-ups. Needs a GitHub token, a Linear key and your calendar's iCal link.",
+      "tags": [
+        "overview",
+        "dev",
+        "work"
+      ]
     },
     {
       "id": "office",
       "name": "Văn phòng",
-      "description": "A working day on the light Glyx skin: the day's meetings with a Join button for Teams, Meet or Zoom, your Jira issues by status, the time where your partners are, meeting minutes and today's list. Needs your Jira API token and your calendar's iCal link.",
-      "tags": ["work", "vietnam"]
+      "description": "Today's meetings first: the day's calendar down the left half with a Join button for Teams, Meet or Zoom, on the light Glyx skin. Jira issues, today's list, meeting minutes and your partners' time zones stay smaller on the right. Needs your Jira API token and your calendar's iCal link.",
+      "tags": [
+        "specific",
+        "work",
+        "vietnam"
+      ]
     },
     {
       "id": "smarthome",
       "name": "Nhà thông minh",
-      "description": "Your home from the desk on the Hextech skin: the sky over your city beside Home Assistant's lights and switches (a tap turns them on or off), the sensors, the air outside, the network and the week's weather. Needs your Home Assistant address and token.",
-      "tags": ["home", "vietnam"]
+      "description": "Your home in four columns on the Hextech skin: the sky over your city and the week's weather, Home Assistant's lights and switches (a tap turns them on or off), the sensors, the air outside and the network. Needs your Home Assistant address and token.",
+      "tags": [
+        "overview",
+        "home",
+        "vietnam"
+      ]
+    },
+    {
+      "id": "workday",
+      "name": "Ngày làm việc",
+      "description": "An office day with no account to set up: how long until you go home, the weekend and payday across the top beside the weather, then today's tasks, a notepad and a nudge to stand up, with a focus timer, this month's spending and what is playing along the bottom.",
+      "tags": [
+        "work",
+        "vietnam",
+        "focus"
+      ]
+    },
+    {
+      "id": "exam",
+      "name": "Ôn thi",
+      "description": "Counting down to one exam: the days left first, with a reminder a week before, the pomodoro and your study habits beside them, today's word under them, then the papers still to do, your notes, a word quiz and music.",
+      "tags": [
+        "study",
+        "focus",
+        "learning"
+      ]
+    },
+    {
+      "id": "family",
+      "name": "Nhà mình",
+      "description": "The family computer, every day: mùng 1, rằm and the family's death anniversaries counted down by the lunar calendar and reminded days before, today's calendar page, gold and the week's weather, then this day in history, the air outside and a television.",
+      "tags": [
+        "vietnam",
+        "family"
+      ]
+    },
+    {
+      "id": "shop",
+      "name": "Shop online",
+      "description": "A small online shop: today's sales from your Google Sheet with their chart, the newest orders and the sale days ahead counted down, then whether your website is up, the orders to ship, notes on customers and the bank's rates.",
+      "tags": [
+        "business",
+        "vietnam"
+      ]
+    },
+    {
+      "id": "weekend",
+      "name": "Cuối tuần",
+      "description": "For the days off on the Lo-fi skin: the games free to keep on Epic, Steam and GOG beside the photo of the day, then lo-fi radio on a television, how long until the weekend and the next holiday, and your sky as it is now.",
+      "tags": [
+        "fun",
+        "gaming"
+      ]
+    },
+    {
+      "id": "football",
+      "name": "Fan bóng đá",
+      "description": "For the late nights on the Neon skin: your Premier League teams with the next kick-off in your time, a reminder before it and the last result, the national team, the time in London and Madrid, then the Champions League night with live scores and the football news.",
+      "tags": [
+        "sport",
+        "vietnam",
+        "fun"
+      ]
+    },
+    {
+      "id": "wallet",
+      "name": "Ví tiền của tôi",
+      "description": "What you own in one look: stocks, gold and crypto with what you paid, the gain and today's change, amounts blurred until you point at them, beside VN-Index and the stocks you watch; then gold, the bank's rates and the market news.",
+      "tags": [
+        "finance",
+        "vietnam"
+      ]
+    },
+    {
+      "id": "devops",
+      "name": "On call",
+      "description": "For whoever keeps the services up, on the Phosphor skin: the Sentry issues seen most today, what the Claude and OpenAI APIs cost this month, when the certificates and domains run out; then your endpoints' uptime, the cloud services you depend on, your Claude Code quota and new releases.",
+      "tags": [
+        "dev",
+        "ai",
+        "ops"
+      ]
     }
   ],
   "widgets": [
-    { "id": "tech-news", "name": "Tech news", "description": "Hacker News front page and The Verge in one list.", "tags": ["news", "dev"] },
-    { "id": "tin-viet-nam", "name": "Tin Việt Nam", "description": "VnExpress, Tuổi Trẻ, Thanh Niên and Dân Trí as a grid of cards.", "tags": ["news", "vietnam"] },
-    { "id": "kinh-te", "name": "Kinh tế & chứng khoán", "description": "Stock market news from CafeF, VnEconomy and Vietstock.", "tags": ["finance", "vietnam"] },
-    { "id": "developer-blogs", "name": "Developer blogs", "description": "The GitHub blog, Show HN and Viblo as compact headlines.", "tags": ["dev"] },
-    { "id": "show-hn", "name": "Show HN", "description": "What people are building, straight from Hacker News.", "tags": ["dev"] },
-    { "id": "ai-tool-releases", "name": "AI tool releases", "description": "New versions of Claude Code, Ollama and llama.cpp, marked until you open them.", "tags": ["ai", "dev"] },
-    { "id": "world-clock", "name": "World clock", "description": "Tokyo, London and New York with their offset from you.", "tags": ["time"] },
-    { "id": "weather-hcmc", "name": "Weather in Saigon", "description": "Now, the next 12 hours and 7 days for Ho Chi Minh City.", "tags": ["weather", "vietnam"] },
-    { "id": "crypto", "name": "Crypto", "description": "Bitcoin, Ethereum and Solana with a price chart.", "tags": ["finance"] },
-    { "id": "ty-gia-vang", "name": "Tỷ giá & vàng", "description": "USD/VND, EUR/VND and gold.", "tags": ["finance", "vietnam"] },
-    { "id": "vn-holidays", "name": "Ngày lễ Việt Nam", "description": "A calendar counting down to the public holidays.", "tags": ["time", "vietnam"] },
-    { "id": "pomodoro-deep-work", "name": "Deep work timer", "description": "50 minutes of focus, 10 of rest. Needs the Pomodoro source.", "tags": ["focus"] }
+    {
+      "id": "tech-news",
+      "name": "Tech news",
+      "description": "Hacker News front page and The Verge in one list.",
+      "tags": [
+        "news",
+        "dev"
+      ]
+    },
+    {
+      "id": "tin-viet-nam",
+      "name": "Tin Việt Nam",
+      "description": "VnExpress, Tuổi Trẻ, Thanh Niên and Dân Trí as a grid of cards.",
+      "tags": [
+        "news",
+        "vietnam"
+      ]
+    },
+    {
+      "id": "kinh-te",
+      "name": "Kinh tế & chứng khoán",
+      "description": "Stock market news from CafeF, VnEconomy and Vietstock.",
+      "tags": [
+        "finance",
+        "vietnam"
+      ]
+    },
+    {
+      "id": "developer-blogs",
+      "name": "Developer blogs",
+      "description": "The GitHub blog, Show HN and Viblo as compact headlines.",
+      "tags": [
+        "dev"
+      ]
+    },
+    {
+      "id": "show-hn",
+      "name": "Show HN",
+      "description": "What people are building, straight from Hacker News.",
+      "tags": [
+        "dev"
+      ]
+    },
+    {
+      "id": "ai-tool-releases",
+      "name": "AI tool releases",
+      "description": "New versions of Claude Code, Ollama and llama.cpp, marked until you open them.",
+      "tags": [
+        "ai",
+        "dev"
+      ]
+    },
+    {
+      "id": "world-clock",
+      "name": "World clock",
+      "description": "Tokyo, London and New York with their offset from you.",
+      "tags": [
+        "time"
+      ]
+    },
+    {
+      "id": "weather-hcmc",
+      "name": "Weather in Saigon",
+      "description": "Now, the next 12 hours and 7 days for Ho Chi Minh City.",
+      "tags": [
+        "weather",
+        "vietnam"
+      ]
+    },
+    {
+      "id": "crypto",
+      "name": "Crypto",
+      "description": "Bitcoin, Ethereum and Solana with a price chart.",
+      "tags": [
+        "finance"
+      ]
+    },
+    {
+      "id": "ty-gia-vang",
+      "name": "Tỷ giá & vàng",
+      "description": "USD/VND, EUR/VND and gold.",
+      "tags": [
+        "finance",
+        "vietnam"
+      ]
+    },
+    {
+      "id": "vn-holidays",
+      "name": "Ngày lễ Việt Nam",
+      "description": "A calendar counting down to the public holidays.",
+      "tags": [
+        "time",
+        "vietnam"
+      ]
+    },
+    {
+      "id": "pomodoro-deep-work",
+      "name": "Deep work timer",
+      "description": "50 minutes of focus, 10 of rest. Needs the Pomodoro source.",
+      "tags": [
+        "focus"
+      ]
+    },
+    {
+      "id": "ngay-gio",
+      "name": "Giỗ, rằm, mùng 1",
+      "description": "Mùng 1, rằm and the family's death anniversaries by the lunar calendar, counted down and reminded a day or three before.",
+      "tags": [
+        "time",
+        "vietnam",
+        "family"
+      ]
+    },
+    {
+      "id": "gio-ve",
+      "name": "Giờ về",
+      "description": "How long until the end of the work day, the weekend and payday.",
+      "tags": [
+        "time",
+        "work"
+      ]
+    },
+    {
+      "id": "free-games-pc",
+      "name": "Free PC games",
+      "description": "Games free to keep right now on Epic Games Store, Steam and GOG, with what they usually cost and when the offer ends.",
+      "tags": [
+        "fun",
+        "gaming"
+      ]
+    },
+    {
+      "id": "google-sheet",
+      "name": "Google Sheet number",
+      "description": "The last value of a column in a Google Sheet published as CSV, large, with a chart of the column. Paste the sheet's CSV link and the column's name.",
+      "tags": [
+        "data",
+        "business"
+      ]
+    },
+    {
+      "id": "ngoai-hang-anh",
+      "name": "Ngoại hạng Anh",
+      "description": "Manchester United, Arsenal and Liverpool: the next match in your time with a reminder, the last result, and the day's matches with live scores.",
+      "tags": [
+        "sport",
+        "fun"
+      ]
+    },
+    {
+      "id": "doi-tuyen-viet-nam",
+      "name": "Đội tuyển Việt Nam",
+      "description": "The national team's next match and last result in the AFF Cup, the Asian qualifiers and friendlies, reminded half an hour before.",
+      "tags": [
+        "sport",
+        "vietnam"
+      ]
+    },
+    {
+      "id": "danh-muc",
+      "name": "Danh mục đầu tư",
+      "description": "Your stocks, gold and crypto with what you paid, the gain, today's change and each one's share, amounts blurred until you point at them.",
+      "tags": [
+        "finance",
+        "vietnam"
+      ]
+    },
+    {
+      "id": "chi-tieu",
+      "name": "Chi tiêu",
+      "description": "Type what you spend as you say it (35k phở, 1,2tr tiền điện): this month against a budget, today, by category and the latest entries, kept on your computer.",
+      "tags": [
+        "productivity",
+        "vietnam",
+        "money"
+      ]
+    },
+    {
+      "id": "ssl-domains",
+      "name": "SSL & domains",
+      "description": "When the certificates of your sites and the domains themselves run out, with a reminder weeks before. No key.",
+      "tags": [
+        "dev",
+        "ops"
+      ]
+    },
+    {
+      "id": "api-cost",
+      "name": "API cost",
+      "description": "What the Claude and OpenAI APIs cost your organization this month, against a budget, by day and by model.",
+      "tags": [
+        "dev",
+        "ai"
+      ]
+    }
   ],
   "sources": [
     {
       "id": "cleon.pomodoro",
       "author": "Cleon",
-      "tags": ["focus"]
+      "tags": [
+        "focus"
+      ]
     },
-    { "id": "cleon.gplx", "author": "Cleon", "tags": ["learning", "vietnam"] },
-    { "id": "cleon.vocab", "author": "Cleon", "tags": ["learning", "study"] },
-    { "id": "cleon.portfolio", "author": "Cleon", "tags": ["finance", "vietnam"] }
+    {
+      "id": "cleon.uptime",
+      "author": "Cleon",
+      "tags": [
+        "monitoring"
+      ]
+    },
+    {
+      "id": "cleon.beagle",
+      "author": "Cleon",
+      "tags": [
+        "pet"
+      ]
+    },
+    {
+      "id": "cleon.dusk",
+      "author": "Cleon",
+      "tags": [
+        "dark"
+      ]
+    },
+    {
+      "id": "cleon.gplx",
+      "author": "Cleon",
+      "tags": [
+        "learning",
+        "vietnam"
+      ]
+    },
+    {
+      "id": "cleon.vocab",
+      "author": "Cleon",
+      "tags": [
+        "learning",
+        "study"
+      ]
+    },
+    {
+      "id": "cleon.portfolio",
+      "author": "Cleon",
+      "tags": [
+        "finance",
+        "vietnam"
+      ]
+    }
   ]
 }

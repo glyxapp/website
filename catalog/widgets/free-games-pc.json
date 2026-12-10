@@ -1,0 +1,12 @@
+{
+  "plugin": "glyx.free-games",
+  "title": "Free games",
+  "config": {
+    "platforms": [
+      "epic-games-store",
+      "steam",
+      "gog"
+    ],
+    "type": "game"
+  }
+}

@@ -1,0 +1,69 @@
+# Glyx template "Nhà mình" from glyx.org/templates
+# For the family computer, every day of the year, on the Paper skin. Mùng 1, rằm and the family's
+# death anniversaries counted down by the lunar calendar, each reminded a day or three before;
+# today as a tear-off calendar page with its good hours; gold prices and the week's weather. Under
+# them this day in Vietnamese history, the air outside, and the family's YouTube channels on a
+# television. Put your own family's dates (L month-day) in Countdown's settings.
+theme: { skin: paper, preset: light }
+label:
+  tray: glyx.countdown
+pages:
+  - name: Nhà mình
+    mode: fit
+    widgets:
+      - plugin: glyx.countdown
+        title: Giỗ, rằm, mùng 1
+        x: 0
+        y: 0
+        cols: 6
+        rows: 8
+        config:
+          upcoming: 5
+          events:
+            - { date: "L *-01", label: Mùng 1, remind: 1 }
+            - { date: "L *-15", label: Rằm, remind: 1 }
+            - { date: "L 07-15", label: Rằm tháng Bảy, remind: 3 }
+            - { date: "L 12-23", label: Ông Công ông Táo, remind: 3 }
+            - { date: "L 01-01", label: Tết Nguyên Đán, remind: 14 }
+            - { date: "L 09-12", label: Giỗ ông nội (đổi ngày), remind: 3 }
+      - plugin: glyx.calendar
+        variant: day
+        x: 6
+        y: 0
+        cols: 6
+        rows: 8
+        style: { header: false }
+        config: { lunar: true, upcoming: 0 }
+      - plugin: glyx.gold
+        x: 12
+        y: 0
+        cols: 6
+        rows: 8
+      - plugin: glyx.weather
+        variant: week
+        x: 18
+        y: 0
+        cols: 6
+        rows: 8
+        style: { header: false }
+        config: { location: Hanoi }
+      - plugin: glyx.on-this-day
+        title: Năm xưa
+        x: 0
+        y: 8
+        cols: 6
+        rows: 8
+        config: { language: vi }
+      - plugin: glyx.air
+        x: 6
+        y: 8
+        cols: 6
+        rows: 8
+        config: { location: Hanoi }
+      - plugin: glyx.tv
+        variant: wood
+        x: 12
+        y: 8
+        cols: 12
+        rows: 8
+        style: { header: false }

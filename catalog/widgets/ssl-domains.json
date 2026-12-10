@@ -1,0 +1,10 @@
+{
+  "plugin": "glyx.certs",
+  "title": "SSL & domains",
+  "config": {
+    "domains": [
+      "example.com"
+    ],
+    "warnDays": 21
+  }
+}

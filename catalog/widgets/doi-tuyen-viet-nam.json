@@ -1,0 +1,28 @@
+{
+  "plugin": "glyx.football",
+  "title": "Đội tuyển Việt Nam",
+  "config": {
+    "teams": [
+      {
+        "name": "Vietnam",
+        "league": "aff.championship"
+      },
+      {
+        "name": "Vietnam",
+        "league": "afc.cupq"
+      },
+      {
+        "name": "Vietnam",
+        "league": "fifa.worldq.afc"
+      },
+      {
+        "name": "Vietnam",
+        "league": "fifa.friendly"
+      }
+    ],
+    "leagues": [
+      "aff.championship"
+    ],
+    "remind": 30
+  }
+}

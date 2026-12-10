@@ -1,0 +1,69 @@
+# Glyx template "Shop online" from glyx.org/templates
+# For a small online shop, on the light Glyx skin. Today's sales from your Google Sheet as a large
+# number with its chart, the newest orders beside it, and the sale days ahead (11.11, 12.12, Tết)
+# counted down with a reminder three days before. Under them whether your website is up, the
+# orders still to ship, notes on customers and the bank's exchange rates. Publish your sheet as
+# CSV (File › Share › Publish to web) and paste its link into the two Data link widgets; put your
+# website's address in Monitor.
+theme: { skin: glyx, preset: light }
+label:
+  tray: glyx.datalink
+pages:
+  - name: Cửa hàng
+    mode: fit
+    widgets:
+      - plugin: glyx.datalink
+        title: Doanh thu
+        x: 0
+        y: 0
+        cols: 12
+        rows: 8
+        config: { value: Doanh thu, label: Doanh thu hôm nay, unit: "₫", decimals: 0 }
+      - plugin: glyx.datalink
+        title: Đơn mới
+        x: 12
+        y: 0
+        cols: 6
+        rows: 8
+        config: { items: rows, itemTitle: Khách, itemValue: Tổng, decimals: 0 }
+      - plugin: glyx.countdown
+        title: Ngày sale
+        x: 18
+        y: 0
+        cols: 6
+        rows: 8
+        config:
+          upcoming: 5
+          events:
+            - { date: "11-11", label: Sale 11.11, remind: 3 }
+            - { date: "12-12", label: Sale 12.12, remind: 3 }
+            - { date: "L 01-01", label: Tết Nguyên Đán, remind: 14 }
+            - { date: "03-08", label: Quốc tế Phụ nữ, remind: 3 }
+            - { date: "10-20", label: Phụ nữ Việt Nam, remind: 3 }
+            - { date: "09-09", label: Sale 9.9, remind: 3 }
+      - plugin: glyx.monitor
+        title: Website
+        x: 0
+        y: 8
+        cols: 6
+        rows: 8
+      - plugin: glyx.todo
+        title: Đơn cần giao
+        x: 6
+        y: 8
+        cols: 6
+        rows: 8
+        config: { list: shop }
+      - plugin: glyx.notes
+        title: Ghi chú khách
+        x: 12
+        y: 8
+        cols: 6
+        rows: 8
+        config: { name: shop }
+      - plugin: glyx.bank-rates
+        title: Tỷ giá
+        x: 18
+        y: 8
+        cols: 6
+        rows: 8

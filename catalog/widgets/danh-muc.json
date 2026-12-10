@@ -1,0 +1,36 @@
+{
+  "plugin": "cleon.portfolio",
+  "title": "Danh mục",
+  "config": {
+    "private": true,
+    "holdings": [
+      {
+        "symbol": "FPT",
+        "source": "vn",
+        "qty": 100,
+        "cost": 95000
+      },
+      {
+        "symbol": "E1VFVN30",
+        "source": "vn",
+        "qty": 500,
+        "cost": 22000,
+        "name": "ETF VN30"
+      },
+      {
+        "symbol": "SJ9999",
+        "source": "gold",
+        "qty": 1,
+        "cost": 120000000,
+        "name": "Nhẫn SJC"
+      },
+      {
+        "symbol": "BTC-USD",
+        "source": "yahoo",
+        "qty": 0.01,
+        "cost": 60000,
+        "name": "Bitcoin"
+      }
+    ]
+  }
+}

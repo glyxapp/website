@@ -1,0 +1,72 @@
+# Glyx template "Fan bóng đá" from glyx.org/templates
+# For the late nights, on the Neon skin. Your Premier League teams with their next match in your
+# time, a reminder a quarter of an hour before kick-off and the last result; the national team in
+# the AFF Cup, the Asian qualifiers and friendlies; what time it is in London and Madrid. Under
+# them the Champions League's night with live scores, and the football news in Vietnamese.
+# Change the teams in Football's settings.
+theme: { skin: neon }
+label:
+  tray: glyx.football
+  pills: [glyx.football]
+pages:
+  - name: Bóng đá
+    mode: fit
+    widgets:
+      - plugin: glyx.football
+        title: Ngoại hạng Anh
+        x: 0
+        y: 0
+        cols: 12
+        rows: 8
+        config:
+          remind: 15
+          leagues: [eng.1]
+          teams:
+            - { name: Manchester United, league: eng.1 }
+            - { name: Arsenal, league: eng.1 }
+            - { name: Liverpool, league: eng.1 }
+            - { name: Manchester City, league: eng.1 }
+      - plugin: glyx.football
+        title: Đội tuyển Việt Nam
+        x: 12
+        y: 0
+        cols: 6
+        rows: 8
+        config:
+          remind: 30
+          leagues: [aff.championship]
+          teams:
+            - { name: Vietnam, league: aff.championship }
+            - { name: Vietnam, league: afc.cupq }
+            - { name: Vietnam, league: fifa.worldq.afc }
+            - { name: Vietnam, league: fifa.friendly }
+      - plugin: glyx.clock
+        title: Giờ châu Âu
+        x: 18
+        y: 0
+        cols: 6
+        rows: 8
+        config:
+          zones:
+            - { label: London, tz: Europe/London }
+            - { label: Madrid, tz: Europe/Madrid }
+            - { label: Milano, tz: Europe/Rome }
+      - plugin: glyx.football
+        title: Cúp C1
+        x: 0
+        y: 8
+        cols: 12
+        rows: 8
+        config:
+          leagues: [uefa.champions, uefa.europa]
+          teams:
+            - { name: Real Madrid, league: uefa.champions }
+            - { name: Barcelona, league: uefa.champions }
+      - plugin: glyx.rss
+        title: Tin bóng đá
+        variant: headlines
+        x: 12
+        y: 8
+        cols: 12
+        rows: 8
+        config: { source: topic, topic: bong-da, limit: 25 }

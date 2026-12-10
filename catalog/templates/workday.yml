@@ -1,0 +1,72 @@
+# Glyx template "Ngày làm việc" from glyx.org/templates
+# An office day that needs no account, on the Nature skin. Across the top how long until you go
+# home, the weekend and payday, beside the weather for the ride back. Then today's tasks, a
+# notepad and a nudge to stand up every 50 minutes; along the bottom a focus timer, what you
+# spent this month (type "35k phở") and whatever is playing. Change the time you leave and your
+# payday in Countdown's settings, your budget in Spending's.
+theme: { skin: nature, preset: light }
+label:
+  tray: glyx.countdown
+  pills: [glyx.countdown]
+pages:
+  - name: Hôm nay
+    mode: fit
+    widgets:
+      - plugin: glyx.countdown
+        title: Sắp tới rồi
+        x: 0
+        y: 0
+        cols: 12
+        rows: 4
+        config:
+          upcoming: 2
+          events:
+            - { date: "mon-fri 17:30", label: Giờ về }
+            - { date: "sat", label: Cuối tuần }
+            - { date: "*-05", label: Ngày lương, remind: 0 }
+      - plugin: glyx.weather
+        x: 12
+        y: 0
+        cols: 12
+        rows: 4
+        style: { header: false }
+        config: { location: Hanoi }
+      - plugin: glyx.todo
+        title: Việc hôm nay
+        x: 0
+        y: 4
+        cols: 6
+        rows: 8
+        config: { list: work }
+      - plugin: glyx.notes
+        x: 6
+        y: 4
+        cols: 12
+        rows: 8
+        config: { name: work }
+      - plugin: glyx.breaks
+        x: 18
+        y: 4
+        cols: 6
+        rows: 8
+        config: { work: 50, pause: 5, eyes: true }
+      - plugin: glyx.timer
+        variant: pomodoro
+        x: 0
+        y: 12
+        cols: 6
+        rows: 4
+        config: { focus: 25, shortBreak: 5, longBreak: 15 }
+      - plugin: glyx.spending
+        title: Chi tiêu
+        x: 6
+        y: 12
+        cols: 6
+        rows: 4
+        config: { budget: 6000000, monthStart: 5 }
+      - plugin: glyx.media
+        x: 12
+        y: 12
+        cols: 12
+        rows: 4
+        style: { header: false }

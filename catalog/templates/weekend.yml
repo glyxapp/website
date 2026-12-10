@@ -1,0 +1,56 @@
+# Glyx template "Cuối tuần" from glyx.org/templates
+# For the days off, on the Lo-fi skin. The games free to keep this week on Epic, Steam and GOG,
+# beside the photo of the day; under them a television with lo-fi radio, how long until the
+# weekend and the next holiday, and your sky painted as it is now.
+theme: { skin: lofi }
+label:
+  tray: glyx.free-games
+pages:
+  - name: Cuối tuần
+    mode: fit
+    widgets:
+      - plugin: glyx.free-games
+        x: 0
+        y: 0
+        cols: 12
+        rows: 8
+        config: { platforms: [epic-games-store, steam, gog], type: game }
+      - plugin: glyx.picture-of-the-day
+        x: 12
+        y: 0
+        cols: 12
+        rows: 8
+        style: { header: false }
+      - plugin: glyx.tv
+        variant: modern
+        x: 0
+        y: 8
+        cols: 12
+        rows: 8
+        style: { header: false }
+        config:
+          channels:
+            - { title: Lofi Girl, url: "https://www.youtube.com/watch?v=jfKfPfyJRdk" }
+            - { title: Chillhop radio, url: "https://www.youtube.com/watch?v=5yx6BWlEVcY" }
+      - plugin: glyx.countdown
+        title: Sắp nghỉ
+        x: 12
+        y: 8
+        cols: 6
+        rows: 8
+        config:
+          upcoming: 4
+          events:
+            - { date: "fri 17:30", label: Hết tuần }
+            - { date: "sat", label: Cuối tuần }
+            - { date: "01-01", label: Tết Dương lịch }
+            - { date: "L 01-01", label: Tết Nguyên Đán }
+            - { date: "04-30", label: Nghỉ 30/4 }
+            - { date: "09-02", label: Nghỉ 2/9 }
+      - plugin: glyx.scene
+        x: 18
+        y: 8
+        cols: 6
+        rows: 8
+        style: { header: false }
+        config: { location: Hanoi }

@@ -1,0 +1,22 @@
+{
+  "plugin": "glyx.countdown",
+  "title": "Giờ về",
+  "config": {
+    "upcoming": 2,
+    "events": [
+      {
+        "date": "mon-fri 17:30",
+        "label": "Giờ về"
+      },
+      {
+        "date": "sat",
+        "label": "Cuối tuần"
+      },
+      {
+        "date": "*-05",
+        "label": "Ngày lương",
+        "remind": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "plugin": "glyx.football",
+  "title": "Ngoại hạng Anh",
+  "config": {
+    "teams": [
+      {
+        "name": "Manchester United",
+        "league": "eng.1"
+      },
+      {
+        "name": "Arsenal",
+        "league": "eng.1"
+      },
+      {
+        "name": "Liverpool",
+        "league": "eng.1"
+      }
+    ],
+    "leagues": [
+      "eng.1"
+    ]
+  }
+}

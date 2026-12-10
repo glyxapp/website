@@ -1,0 +1,53 @@
+# Glyx template "On call" from glyx.org/templates
+# For whoever keeps the services up, on the Phosphor skin. The Sentry issues seen most today with
+# the new ones marked; what the Claude and OpenAI APIs cost this month against a budget; when the
+# certificates and domains run out. Under them your own endpoints' uptime, the cloud services you
+# depend on, your Claude Code quota and the releases of what you run. Needs a Sentry token and
+# organization, admin keys for the cost, and your addresses in Monitor and in Domains.
+theme: { skin: phosphor }
+label:
+  tray: glyx.sentry
+  pills: [glyx.sentry, glyx.ai-cost]
+pages:
+  - name: On call
+    mode: fit
+    widgets:
+      - plugin: glyx.sentry
+        x: 0
+        y: 0
+        cols: 12
+        rows: 8
+        config: { period: 24h, sort: freq, query: "is:unresolved" }
+      - plugin: glyx.ai-cost
+        x: 12
+        y: 0
+        cols: 6
+        rows: 8
+        config: { budget: 500 }
+      - plugin: glyx.certs
+        x: 18
+        y: 0
+        cols: 6
+        rows: 8
+        config: { domains: [example.com, api.example.com], warnDays: 21 }
+      - plugin: glyx.monitor
+        x: 0
+        y: 8
+        cols: 6
+        rows: 8
+      - plugin: glyx.status
+        x: 6
+        y: 8
+        cols: 6
+        rows: 8
+        config: { services: [claude, openai, github, cloudflare, vercel, npm] }
+      - plugin: glyx.claude-usage
+        x: 12
+        y: 8
+        cols: 6
+        rows: 8
+      - plugin: glyx.releases
+        x: 18
+        y: 8
+        cols: 6
+        rows: 8

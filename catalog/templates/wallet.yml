@@ -1,0 +1,58 @@
+# Glyx template "Ví tiền của tôi" from glyx.org/templates
+# What you own, in one look, on a dark board with a green accent. Your stocks, gold and crypto
+# with what you paid, the gain and today's change, the amounts blurred until you point at them;
+# beside them VN-Index and the stocks you watch. Under them gold prices, the bank's exchange rates
+# and the market news. Put what you hold (symbol, quantity, cost) in Portfolio's settings.
+theme: { preset: dark, accent: "#9ece6a" }
+label:
+  tray: cleon.portfolio
+  pills: [cleon.portfolio]
+pages:
+  - name: Tài sản
+    mode: fit
+    widgets:
+      - plugin: cleon.portfolio
+        x: 0
+        y: 0
+        cols: 12
+        rows: 8
+        config:
+          private: true
+          holdings:
+            - { symbol: FPT, source: vn, qty: 100, cost: 95000 }
+            - { symbol: E1VFVN30, source: vn, qty: 500, cost: 22000, name: ETF VN30 }
+            - { symbol: SJ9999, source: gold, qty: 1, cost: 120000000, name: Nhẫn SJC }
+            - { symbol: BTC-USD, source: yahoo, qty: 0.01, cost: 60000, name: Bitcoin }
+      - plugin: glyx.markets
+        title: Theo dõi
+        x: 12
+        y: 0
+        cols: 12
+        rows: 8
+        config:
+          symbols:
+            - { symbol: VNINDEX, name: VN-Index, source: vn }
+            - { symbol: VN30, source: vn }
+            - { symbol: FPT, source: vn }
+            - { symbol: VCB, source: vn }
+            - { symbol: HPG, source: vn }
+            - { symbol: BTC-USD, name: Bitcoin }
+      - plugin: glyx.gold
+        x: 0
+        y: 8
+        cols: 6
+        rows: 8
+      - plugin: glyx.bank-rates
+        title: Tỷ giá
+        x: 6
+        y: 8
+        cols: 6
+        rows: 8
+      - plugin: glyx.rss
+        title: Thị trường
+        variant: headlines
+        x: 12
+        y: 8
+        cols: 12
+        rows: 8
+        config: { source: topic, topic: chung-khoan, limit: 25 }
