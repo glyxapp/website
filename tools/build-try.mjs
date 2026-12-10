@@ -14,7 +14,7 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 const GLYX = path.resolve(process.argv[2] || path.join(ROOT, "../Glyx"));
 const OUT = path.join(ROOT, "try");
 // The order is the page's: try/index.html lays them out.
-const WIDGETS = ["glyx.clock", "glyx.countdown", "glyx.calendar", "glyx.vocab", "glyx.todo", "glyx.timer", "glyx.habits", "glyx.spending"];
+const WIDGETS = ["glyx.clock", "glyx.countdown", "glyx.calendar", "glyx.todo", "glyx.timer", "glyx.habits", "glyx.spending"];
 const SDK = ["glyx-sdk.js", "glyx-sdk.css", "lunar.js"];
 // Where a page finds the SDK: /_sdk/ in Glyx, /try/sdk/ here (GitHub Pages leaves out folders
 // that start with "_").

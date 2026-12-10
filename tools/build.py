@@ -39,7 +39,7 @@ BUILTIN = {
     "glyx.markets": "Markets", "glyx.media": "Now playing", "glyx.monitor": "Monitor",
     "glyx.network": "Network", "glyx.notes": "Notes", "glyx.rates": "Exchange rates",
     "glyx.releases": "Releases", "glyx.rss": "RSS", "glyx.system": "System", "glyx.timer": "Timer",
-    "glyx.todo": "To-do", "glyx.tv": "TV", "glyx.vocab": "Vocabulary", "glyx.weather": "Weather",
+    "glyx.todo": "To-do", "glyx.tv": "TV", "glyx.weather": "Weather",
     "glyx.scene": "Weather scene", "glyx.habits": "Habits", "glyx.status": "Service status",
     "glyx.picture-of-the-day": "Picture of the day", "glyx.bank-rates": "Bank exchange rates",
     "glyx.on-this-day": "On this day", "glyx.breaks": "Breaks",

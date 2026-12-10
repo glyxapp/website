@@ -12,7 +12,7 @@ pages:
   - name: 日本語
     mode: fit
     widgets:
-      - plugin: glyx.vocab
+      - plugin: cleon.vocab
         variant: card
         x: 0
         y: 0
@@ -20,7 +20,7 @@ pages:
         rows: 8
         style: { background: tinted }
         config: { language: ja, jlpt: n5, meaning: vi, hanViet: true }
-      - plugin: glyx.vocab
+      - plugin: cleon.vocab
         title: N5
         variant: grid
         x: 0
@@ -36,7 +36,7 @@ pages:
         cols: 12
         rows: 4
         config: { focus: 25, shortBreak: 5, longBreak: 15, dailyGoal: 4 }
-      - plugin: glyx.vocab
+      - plugin: cleon.vocab
         title: Kiểm tra
         variant: quiz
         x: 12

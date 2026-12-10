@@ -11,7 +11,7 @@ pages:
   - name: 中文
     mode: fit
     widgets:
-      - plugin: glyx.vocab
+      - plugin: cleon.vocab
         title: HSK 1
         variant: grid
         x: 0
@@ -20,14 +20,14 @@ pages:
         rows: 16
         style: { background: tinted }
         config: { language: zh, hsk: "1", meaning: vi, hanViet: true }
-      - plugin: glyx.vocab
+      - plugin: cleon.vocab
         variant: daily
         x: 12
         y: 0
         cols: 12
         rows: 4
         config: { language: zh, hsk: "1", meaning: vi, hanViet: true }
-      - plugin: glyx.vocab
+      - plugin: cleon.vocab
         title: Kiểm tra
         variant: quiz
         x: 12

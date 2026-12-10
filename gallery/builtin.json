@@ -199,15 +199,6 @@
    "widget": true
   },
   {
-   "id": "glyx.gplx",
-   "name": "Driving theory",
-   "description": "Study for Vietnam's driving license theory test (GPLX) with the official 600-question set of the Traffic Police Department, in use since June 2025: by chapter, the 60 critical questions (điểm liệt), the ones you got wrong, the ones you marked. Mock tests are made as the real one is for your license (A1, A, B1, B, C1, C, D, E), timed, passed or failed as it would be, then gone through answer by answer. A card asks one question at a time. Keywords: Ôn thi lý thuyết lái xe. 600 câu. Thi thử. Câu điểm liệt.",
-   "icon": null,
-   "category": "productivity",
-   "app": "Driving theory",
-   "widget": true
-  },
-  {
    "id": "glyx.habits",
    "name": "Habits",
    "description": "Daily habits to tick off, every day or a few times a week, with streaks, this week's progress and a heatmap of the last weeks. Kept on this computer and in its backups",
@@ -325,15 +316,6 @@
    "widget": true
   },
   {
-   "id": "glyx.portfolio",
-   "name": "Portfolio",
-   "description": "What you hold, worth now: Vietnamese stocks (DNSE), stocks, funds and crypto from Yahoo Finance, gold by the tael (vang.today), and anything else at a price you type in. A table of buys, sales, dividends and fees, to see and edit in the app or in Settings › Data as CSV, makes each position at its average cost, with the gain realized and not yet, today's change and each one's share. Open it for the value over time against the VN-Index and gold, each day's rise and fall and a daily report; alerts on a price or a day's drop. Type dt: buy 100 FPT 95k in the command palette to add a transaction. Kept on this computer; amounts can stay blurred until you point at them",
-   "icon": "w-chart",
-   "category": "data",
-   "app": "Portfolio",
-   "widget": true
-  },
-  {
    "id": "glyx.rates",
    "name": "Exchange rates",
    "description": "What one currency is worth in others, every 6 hours from open.er-api.com (ExchangeRate-API). Declared in its manifest alone, as an example of a data widget",
@@ -430,15 +412,6 @@
    "icon": "w-tv",
    "category": "fun",
    "app": null,
-   "widget": true
-  },
-  {
-   "id": "glyx.vocab",
-   "name": "Vocabulary",
-   "description": "Words to learn by level in English (CEFR), Chinese (HSK) or Japanese (JLPT): how to say it, the meaning in your language and an example, and study sessions with spaced review and varied exercises: pick, listen, build, fill the gap; a daily goal, quests, streaks and badges; games: speed round and match pairs; Listen, words, meanings and examples read aloud hands-free; a word map of the level; difficult words; a quick quiz card. Keywords: vocab, flashcards, word of the day, quiz.",
-   "icon": null,
-   "category": "productivity",
-   "app": "Vocabulary",
    "widget": true
   },
   {

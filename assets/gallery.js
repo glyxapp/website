@@ -136,8 +136,8 @@ function builtinTile(p) {
 
 const APP_SHOTS = {
   "glyx.notes": "/assets/shots/app-notes.webp",
-  "glyx.portfolio": "/assets/shots/app-portfolio.webp",
-  "glyx.vocab": "/assets/shots/app-vocabulary.webp",
+  "cleon.portfolio": "/assets/shots/app-portfolio.webp",
+  "cleon.vocab": "/assets/shots/app-vocabulary.webp",
   "glyx.calendar": "/assets/shots/app-lunar-calendar.webp",
 };
 

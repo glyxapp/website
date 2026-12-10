@@ -37,14 +37,14 @@ pages:
         cols: 6
         rows: 16
         config: { list: study }
-      - plugin: glyx.vocab
+      - plugin: cleon.vocab
         variant: card
         x: 18
         y: 0
         cols: 6
         rows: 8
         config: { language: en, cefr: a2 }
-      - plugin: glyx.vocab
+      - plugin: cleon.vocab
         title: Quiz
         variant: quiz
         x: 18
