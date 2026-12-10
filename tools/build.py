@@ -8,6 +8,8 @@ public key the app has): Glyx checks a widget source it installs against the sig
 
 Signing runs `tauri signer sign` (Node, npx) with the key in TAURI_SIGNING_PRIVATE_KEY (or its
 file in TAURI_SIGNING_PRIVATE_KEY_PATH) and its password in TAURI_SIGNING_PRIVATE_KEY_PASSWORD.
+Without them, push the catalog and let the Glyx repo's Sign catalog workflow sign it with the
+secrets there: tools/sign-from-ci.py fetches the signature.
 """
 
 import hashlib
@@ -149,7 +151,8 @@ def sign(path: Path):
     """Signs `path` into `<path>.sig` with the Glyx release key, or says why it cannot."""
     key_path = os.environ.get("TAURI_SIGNING_PRIVATE_KEY_PATH")
     if not os.environ.get("TAURI_SIGNING_PRIVATE_KEY") and not key_path:
-        fail("catalog.json changed and is not signed: set TAURI_SIGNING_PRIVATE_KEY (or _PATH) and run again")
+        fail("catalog.json changed and is not signed: set TAURI_SIGNING_PRIVATE_KEY (or _PATH) and run again, "
+             "or push it and sign it on GitHub (tools/sign-from-ci.py says how)")
     npx = shutil.which("npx") or fail("signing needs Node (npx)")
     args = [npx, "--yes", TAURI_CLI, "signer", "sign"] + (["-f", key_path] if key_path else []) + [str(path)]
     subprocess.run(args, check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
