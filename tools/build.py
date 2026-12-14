@@ -5,6 +5,7 @@ public key the app has): Glyx checks a widget source it installs against the sig
 
     python tools/build.py          # build, and sign catalog.json when it changed
     python tools/build.py --check  # fail if catalog/ is out of date or not signed (CI)
+    python tools/publish.py        # build, push, sign on GitHub and push the signature: all of it
 
 Signing runs `tauri signer sign` (Node, npx) with the key in TAURI_SIGNING_PRIVATE_KEY (or its
 file in TAURI_SIGNING_PRIVATE_KEY_PATH) and its password in TAURI_SIGNING_PRIVATE_KEY_PASSWORD.
@@ -228,7 +229,8 @@ def main():
     for p in stale:
         (ROOT / p).parent.mkdir(parents=True, exist_ok=True)
         (ROOT / p).write_bytes(files[p])
-    if not signature.is_file():
+    # --unsigned: tools/publish.py has it signed on GitHub once it is pushed.
+    if not signature.is_file() and "--unsigned" not in sys.argv:
         sign(CATALOG / "catalog.json")
     print(f"catalog: {len(out['templates'])} templates, {len(out['widgets'])} widgets, {len(out['sources'])} sources; "
           f"{len(stale)} file(s) written")
