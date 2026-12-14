@@ -1021,8 +1021,8 @@
         "companion"
       ],
       "file": "/catalog/sources/cleon.beagle.zip",
-      "size": 7002520,
-      "sha256": "f056e05a6457c1b31585adaccdbea228d72c0940e11ce43bb7e4df30eeeb6e72",
+      "size": 7002601,
+      "sha256": "2f980a481e3a414f4ee2cf5c39102a762f77676b1b76587a163e706592ae11cc",
       "code": "https://github.com/glyxapp/website/tree/main/sources/cleon.beagle",
       "link": "glyx://install?url=https://glyx.org/catalog/sources/cleon.beagle.zip"
     },
@@ -1064,8 +1064,8 @@
         "app"
       ],
       "file": "/catalog/sources/cleon.gplx.zip",
-      "size": 2681586,
-      "sha256": "c68b44ce495975612d1a836f19798d09d08242df74b7ef1f325cb22034bbcac9",
+      "size": 2681619,
+      "sha256": "a4867bf62ecc91d34da8e46a789f4985487434a881a7b99593d4d6f032e1ff60",
       "code": "https://github.com/glyxapp/website/tree/main/sources/cleon.gplx",
       "link": "glyx://install?url=https://glyx.org/catalog/sources/cleon.gplx.zip"
     },
