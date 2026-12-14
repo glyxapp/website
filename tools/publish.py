@@ -44,6 +44,8 @@ def git(*args: str) -> str:
 
 
 def main():
+    # Its lines in order with those of the scripts it runs.
+    sys.stdout.reconfigure(line_buffering=True)
     dirty = git("status", "--porcelain", "--", *INPUTS).strip()
     if dirty:
         sys.exit("Commit what the catalog is built from first:\n" + dirty)

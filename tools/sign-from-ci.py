@@ -1,6 +1,7 @@
 """Fetches catalog/catalog.json.sig from a run of the Glyx repo's Sign catalog workflow
 (glyxapp/glyx, .github/workflows/sign-catalog.yml), which signs with the release key in that
-repository's secrets, so the key's password is never typed here.
+repository's secrets, so the key's password is never typed here. tools/publish.py runs all of
+this in one command; by hand:
 
     python tools/build.py                 # build: it stops at signing without the key
     git commit, git push                  # the workflow signs what is on GitHub
