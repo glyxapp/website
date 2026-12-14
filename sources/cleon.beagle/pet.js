@@ -1240,10 +1240,12 @@ if (GLYX) {
   G.actions.on('sleep', () => desktopMenu('sleep'));
   G.actions.on('letter', () => desktopMenu('test'));
   addEventListener('pointerdown', e => { if (pmenu && !hitMenu(e.clientX, e.clientY)) closeMenu(); });   // a press elsewhere closes the menu
-  setInterval(() => {                                                                    // left alone a while: plays on its own again
+  G.onTick('second', () => {                                                             // left alone a while: plays on its own again (paused unseen)
     if (!S || !glyxCfg.auto || pet.auto || press || pet.carry || pet.petting || note || pmenu || pet.queue.length) return;
     if (pet.action === 'home' && pet.since > GLYX_AUTO_IDLE) { setAuto(true); autoNext(); }
-  }, 1000);
+  });
+  // nobody sees the card (window in the tray, card parked or under another): loop() stops; seen again, it goes on from now
+  G.onVisibility?.(seen => { if (seen && paused) { paused = false; last = performance.now(); requestAnimationFrame(loop); } });
 }
 // idle cursor feed (desktop/src-tauri/src/cursor.rs): the shell sends the cursor only while awake, and wakes when it comes inside one
 // of these circles: round the pup at the distance it starts to look (DESK_NEAR), round toys lying about, round the note bubble.
@@ -1291,7 +1293,9 @@ function picSig() {
 }
 
 let last = performance.now();
+let paused = false;
 function loop(now) {
+  if (GLYX && window.host?.visible === false) { paused = true; return; }                  // as a Glyx card, nothing is drawn while unseen
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   if (GLYX && (innerWidth !== W || innerHeight !== H)) resize();                          // the card was resized and the frame's resize event missed
   if (S) update(dt);

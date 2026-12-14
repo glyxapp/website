@@ -1,5 +1,5 @@
 // The gallery page (/gallery/), as Get more in the app: one tab per kind (Templates, Widgets,
-// Mini apps, Companions, Plugins, Skins), with search and tags. It shows catalog/catalog.json
+// Mini apps, Pets, Plugins, Skins), with search and tags. It shows catalog/catalog.json
 // (built by tools/build.py) with "Open in Glyx" (a glyx:// link the app confirms before changing
 // anything) and a download, beside what comes with Glyx itself (gallery/builtin.json, written by
 // tools/build-gallery.mjs from the Glyx repo) and the skins.
@@ -204,9 +204,9 @@ function tabs(catalog, builtin) {
     { id: "apps", label: "Mini apps", lead: "Widgets that open into a full app, in a tab of the dashboard or a window of their own.",
       count: apps.length + of("app").length,
       groups: [{ items: apps, card: appCard, grid: "grid" }, { title: "To install", items: of("app"), card: sourceCard, grid: "grid", hideEmpty: true }] },
-    { id: "companions", label: "Companions", lead: "A pet that lives on your dashboard: pet it, lift it, throw it a ball.",
-      count: of("companion").length,
-      groups: [{ items: of("companion"), card: sourceCard, grid: "grid",
+    { id: "pets", label: "Pets", lead: "A pet that lives on your dashboard: pet it, lift it, throw it a ball.",
+      count: of("pet").length,
+      groups: [{ items: of("pet"), card: sourceCard, grid: "grid",
         empty: () => h("div", { class: "empty" }, "None in the catalog yet. ", h("a", { href: "/#pet" }, "Meet Beagle on the home page"), ".") }] },
     { id: "plugins", label: "Plugins", lead: "Services and commands that run in the background without a card: a pill, a notification, a command in the palette.",
       count: of("plugin").length,

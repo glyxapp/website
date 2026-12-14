@@ -128,7 +128,7 @@ def permissions(p: dict) -> list:
 
 def kinds(m: dict) -> list:
     """What a package brings, as Glyx works it out (plugins.rs compute_kinds), so the gallery puts
-    it in the right tab: Widgets, Mini apps, Companions, Plugins, Themes. No `contributes`: a widget."""
+    it in the right tab: Widgets, Mini apps, Pets, Plugins, Themes. No `contributes`: a widget."""
     c = m.get("contributes")
     if c is None:
         return ["widget"]
@@ -138,8 +138,10 @@ def kinds(m: dict) -> list:
         out.append("widget")
     if apps:
         out.append("app")
-    if c.get("companions"):
-        out.append("companion")
+    if c.get("pets"):
+        out.append("pet")
+    if c.get("assistants"):
+        out.append("assistant")
     if any(c.get(k) for k in ("commands", "accounts", "services", "events")):
         out.append("plugin")
     if c.get("themes"):
@@ -148,11 +150,13 @@ def kinds(m: dict) -> list:
 
 
 def entries(m: dict) -> list:
-    """The pages a package runs: its widget's `entry`, then each app's screen, companion and service."""
+    """The pages a package runs: its widget's `entry`, then each app's screen, pet, assistant and
+    service, and a pet's preview picture."""
     out = [m.get("entry", "index.html")] if "widget" in kinds(m) else []
     c = m.get("contributes") or {}
     out += [a.get("screen", {}).get("entry") for a in c.get("apps", [])]
-    out += [x.get("entry") for x in c.get("companions", []) + c.get("services", [])]
+    out += [x.get("entry") for x in c.get("pets", []) + c.get("assistants", []) + c.get("services", [])]
+    out += [x.get("preview") for x in c.get("pets", [])]
     return [e for e in out if e]
 
 
