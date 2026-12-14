@@ -90,8 +90,15 @@ def pack(folder: Path) -> bytes:
         for f in sorted(p for p in folder.rglob("*") if p.is_file()):
             info = zipfile.ZipInfo(f"{folder.name}/{f.relative_to(folder).as_posix()}", (2026, 1, 1, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
-            z.writestr(info, f.read_bytes().replace(b"\r\n", b"\n"))
+            data = f.read_bytes()
+            # Line endings made the same on text files only: in a picture, a font or a sound
+            # "\r\n" is two bytes of data, and dropping one breaks the file (Beagle's sheets).
+            z.writestr(info, data.replace(b"\r\n", b"\n") if f.suffix.lower() in TEXT else data)
     return buf.getvalue()
+
+
+# The files of a source whose line endings pack() makes "\n"; any other is packed as it is.
+TEXT = {".html", ".htm", ".js", ".mjs", ".css", ".json", ".md", ".txt", ".svg", ".yml", ".yaml", ".csv", ".xml"}
 
 
 def preview(name: str) -> dict:
