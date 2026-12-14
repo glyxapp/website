@@ -1014,15 +1014,15 @@
         "pet"
       ],
       "name": "Beagle",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "description": "A puppy that lives on your dashboard: pet it, lift it, throw it a ball, or let it play on its own and nap",
       "permissions": [],
       "kinds": [
         "pet"
       ],
       "file": "/catalog/sources/cleon.beagle.zip",
-      "size": 7012161,
-      "sha256": "1024ee8a05e7f1901f92b137f709fb566b94083b4d56a837809cea341a1b0956",
+      "size": 7012716,
+      "sha256": "c5eea89135ea55d8f4641e9ed68e36f0314da00fbd3070642c12299fbbee751f",
       "code": "https://github.com/glyxapp/website/tree/main/sources/cleon.beagle",
       "link": "glyx://install?url=https://glyx.org/catalog/sources/cleon.beagle.zip"
     },
