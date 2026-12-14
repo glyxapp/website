@@ -1,16 +1,17 @@
-"""Publishes the gallery catalog in one go, with no signing key on this computer:
+"""Builds and signs the gallery catalog on dev in one go, with no signing key on this computer:
 
-    python tools/publish.py
+    python tools/publish.py     # on dev
+    python tools/golive.py      # then, once it looks right: dev goes to main, which glyx.org serves
 
 1. builds catalog/ (tools/build.py --unsigned);
 2. nothing changed: says so and stops;
-3. commits catalog/ and pushes it to a branch of its own (publish-catalog), not to main: glyx.org
-   never serves a catalog without its signature;
+3. commits catalog/ and pushes dev;
 4. runs the Glyx repo's Sign catalog workflow on that commit (it signs with the release key in
    that repository's secrets) and waits for it;
 5. writes its signature into catalog/catalog.json.sig (tools/sign-from-ci.py: only for this very
-   catalog.json, checked against the key Glyx has), commits it, pushes both commits to main at
-   once and deletes the branch.
+   catalog.json, checked against the key Glyx has), commits it and pushes dev.
+
+Nothing of this reaches glyx.org: GitHub Pages serves main, and only tools/golive.py moves it.
 
 What the catalog is built from (sources/, catalog/templates/, catalog/widgets/, tools/) must be
 committed first, so what is pushed is what was built. Needs the GitHub CLI (gh), signed in with
@@ -27,7 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 GLYX = "glyxapp/glyx"
 WORKFLOW = "sign-catalog.yml"
-BRANCH = "publish-catalog"
+BRANCH = "dev"
 # What build.py reads: these have to be committed before publishing.
 INPUTS = ["sources", "catalog/templates", "catalog/widgets", "tools/catalog.src.json", "tools/build.py"]
 
@@ -46,6 +47,8 @@ def git(*args: str) -> str:
 def main():
     # Its lines in order with those of the scripts it runs.
     sys.stdout.reconfigure(line_buffering=True)
+    if git("branch", "--show-current").strip() != BRANCH:
+        sys.exit(f"Publish from {BRANCH}: git switch {BRANCH}")
     dirty = git("status", "--porcelain", "--", *INPUTS).strip()
     if dirty:
         sys.exit("Commit what the catalog is built from first:\n" + dirty)
@@ -56,7 +59,7 @@ def main():
         return
     git("add", "--", "catalog")
     git("commit", "-q", "-m", "catalog: rebuilt by tools/publish.py, to be signed")
-    git("push", "-q", "--force", "origin", f"HEAD:refs/heads/{BRANCH}")
+    git("push", "-q", "origin", f"HEAD:refs/heads/{BRANCH}")
     commit = git("rev-parse", "HEAD").strip()
     print(f"publish: pushed {commit[:7]}, signing it on GitHub")
 
@@ -83,9 +86,8 @@ def main():
     run(sys.executable, "tools/build.py", "--check", capture=False)
     git("add", "--", "catalog/catalog.json.sig")
     git("commit", "-q", "-m", f"catalog: signed (Glyx's Sign catalog run {run_id})")
-    git("push", "-q", "origin", "HEAD:refs/heads/main")
-    git("push", "-q", "origin", "--delete", BRANCH)
-    print("publish: the catalog and its signature are on main")
+    git("push", "-q", "origin", f"HEAD:refs/heads/{BRANCH}")
+    print(f"publish: the catalog and its signature are on {BRANCH}; python tools/golive.py takes them to glyx.org")
 
 
 if __name__ == "__main__":

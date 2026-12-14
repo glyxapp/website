@@ -5,7 +5,8 @@ public key the app has): Glyx checks a widget source it installs against the sig
 
     python tools/build.py          # build, and sign catalog.json when it changed
     python tools/build.py --check  # fail if catalog/ is out of date or not signed (CI)
-    python tools/publish.py        # build, push, sign on GitHub and push the signature: all of it
+    python tools/publish.py        # on dev: build, sign on GitHub, push the catalog and its signature
+    python tools/golive.py         # dev to main, which glyx.org serves
 
 Signing runs `tauri signer sign` (Node, npx) with the key in TAURI_SIGNING_PRIVATE_KEY (or its
 file in TAURI_SIGNING_PRIVATE_KEY_PATH) and its password in TAURI_SIGNING_PRIVATE_KEY_PASSWORD.
